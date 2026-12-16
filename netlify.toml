@@ -1,0 +1,18 @@
+# Configuração do Netlify
+# publish = "." : o site é publicado a partir da raiz do repositório (ainda não há etapa de build).
+[build]
+  publish = "."
+
+# Cabeçalhos enviados com todas as páginas.
+# Permissions-Policy: autoriza o microfone só no nosso próprio site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "microphone=(self)"
+    X-Content-Type-Options = "nosniff"
+
+# O manifesto precisa ir com o tipo certo para o celular reconhecer o app como instalável.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

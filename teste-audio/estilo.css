@@ -1,0 +1,61 @@
+/* Cores da identidade do app (as mesmas dos mockups) */
+:root {
+  --madeira: #1E1611;
+  --madeira-clara: #2C2017;
+  --borda: #4A3626;
+  --pergaminho: #F3E7CC;
+  --dourado: #E2C27A;
+  --texto-suave: #BFA982;
+  --cobre: #B4562E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--madeira);
+  color: var(--pergaminho);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  /* respeita as bordas arredondadas e o notch do iPhone */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main { max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+
+.sobretitulo { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave); }
+h1 { font-family: Cinzel, serif; font-size: 26px; margin: 4px 0 6px; }
+h2 { font-size: 16px; margin: 0 0 6px; }
+header p { margin: 0; color: #D9C59A; }
+
+.cartao { background: var(--madeira-clara); border: 1px solid var(--borda); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.dica { margin: 0; font-size: 14px; color: var(--texto-suave); }
+
+.gravador { display: flex; align-items: center; gap: 18px; }
+.botao-gravar {
+  width: 76px; height: 76px; border-radius: 50%;
+  border: 3px solid var(--dourado); background: var(--cobre);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+/* enquanto grava, o botão vira um quadrado de "parar" e pulsa */
+.botao-gravar.gravando { animation: pulso 1.2s ease-in-out infinite; }
+@keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(226,194,122,.5); } 50% { box-shadow: 0 0 0 12px rgba(226,194,122,0); } }
+
+.cronometro { font-family: Cinzel, serif; font-size: 32px; color: var(--dourado); }
+.estado { margin: 0; font-size: 14px; color: #D9C59A; }
+.estado.erro { color: #F0A07A; }
+
+audio { width: 100%; }
+
+.botao-principal, .botao-secundario {
+  min-height: 50px; border-radius: 12px; font: 600 15px Inter, sans-serif;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+}
+.botao-principal { border: none; background: var(--dourado); color: var(--madeira); }
+.botao-secundario { border: 1.5px solid #6B5038; background: transparent; color: var(--pergaminho); }
+
+pre {
+  margin: 0; padding: 10px; border-radius: 10px; background: #150F0B;
+  font-size: 12px; color: #D9C59A; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto;
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover deixa a página usar a tela toda no iPhone (inclusive atrás do "notch") -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teste de áudio · Mapa de Missões</title>
+
+  <!-- Estas linhas permitem "Adicionar à tela inicial" e abrir em tela cheia,
+       para testarmos o microfone também com o app instalado. -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#1E1611">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mapa de Missões">
+  <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="sobretitulo">Mapa de Missões · teste interno</span>
+      <h1>Teste de áudio</h1>
+      <p>Grave uma resposta curta, ouça e envie para o WhatsApp. No fim, copie o diagnóstico e mande para o Claude.</p>
+    </header>
+
+    <!-- 1. GRAVAR -->
+    <section class="cartao">
+      <h2>1. Gravar</h2>
+      <p class="dica">Toque uma vez para começar e outra para parar.</p>
+      <div class="gravador">
+        <button id="botaoGravar" class="botao-gravar" aria-label="Começar a gravar">
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#F3E7CC"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#F3E7CC" stroke-width="2" fill="none"/></svg>
+        </button>
+        <span id="cronometro" class="cronometro">0:00</span>
+      </div>
+      <p id="estado" class="estado" role="status">Pronto para gravar.</p>
+    </section>
+
+    <!-- 2. OUVIR (aparece depois de gravar) -->
+    <section class="cartao" id="secaoOuvir" hidden>
+      <h2>2. Ouvir</h2>
+      <audio id="player" controls></audio>
+    </section>
+
+    <!-- 3. ENVIAR (aparece depois de gravar) -->
+    <section class="cartao" id="secaoEnviar" hidden>
+      <h2>3. Enviar para a comunidade</h2>
+      <button id="botaoCompartilhar" class="botao-principal">Enviar áudio pelo WhatsApp</button>
+      <a id="linkBaixar" class="botao-secundario" hidden>Baixar o áudio</a>
+      <button id="botaoTexto" class="botao-secundario">Testar envio só de texto</button>
+    </section>
+
+    <!-- 4. DIAGNÓSTICO -->
+    <section class="cartao">
+      <h2>Diagnóstico</h2>
+      <p class="dica">Depois de testar, toque em copiar e cole na conversa com o Claude.</p>
+      <pre id="diagnostico"></pre>
+      <button id="botaoCopiar" class="botao-secundario">Copiar diagnóstico</button>
+    </section>
+  </main>
+
+  <script src="gravador.js"></script>
+</body>
+</html>

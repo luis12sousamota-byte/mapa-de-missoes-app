@@ -15,3 +15,10 @@ App de inglês com missões diárias da turma fundadora. Publicado pelo Netlify 
 - `teste-audio/` — Passo 1: página que grava, toca e compartilha um áudio no WhatsApp, com diagnóstico do aparelho.
 - `manifest.webmanifest` e `icones/` — permitem instalar na tela inicial.
 - `netlify.toml` — configuração da publicação.
+
+## Passo 4 (Supabase)
+
+- `supabase/schema.sql` — tabelas, regras de segurança, lista de autorizados e ranking semanal.
+- `supabase/COMO-CONFIGURAR.md` — passo a passo para criar o projeto e ligar o login.
+- `js/dados.js` — login por código, perfil, XP, streak e ranking. Sem configuração, roda em modo demonstração.
+- `js/telas/entrar.js` — telas "Entrar" e "Crie seu explorador".

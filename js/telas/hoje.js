@@ -9,24 +9,25 @@
 import { icones } from '../componentes/icones.js';
 import { esc, mostrarXp, tocar } from '../componentes/util.js';
 import { estaInstalado } from '../componentes/instalacao.js';
-import { aluno } from '../dados-demo.js';
+import { resumoDoAluno, registrarXp } from '../dados.js';
+import { avatarHtml } from '../componentes/avatar.js';
 import { diaAtual, lerMissao, lerCurso, NOMES_MOLDE, DIAS_SEMANA, ehOpcional, montarId } from '../conteudo.js';
 
 export const telaHoje = {
   async carregar() {
     const hoje = await diaAtual();
-    const [curso, missao] = await Promise.all([lerCurso(), lerMissao(hoje.semana, hoje.dia)]);
-    return { hoje, curso, missao, semana: curso.semanas.find((s) => s.numero === hoje.semana) };
+    const [curso, missao, aluno] = await Promise.all([lerCurso(), lerMissao(hoje.semana, hoje.dia), resumoDoAluno()]);
+    return { hoje, curso, missao, aluno, semana: curso.semanas.find((s) => s.numero === hoje.semana) };
   },
 
-  html(_, { hoje, missao: m, semana }) {
+  html(_, { hoje, missao: m, semana, aluno }) {
     return `
       <header class="linha entre">
         <div>
           <div class="saudacao italico">${saudacao()}, explorador</div>
           <h1 class="nome titulo">${esc(aluno.apelido)}</h1>
         </div>
-        <a class="avatar" href="#/perfil" aria-label="Abrir perfil">${icones.escudo()}</a>
+        <a href="#/perfil" aria-label="Abrir perfil" style="text-decoration:none">${avatarHtml(aluno.avatar, 46)}</a>
       </header>
 
       ${hoje.teste ? `<a class="faixa-instalar" href="#/previa" style="background:#6B4E2E">Modo de teste: mostrando ${montarId(hoje.semana, hoje.dia)}. Toque para mudar.</a>` : ''}
@@ -76,9 +77,12 @@ export const telaHoje = {
     let ganhouExpressao = false;
     raiz.querySelector('#ouvirExpressao')?.addEventListener('click', () => {
       tocar({ audio: e.audio, texto: `${e.texto.replace('…', '')}. ${e.exemplo}` });
-      if (!ganhouExpressao) { ganhouExpressao = true; mostrarXp(5); }
+      if (!ganhouExpressao) {
+        ganhouExpressao = true;
+        registrarXp({ chave: `expressao:${m.id}`, tipo: 'expressao', quantidade: 5, missao: m.id }).then((novo) => novo && mostrarXp(5));
+      }
     });
-    if (m.lightning) montarLightning(raiz.querySelector('#lightning'), m.lightning);
+    if (m.lightning) montarLightning(raiz.querySelector('#lightning'), m.lightning, m.id);
   }
 };
 
@@ -132,7 +136,7 @@ function saudacao() {
 // ---------- Lightning Challenge ----------
 // Como na missão demo: uma questão por vez; ao responder, a certa fica verde, a errada
 // vermelha, aparece a explicação e o botão "Próxima". No fim, o placar e o XP.
-function montarLightning(caixa, lightning) {
+function montarLightning(caixa, lightning, missaoId) {
   const qs = lightning.questoes;
   let atual = 0;
   let acertos = 0;
@@ -191,7 +195,10 @@ function montarLightning(caixa, lightning) {
       <button class="botao botao-dourado" id="proxima" style="min-height:44px;margin-top:4px">${ultima ? 'Ver resultado' : 'Próxima'}</button>`;
     caixa.querySelector('#proxima').addEventListener('click', () => {
       atual++;
-      if (atual === qs.length) mostrarXp(lightning.xp);
+      // O XP do Lightning vale uma vez por dia de missão (refazer é só para treinar).
+      if (atual === qs.length) {
+        registrarXp({ chave: `lightning:${missaoId}`, tipo: 'lightning', quantidade: lightning.xp, missao: missaoId }).then((novo) => novo && mostrarXp(lightning.xp));
+      }
       desenhar();
     });
   }

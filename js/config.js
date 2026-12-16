@@ -4,3 +4,11 @@
 // true  = o app deixa uma faixa livre embaixo, para o selo não cobrir botões.
 // false = use quando o selo estiver desligado em Project configuration > General > Powered by Netlify badge.
 export const RESERVAR_ESPACO_SELO = true;
+
+// SUPABASE (login, XP, ranking). Pegue os dois valores em:
+// Supabase > Project Settings > API (ou "Data API"): "Project URL" e a chave "anon public".
+// A chave "anon public" PODE ficar aqui: ela é pública por natureza, e a segurança
+// vem das regras do banco (supabase/schema.sql). NUNCA coloque aqui a chave "service_role".
+// Enquanto os dois estiverem vazios, o app funciona em MODO DEMONSTRAÇÃO (sem login, dados de exemplo).
+export const SUPABASE_URL = '';
+export const SUPABASE_CHAVE_PUBLICA = '';

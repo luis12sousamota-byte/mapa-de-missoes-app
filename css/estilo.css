@@ -321,3 +321,15 @@ body.reserva-selo.tela-cheia #tela { padding-bottom: 0; }
 .glossario { border-top: 1px dashed var(--marrom-rotulo); padding-top: 8px; font-size: 14px; }
 .glossario summary { font-weight: 600; color: var(--teal); cursor: pointer; min-height: 36px; display: flex; align-items: center; }
 .glossario div { padding: 3px 0; }
+
+/* --- Login e criação do explorador --- */
+.entrada { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
+.campo { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--borda-forte); background: var(--madeira); color: var(--pergaminho); font-size: 17px; padding: 0 14px; }
+.campo:focus { outline: 2px solid var(--dourado); outline-offset: 1px; }
+.campo-codigo { font-size: 28px; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; }
+.mensagem { margin: 0; background: rgba(224,138,91,.12); border: 1px solid var(--cobre); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.emblemas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; justify-items: center; }
+.emblema { border: none; background: transparent; padding: 4px; border-radius: 50%; }
+.emblema[aria-checked="true"] { outline: 3px solid var(--dourado); }
+button:disabled { opacity: .6; }
+body.sem-nav .nav { display: none; }

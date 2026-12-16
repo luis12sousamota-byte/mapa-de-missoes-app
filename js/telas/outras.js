@@ -3,7 +3,8 @@
 import { icones } from '../componentes/icones.js';
 import { esc } from '../componentes/util.js';
 import { estaInstalado, ehIphone, podeInstalarComUmToque, instalarAgora } from '../componentes/instalacao.js';
-import { aluno } from '../dados-demo.js';
+import { resumoDoAluno, sair, modoDemo } from '../dados.js';
+import { avatarHtml } from '../componentes/avatar.js';
 import { lerBarril } from '../conteudo.js';
 
 // ---------- ESTUDO ----------
@@ -79,11 +80,13 @@ export const telaBarril = {
 
 // ---------- PERFIL ----------
 export const telaPerfil = {
-  html() {
+  async carregar() { return { aluno: await resumoDoAluno() }; },
+  html(_, { aluno }) {
     return `
       <header class="linha" style="gap:14px">
-        <div class="avatar" style="width:64px;height:64px">${icones.escudo(32)}</div>
-        <div><h1 class="titulo" style="font-size:22px">${esc(aluno.apelido)}</h1><span class="texto-suave">Explorador da turma fundadora</span></div>
+        ${avatarHtml(aluno.avatar, 64)}
+        <div class="cresce"><h1 class="titulo" style="font-size:22px">${esc(aluno.apelido)}</h1><span class="texto-suave">Explorador da turma fundadora</span></div>
+        <a class="botao" href="#/explorador" style="min-height:40px;font-size:13px">Editar</a>
       </header>
       <div class="grade-3">
         <div class="status"><span class="status-numero" style="color:#F7A54A">${aluno.streak}</span><span class="status-legenda">dias seguidos</span></div>
@@ -92,7 +95,11 @@ export const telaPerfil = {
       </div>
       <div class="cartao"><b>Grimório de Técnicas</b><span class="texto-suave">As técnicas de estudo que você aprende às quintas ficam guardadas aqui.</span></div>
       <div class="cartao"><b>Conquistas e gráficos</b><span class="texto-suave">Chegam nas semanas 2 e 3 da trilha.</span></div>
-      <a class="botao" href="#/instalar">Como instalar o app</a>`;
+      <a class="botao" href="#/instalar">Como instalar o app</a>
+      ${modoDemo() ? '<span class="texto-suave" style="text-align:center">Modo demonstração: login e dados reais ainda não configurados.</span>' : '<button class="botao" id="sair" style="border-color:var(--cobre);color:var(--cobre)">Sair</button>'}`;
+  },
+  ligar(raiz) {
+    raiz.querySelector('#sair')?.addEventListener('click', async () => { await sair(); location.hash = '#/entrar'; });
   }
 };
 

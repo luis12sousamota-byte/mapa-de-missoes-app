@@ -18,6 +18,8 @@ import { telaTrilha } from './telas/trilha.js';
 import { telaRanking } from './telas/ranking.js';
 import { telaEstudo, telaBarril, telaPerfil, telaInstalar } from './telas/outras.js';
 import { telaPrevia } from './telas/previa.js';
+import { telaEntrar, telaExplorador } from './telas/entrar.js';
+import { modoDemo, usuarioAtual, meuPerfil } from './dados.js';
 import { esc } from './componentes/util.js';
 
 const rotas = {
@@ -29,8 +31,15 @@ const rotas = {
   barril: telaBarril,
   perfil: telaPerfil,
   instalar: telaInstalar,
-  previa: telaPrevia // página de pré-visualização do conteúdo (não aparece nas abas)
+  previa: telaPrevia, // página de pré-visualização do conteúdo (não aparece nas abas)
+  entrar: telaEntrar,
+  explorador: telaExplorador
 };
+
+// Telas sem a barra de abas.
+const SEM_NAV = ['entrar', 'explorador'];
+// Telas que abrem sem login (a pré-visualização é do professor; o conteúdo já é público).
+const SEM_LOGIN = ['entrar', 'previa', 'instalar'];
 
 // As 5 abas da barra de baixo.
 const ABAS = [
@@ -63,10 +72,19 @@ async function mostrarTela() {
   const tela = rotas[nome];
   const minhaTroca = ++trocaAtual;
 
+  // Porteiro: sem login vai para "Entrar"; com login mas sem perfil, para "Crie seu explorador".
+  if (!modoDemo() && !SEM_LOGIN.includes(nome)) {
+    const usuario = await usuarioAtual();
+    if (minhaTroca !== trocaAtual) return;
+    if (!usuario) { location.replace('#/entrar'); return; }
+    if (nome !== 'explorador' && !(await meuPerfil())) { location.replace('#/explorador'); return; }
+  }
+
   // Antes de trocar de tela, a anterior desliga o que estava usando (ex.: microfone).
   if (limpezaAnterior) { limpezaAnterior(); limpezaAnterior = null; }
 
   document.body.classList.toggle('tela-cheia', !!tela.telaCheia);
+  document.body.classList.toggle('sem-nav', SEM_NAV.includes(nome));
   nav.querySelectorAll('a').forEach((a) => {
     if (a.dataset.rota === nome) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

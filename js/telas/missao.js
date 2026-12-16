@@ -20,6 +20,7 @@ import { icones, retrato } from '../componentes/icones.js';
 import { esc, mostrarXp, tocar, tocarComProgresso, duracaoFala, formatarTempo, onda, horaAgora } from '../componentes/util.js';
 import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/gravador.js';
 import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE } from '../conteudo.js';
+import { registrarXp, partesFeitas, hojeBR } from '../dados.js';
 
 const XP_COMUNIDADE = 5;
 const CORES_PASSOS = ['var(--dourado)', 'var(--teal)', 'var(--verde)', 'var(--cobre)', 'var(--dourado-escuro)'];
@@ -46,9 +47,9 @@ export const telaMissao = {
     const hoje = await diaAtual();
     // A página de pré-visualização (#/previa) pode abrir qualquer dia, para você conferir antes.
     if (origem !== 'previa' && !liberado(pos.semana, pos.dia, hoje)) return { erro: 'Esta missão ainda não foi liberada.' };
-    const [missao, curso] = await Promise.all([lerMissao(pos.semana, pos.dia), lerCurso()]);
+    const [missao, curso, feitas] = await Promise.all([lerMissao(pos.semana, pos.dia), lerCurso(), partesFeitas(id)]);
     if (!missao) return { erro: 'Esta missão ainda está sendo preparada.' };
-    return { missao, partes, semana: curso.semanas.find((s) => s.numero === pos.semana) || { regiao: '' } };
+    return { missao, partes, feitas, semana: curso.semanas.find((s) => s.numero === pos.semana) || { regiao: '' } };
   },
 
   html(_, dados) {
@@ -84,8 +85,18 @@ export const telaMissao = {
     const alvo = Math.min(m.camadas.length, Math.max(1, Number(dados.partes) || 1));
     const minutosTotais = m.camadas.slice(0, alvo).reduce((soma, c) => soma + c.minutos, 0);
 
+    // ----- de onde começar -----
+    // Se o aluno já fez partes desta missão (ex.: fez a de 5 min e agora escolheu 10 min),
+    // a conversa começa direto na primeira parte que falta. Se já fez todas as escolhidas,
+    // começa do início, só para praticar (sem XP de novo).
+    const feitas = new Set(dados.feitas || []);
+    let inicio = 0;
+    while (inicio < alvo && feitas.has(inicio + 1)) inicio++;
+    const tudoFeito = inicio >= alvo;
+    if (tudoFeito) inicio = 0;
+
     // ----- estado -----
-    let camada = 0;
+    let camada = inicio;
     let respondeu = false;
     let ultima = null;          // { tipo: 'audio', blob } ou { tipo: 'texto', texto }
     let xpSessao = 0;
@@ -97,7 +108,10 @@ export const telaMissao = {
     const $ = (s) => raiz.querySelector(s);
     const esperar = (ms) => new Promise((ok) => temporizadores.push(setTimeout(ok, ms)));
 
-    function somarXp(qtd) {
+    // Registra o XP no banco. Só soma e anima se for XP novo (refazer não dá XP de novo).
+    async function somarXp(qtd, registro) {
+      const novo = await registrarXp(registro);
+      if (!novo) return;
       xpSessao += qtd;
       $('#xpSessao').textContent = `${xpSessao} XP`;
       mostrarXp(qtd);
@@ -108,9 +122,10 @@ export const telaMissao = {
       $('#rotuloEtapa').textContent = etapa === 'prep'
         ? `Missão de ${minutosTotais} min`
         : `Parte ${camada + 1} de ${alvo} · missão de ${minutosTotais} min`;
+      if (etapa === 'prep' && !tudoFeito && inicio > 0) $('#rotuloEtapa').textContent = `Missão de ${minutosTotais} min · continua da parte ${inicio + 1}`;
       // Só aparecem as partes que o aluno escolheu (5 min = 1, 10 min = 2, 15 min = 3).
       $('#segmentos').style.gridTemplateColumns = `repeat(${alvo}, minmax(0, 1fr))`;
-      $('#segmentos').innerHTML = m.camadas.slice(0, alvo).map((_, i) => `<div class="${etapa !== 'prep' && i <= camada ? 'feito' : ''}"></div>`).join('');
+      $('#segmentos').innerHTML = m.camadas.slice(0, alvo).map((_, i) => `<div class="${(etapa !== 'prep' && i <= camada) || (!tudoFeito && feitas.has(i + 1)) ? 'feito' : ''}"></div>`).join('');
     }
 
     // =====================================================================
@@ -130,6 +145,8 @@ export const telaMissao = {
       $('#etapa').innerHTML = `
         <div class="prep">
           <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
+          ${tudoFeito ? '<div class="marco">Você já completou esta missão. Pode refazer para praticar (sem XP novo).</div>'
+            : inicio > 0 ? `<div class="marco">Você já fez ${inicio === 1 ? 'a parte 1' : `as partes 1 a ${inicio}`}. A conversa continua da parte ${inicio + 1}.</div>` : ''}
           <div class="objetivo"><b>Objetivo:</b> no fim desta missão, você vai conseguir <b>${esc(m.objetivo)}</b>, por áudio ou texto.</div>
 
           <h2 class="subtitulo">Como fazer</h2>
@@ -254,7 +271,7 @@ export const telaMissao = {
       ultima = null;
       $('#painel').hidden = true;
 
-      if (camada === 0) adicionar(`<span class="chat-aviso">Responda por <b>áudio (+${c.xpAudio} XP)</b> ou por <b>texto (+${c.xpTexto} XP)</b></span>`);
+      if (camada === inicio) adicionar(`<span class="chat-aviso">Responda por <b>áudio (+${c.xpAudio} XP)</b> ou por <b>texto (+${c.xpTexto} XP)</b></span>`);
       await digitando(900);
       adicionar(`<div class="balao dela">${esc(c.abertura)}<span class="hora">${horaAgora()}</span></div>`);
       await digitando(1000);
@@ -414,7 +431,7 @@ export const telaMissao = {
       respondeu = true;
       limparGravacao = null;
       $('#barra').hidden = true;
-      somarXp(xp);
+      somarXp(xp, { chave: `missao:${m.id}:p${camada + 1}`, tipo: 'missao', quantidade: xp, missao: m.id, parte: camada + 1 });
       await digitando(1300);
       adicionar(`<div class="balao dela">${esc(m.camadas[camada].respostaEmma)}<span class="hora">${horaAgora()}</span></div>`);
       desenharPainel();
@@ -470,7 +487,8 @@ export const telaMissao = {
       const resultado = await compartilhar({ blob: ultima.tipo === 'audio' ? ultima.blob : null, texto, nomeArquivo: `missao-${m.id}` });
       const aviso = $('#comunidade small');
       if (resultado === 'ok') {
-        if (!compartilhou) { compartilhou = true; somarXp(XP_COMUNIDADE); }
+        // XP de comunidade: uma vez por dia, em qualquer missão.
+        if (!compartilhou) { compartilhou = true; somarXp(XP_COMUNIDADE, { chave: `comunidade:${hojeBR()}`, tipo: 'comunidade', quantidade: XP_COMUNIDADE, missao: m.id }); }
         aviso.textContent = 'enviado';
       } else if (resultado === 'falhou' && ultima.tipo === 'audio') {
         baixar(ultima.blob, `missao-${m.id}`); // plano B

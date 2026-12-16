@@ -135,7 +135,8 @@ export const telaExplorador = {
     $('#formPerfil').addEventListener('submit', async (e) => {
       e.preventDefault();
       const ok = await salvarPerfil({ apelido: $('#apelido').value, avatar });
-      if (ok) location.hash = '#/hoje';
+      // Primeira vez: mostra as boas-vindas. Editando depois: volta para Hoje.
+      if (ok) location.hash = perfil ? '#/hoje' : '#/boasvindas';
       else { $('#mensagem').hidden = false; $('#mensagem').textContent = 'Não deu para salvar. Tente de novo.'; }
     });
   }

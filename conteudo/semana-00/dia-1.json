@@ -1,0 +1,171 @@
+{
+  "id": "s00-d1",
+  "semana": 0,
+  "dia": 1,
+  "molde": "mensagem",
+  "titulo": "Preparando a expedição",
+  "resumo": "Conheça a Emma, conte quem você é e teste o app antes da jornada começar.",
+  "objetivo": "se apresentar e contar por que você quer aprender inglês",
+  "personagem": "emma",
+  "video": null,
+  "expressaoDoDia": {
+    "texto": "break the ice",
+    "significado": "quebrar o gelo",
+    "exemplo": "A good question is a great way to break the ice.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/o-que-significa-em-ingles/"
+  },
+  "expressoes": [
+    {
+      "t": "I'm… / I'm from…",
+      "pt": "Eu sou… / Eu sou de…",
+      "ex": "I'm Rafa, and I'm from Campinas.",
+      "exPt": "Eu sou a Rafa e sou de Campinas.",
+      "audio": null
+    },
+    {
+      "t": "I want to learn English because…",
+      "pt": "Eu quero aprender inglês porque…",
+      "ex": "I want to learn English because I love to travel.",
+      "exPt": "Eu quero aprender inglês porque amo viajar.",
+      "audio": null
+    },
+    {
+      "t": "It's hard for me to…",
+      "pt": "É difícil para mim…",
+      "ex": "It's hard for me to understand people when they speak fast.",
+      "exPt": "É difícil para mim entender as pessoas quando elas falam rápido.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Hi! Welcome to the Mission Map! I'm Emma. I sent you a voice message.",
+      "fala": "Hi! I'm Emma, and I'm going to be with you on this journey. I'm so excited! Before we start, I want to know you a little. What's your name, where are you from, and why do you want to learn English?",
+      "audio": "/audio/s00-d1-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Responda a Emma: diga seu nome, de onde você é e <b>por que</b> quer aprender inglês. Depois, envie para a comunidade: é o seu primeiro áudio no grupo!",
+      "dicas": [
+        {
+          "t": "for my job",
+          "pt": "para o meu trabalho",
+          "ex": "I want to learn English for my job."
+        },
+        {
+          "t": "to travel",
+          "pt": "para viajar",
+          "ex": "I want to learn English to travel around the world."
+        },
+        {
+          "t": "to watch series without subtitles",
+          "pt": "para ver séries sem legenda",
+          "ex": "My dream is to watch series without subtitles."
+        }
+      ],
+      "respostaEmma": "Nice to meet you! I'm really happy you're here.",
+      "respostaModelo": "Hi Emma! I'm Rafa, and I'm from Campinas. I want to learn English because I love to travel, and I want to talk to people everywhere.",
+      "checklist": [
+        "Disse meu nome e de onde sou",
+        "Disse por que quero aprender inglês",
+        "Enviei o áudio para a comunidade"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "One more question, and then you are ready!",
+      "fala": "One more question, and then you're ready! What's hard for you in English? Is it speaking, listening, or something else? And how do you feel when you speak English?",
+      "audio": "/audio/s00-d1-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Conte o que é mais difícil para você no inglês e como você se sente ao falar, usando <b>It's hard for me to…</b>",
+      "dicas": [
+        {
+          "t": "I get nervous when…",
+          "pt": "Eu fico nervoso(a) quando…",
+          "ex": "I get nervous when I speak with native speakers."
+        },
+        {
+          "t": "I freeze",
+          "pt": "Eu travo",
+          "ex": "I understand a lot, but I freeze when I have to speak."
+        },
+        {
+          "t": "I feel confident when…",
+          "pt": "Eu me sinto confiante quando…",
+          "ex": "I feel confident when I read in English."
+        }
+      ],
+      "respostaEmma": "Thank you for sharing! That's exactly what we're going to work on together. See you on day one!",
+      "respostaModelo": "It's hard for me to speak. I understand a lot, but I freeze when I have to answer. I get nervous when people speak fast.",
+      "checklist": [
+        "Usei \"It's hard for me to…\"",
+        "Contei como me sinto ao falar"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Apresentações",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "I ___ from Brazil.",
+        "opcoes": [
+          "am",
+          "is",
+          "are"
+        ],
+        "certa": 0,
+        "explicacao": "Com I, o verbo to be é am: I am (I'm) from Brazil."
+      },
+      {
+        "texto": "I want ___ English.",
+        "opcoes": [
+          "learn",
+          "to learn",
+          "learning"
+        ],
+        "certa": 1,
+        "explicacao": "Depois de want vem to + verbo: I want to learn."
+      },
+      {
+        "texto": "It's hard for me ___ fast speech.",
+        "opcoes": [
+          "understand",
+          "to understand",
+          "understanding"
+        ],
+        "certa": 1,
+        "explicacao": "It's hard for me + to + verbo: It's hard for me to understand."
+      },
+      {
+        "texto": "I get nervous ___ I speak English.",
+        "opcoes": [
+          "when",
+          "what",
+          "who"
+        ],
+        "certa": 0,
+        "explicacao": "When = quando: I get nervous when I speak."
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "I'm… / I'm from…",
+      "verso": "Eu sou… / Eu sou de… — I'm Rafa, and I'm from Campinas."
+    },
+    {
+      "frente": "I want to learn English because…",
+      "verso": "Eu quero aprender inglês porque… — I want to learn English because I love to travel."
+    },
+    {
+      "frente": "It's hard for me to…",
+      "verso": "É difícil para mim… — It's hard for me to understand people when they speak fast."
+    }
+  ],
+  "barril": []
+}

@@ -19,7 +19,7 @@
 import { icones, retrato } from '../componentes/icones.js';
 import { esc, mostrarXp, tocar, tocarComProgresso, duracaoFala, formatarTempo, onda, horaAgora } from '../componentes/util.js';
 import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/gravador.js';
-import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE } from '../conteudo.js';
+import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE, infoSemana } from '../conteudo.js';
 import { registrarXp, partesFeitas, hojeBR } from '../dados.js';
 
 const XP_COMUNIDADE = 5;
@@ -49,7 +49,7 @@ export const telaMissao = {
     if (origem !== 'previa' && !liberado(pos.semana, pos.dia, hoje)) return { erro: 'Esta missão ainda não foi liberada.' };
     const [missao, curso, feitas] = await Promise.all([lerMissao(pos.semana, pos.dia), lerCurso(), partesFeitas(id)]);
     if (!missao) return { erro: 'Esta missão ainda está sendo preparada.' };
-    return { missao, partes, feitas, semana: curso.semanas.find((s) => s.numero === pos.semana) || { regiao: '' } };
+    return { missao, partes, feitas, semana: infoSemana(curso, pos.semana) };
   },
 
   html(_, dados) {
@@ -144,7 +144,7 @@ export const telaMissao = {
       ];
       $('#etapa').innerHTML = `
         <div class="prep">
-          <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
+          <span class="rotulo" style="color:var(--suave)">${esc(semanaAtual.rotulo)} · ${esc(semanaAtual.regiao)} · ${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
           ${tudoFeito ? '<div class="marco">Você já completou esta missão. Pode refazer para praticar (sem XP novo).</div>'
             : inicio > 0 ? `<div class="marco">Você já fez ${inicio === 1 ? 'a parte 1' : `as partes 1 a ${inicio}`}. A conversa continua da parte ${inicio + 1}.</div>` : ''}
           <div class="objetivo"><b>Objetivo:</b> no fim desta missão, você vai conseguir <b>${esc(m.objetivo)}</b>, por áudio ou texto.</div>

@@ -12,3 +12,7 @@ export const RESERVAR_ESPACO_SELO = true;
 // Enquanto os dois estiverem vazios, o app funciona em MODO DEMONSTRAÇÃO (sem login, dados de exemplo).
 export const SUPABASE_URL = '';
 export const SUPABASE_CHAVE_PUBLICA = '';
+
+// Link de convite do grupo de WhatsApp da turma (WhatsApp > grupo > Convidar via link).
+// Aparece nas boas-vindas e na tela Hoje antes do início. Vazio = o botão não aparece.
+export const LINK_GRUPO_WHATSAPP = '';

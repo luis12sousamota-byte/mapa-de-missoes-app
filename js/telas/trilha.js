@@ -23,10 +23,11 @@ export const telaTrilha = {
       const dias = await Promise.all([1, 2, 3, 4, 5, 6, 7].map((d) => lerMissao(s.numero, d).catch(() => null)));
       return { ...s, dias };
     }));
-    return { hoje, semanas };
+    const prologo = await lerMissao(0, 1).catch(() => null);
+    return { hoje, semanas, prologo, curso };
   },
 
-  html(_, { hoje, semanas }) {
+  html(_, { hoje, semanas, prologo, curso }) {
     const blocos = semanas.map((s) => {
       const marco = DESBLOQUEIOS[s.numero] ? `<div class="marco">Semana ${s.numero} · ${DESBLOQUEIOS[s.numero]}</div>` : '';
       if (!s.dias) {
@@ -50,12 +51,20 @@ export const telaTrilha = {
         </details>`;
     }).join('');
 
-    const missoesLiberadas = (hoje.semana - 1) * 7 + hoje.dia;
+    const missoesLiberadas = Math.max(0, (hoje.semana - 1) * 7 + hoje.dia);
+    const cartaoPrologo = prologo ? `
+      <a class="cartao" href="#/missao/s00-d1/${prologo.camadas.length}" style="flex-direction:row;align-items:center;gap:12px;text-decoration:none;color:inherit;${hoje.semana === 0 ? 'border-color:var(--dourado)' : ''}">
+        <span style="width:36px;height:36px;border-radius:50%;background:${hoje.semana === 0 ? 'var(--dourado)' : 'var(--dourado-escuro)'};display:flex;align-items:center;justify-content:center">${icones.play(16, '#1E1611')}</span>
+        <span class="cresce"><b style="font-size:14px">Prólogo · ${esc(curso.prologo?.regiao || '')}</b><span class="texto-suave" style="display:block;font-size:12px">${esc(prologo.titulo)}</span></span>
+      </a>` : '';
     return `
       <header>
         <h1 class="titulo" style="font-size:22px">A Trilha</h1>
-        <span class="italico" style="font-size:16px;color:var(--suave-2)">Semana ${hoje.semana} de ${semanas.length} · ${missoesLiberadas} de ${semanas.length * 7} missões liberadas</span>
+        <span class="italico" style="font-size:16px;color:var(--suave-2)">${hoje.semana === 0
+          ? `A expedição começa ${hoje.faltam ? `em ${hoje.faltam} dia${hoje.faltam > 1 ? 's' : ''}` : 'em breve'} · 8 semanas, 56 missões`
+          : `Semana ${hoje.semana} de ${semanas.length} · ${missoesLiberadas} de ${semanas.length * 7} missões liberadas`}</span>
       </header>
+      ${cartaoPrologo}
       ${blocos}`;
   }
 };

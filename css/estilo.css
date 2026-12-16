@@ -333,3 +333,7 @@ body.reserva-selo.tela-cheia #tela { padding-bottom: 0; }
 .emblema[aria-checked="true"] { outline: 3px solid var(--dourado); }
 button:disabled { opacity: .6; }
 body.sem-nav .nav { display: none; }
+
+.pontos { display: flex; justify-content: center; gap: 8px; }
+.pontos i { width: 8px; height: 8px; border-radius: 50%; background: var(--borda-forte); }
+.pontos i.ativo { background: var(--dourado); width: 22px; border-radius: 4px; }

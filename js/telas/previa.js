@@ -31,12 +31,15 @@ async function lerArquivo(semana, dia) {
 export const telaPrevia = {
   async carregar() {
     const curso = await lerCurso();
-    const dias = await Promise.all(curso.semanas.flatMap((s) =>
-      [1, 2, 3, 4, 5, 6, 7].map(async (d) => ({ semana: s.numero, dia: d, ...(await lerArquivo(s.numero, d)) }))));
-    return { curso, dias };
+    // O Prólogo (semana 0) tem um dia só; as 8 semanas têm 7.
+    const grupos = [{ numero: 0, regiao: curso.prologo?.regiao || 'Prólogo', dias: [1], rotulo: 'Prólogo' },
+      ...curso.semanas.map((s) => ({ ...s, dias: [1, 2, 3, 4, 5, 6, 7], rotulo: `Semana ${s.numero}` }))];
+    const dias = await Promise.all(grupos.flatMap((s) =>
+      s.dias.map(async (d) => ({ semana: s.numero, dia: d, ...(await lerArquivo(s.numero, d)) }))));
+    return { curso, dias, grupos };
   },
 
-  html(_, { curso, dias }) {
+  html(_, { curso, dias, grupos }) {
     const teste = diaDeTeste();
     const conta = (e) => dias.filter((d) => d.estado === e).length;
     return `
@@ -47,7 +50,7 @@ export const telaPrevia = {
       </header>
 
       <div class="cartao" style="gap:6px">
-        <span><b>Data de início:</b> ${curso.dataInicio ? esc(curso.dataInicio) : 'ainda não definida (o app mostra a semana 1, dia 1)'}</span>
+        <span><b>Data de início:</b> ${curso.dataInicio ? esc(curso.dataInicio) : 'ainda não definida (o app mostra o Prólogo)'}</span>
         ${teste ? `<span>Este aparelho está em <b>modo de teste</b>, mostrando ${montarId(teste.semana, teste.dia)} como hoje.</span>
           <button class="botao" id="sairTeste">Voltar ao dia real</button>` : ''}
       </div>
@@ -56,13 +59,13 @@ export const telaPrevia = {
         <span><i class="ponto pronto"></i>pronto</span><span><i class="ponto problema"></i>com problema</span><span><i class="ponto vazio"></i>vazio</span>
       </div>
 
-      ${curso.semanas.map((s) => `
+      ${grupos.map((s) => `
         <div class="cartao" style="gap:8px">
-          <b style="font-size:14px">Semana ${s.numero} · ${esc(s.regiao)}</b>
+          <b style="font-size:14px">${s.rotulo} · ${esc(s.regiao)}</b>
           <div class="grade-dias">
             ${dias.filter((d) => d.semana === s.numero).map((d) => `
               <button class="dia-previa ${d.estado}" data-id="${montarId(d.semana, d.dia)}" aria-label="${DIAS_SEMANA[d.dia - 1]}, ${d.estado}">
-                ${DIAS_SEMANA[d.dia - 1]}</button>`).join('')}
+                ${d.semana === 0 ? 'Abrir' : DIAS_SEMANA[d.dia - 1]}</button>`).join('')}
           </div>
         </div>`).join('')}
 
@@ -88,7 +91,7 @@ export const telaPrevia = {
 
 async function detalhe(d) {
   const id = montarId(d.semana, d.dia);
-  const cabecalho = `<b>${id} · ${DIAS_SEMANA[d.dia - 1]} da semana ${d.semana}</b><span class="texto-suave" style="font-size:12px">Arquivo: ${esc(d.caminho.replace(/^\//, ''))}</span>`;
+  const cabecalho = `<b>${id} · ${d.semana === 0 ? 'Prólogo' : `${DIAS_SEMANA[d.dia - 1]} da semana ${d.semana}`}</b><span class="texto-suave" style="font-size:12px">Arquivo: ${esc(d.caminho.replace(/^\//, ''))}</span>`;
 
   if (d.estado === 'vazio') {
     return `${cabecalho}<span>Este dia ainda não tem arquivo. Crie <b>${esc(d.caminho.replace(/^\//, ''))}</b> seguindo o modelo de outro dia.</span>`;

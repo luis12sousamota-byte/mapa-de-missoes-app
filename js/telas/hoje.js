@@ -11,13 +11,14 @@ import { esc, mostrarXp, tocar } from '../componentes/util.js';
 import { estaInstalado } from '../componentes/instalacao.js';
 import { resumoDoAluno, registrarXp } from '../dados.js';
 import { avatarHtml } from '../componentes/avatar.js';
-import { diaAtual, lerMissao, lerCurso, NOMES_MOLDE, DIAS_SEMANA, ehOpcional, montarId } from '../conteudo.js';
+import { diaAtual, lerMissao, lerCurso, NOMES_MOLDE, DIAS_SEMANA, ehOpcional, montarId, infoSemana } from '../conteudo.js';
+import { LINK_GRUPO_WHATSAPP } from '../config.js';
 
 export const telaHoje = {
   async carregar() {
     const hoje = await diaAtual();
     const [curso, missao, aluno] = await Promise.all([lerCurso(), lerMissao(hoje.semana, hoje.dia), resumoDoAluno()]);
-    return { hoje, curso, missao, aluno, semana: curso.semanas.find((s) => s.numero === hoje.semana) };
+    return { hoje, curso, missao, aluno, semana: infoSemana(curso, hoje.semana) };
   },
 
   html(_, { hoje, missao: m, semana, aluno }) {
@@ -31,6 +32,13 @@ export const telaHoje = {
       </header>
 
       ${hoje.teste ? `<a class="faixa-instalar" href="#/previa" style="background:#6B4E2E">Modo de teste: mostrando ${montarId(hoje.semana, hoje.dia)}. Toque para mudar.</a>` : ''}
+
+      ${hoje.antesDoInicio ? `
+        <section class="cartao" style="border-color:var(--dourado-escuro)">
+          <span class="rotulo" style="color:var(--dourado)">A expedição começa ${hoje.faltam ? `em ${hoje.faltam} dia${hoje.faltam > 1 ? 's' : ''}` : 'em breve'}</span>
+          <span style="font-size:14px;color:var(--suave-2)">Enquanto isso, faça o Prólogo: ele prepara você e testa o app no seu celular.</span>
+          ${LINK_GRUPO_WHATSAPP ? `<a class="botao botao-teal" href="${LINK_GRUPO_WHATSAPP}" target="_blank" rel="noopener">Entrar no grupo da turma</a>` : ''}
+        </section>` : ''}
 
       ${estaInstalado() ? '' : `
         <a class="faixa-instalar" href="#/instalar">
@@ -60,7 +68,7 @@ export const telaHoje = {
 
       ${m ? cartaoMissao(m, hoje, semana) : `
         <section class="cartao-claro">
-          <span class="rotulo" style="color:var(--marrom-rotulo)">${DIAS_SEMANA[hoje.dia - 1]} · Semana ${hoje.semana}</span>
+          <span class="rotulo" style="color:var(--marrom-rotulo)">${hoje.semana === 0 ? 'Prólogo' : `${DIAS_SEMANA[hoje.dia - 1]} · Semana ${hoje.semana}`}</span>
           <h2 class="titulo" style="font-size:20px">Missão em preparação</h2>
           <p style="margin:0;font-size:14px;color:var(--tinta-suave)">A missão de hoje ainda está sendo preparada. Volte mais tarde!</p>
         </section>`}
@@ -97,7 +105,7 @@ function cartaoMissao(m, hoje, semana) {
   return `
     <section class="cartao-claro" aria-labelledby="tituloMissao">
       <div class="linha entre">
-        <span class="rotulo" style="color:var(--marrom-rotulo)">${ehOpcional(hoje.dia) ? 'Missão bônus' : 'Missão do dia'} · Semana ${hoje.semana}${semana ? ` · ${esc(semana.regiao)}` : ''}</span>
+        <span class="rotulo" style="color:var(--marrom-rotulo)">${hoje.semana === 0 ? 'Prólogo' : `${ehOpcional(hoje.dia) ? 'Missão bônus' : 'Missão do dia'} · Semana ${hoje.semana}`}${semana?.regiao ? ` · ${esc(semana.regiao)}` : ''}</span>
         <span class="selo selo-teal">${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
       </div>
       <h2 id="tituloMissao" class="titulo" style="font-size:22px;line-height:1.2">${esc(m.titulo)}</h2>

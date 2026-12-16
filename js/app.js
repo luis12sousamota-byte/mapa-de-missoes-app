@@ -19,6 +19,7 @@ import { telaRanking } from './telas/ranking.js';
 import { telaEstudo, telaBarril, telaPerfil, telaInstalar } from './telas/outras.js';
 import { telaPrevia } from './telas/previa.js';
 import { telaEntrar, telaExplorador } from './telas/entrar.js';
+import { telaBoasVindas } from './telas/boasvindas.js';
 import { modoDemo, usuarioAtual, meuPerfil } from './dados.js';
 import { esc } from './componentes/util.js';
 
@@ -33,11 +34,12 @@ const rotas = {
   instalar: telaInstalar,
   previa: telaPrevia, // página de pré-visualização do conteúdo (não aparece nas abas)
   entrar: telaEntrar,
-  explorador: telaExplorador
+  explorador: telaExplorador,
+  boasvindas: telaBoasVindas
 };
 
 // Telas sem a barra de abas.
-const SEM_NAV = ['entrar', 'explorador'];
+const SEM_NAV = ['entrar', 'explorador', 'boasvindas'];
 // Telas que abrem sem login (a pré-visualização é do professor; o conteúdo já é público).
 const SEM_LOGIN = ['entrar', 'previa', 'instalar'];
 

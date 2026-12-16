@@ -42,7 +42,7 @@ export const montarId = (semana, dia) => `s${String(semana).padStart(2, '0')}-d$
 // 1. Se você escolheu um dia na página de pré-visualização ("usar como hoje neste aparelho"),
 //    vale esse dia (só no seu celular; serve para testar).
 // 2. Senão, conta os dias desde a dataInicio do curso.json (horário de Brasília).
-// 3. Sem dataInicio, ou antes do início, fica na semana 1, dia 1.
+// 3. Sem dataInicio, ou antes do início, fica no PRÓLOGO (semana 0, dia 1).
 const CHAVE_TESTE = 'mapa.diaDeTeste';
 
 export function diaDeTeste() {
@@ -62,10 +62,10 @@ export async function diaAtual() {
   if (teste) return { ...teste, teste: true };
 
   const curso = await lerCurso();
-  if (!curso?.dataInicio) return { semana: 1, dia: 1, antesDoInicio: true };
+  if (!curso?.dataInicio) return { semana: 0, dia: 1, antesDoInicio: true };
 
   const dias = Math.floor((Date.parse(hojeEmBrasilia()) - Date.parse(curso.dataInicio)) / 86400000);
-  if (dias < 0) return { semana: 1, dia: 1, antesDoInicio: true, faltam: -dias };
+  if (dias < 0) return { semana: 0, dia: 1, antesDoInicio: true, faltam: -dias };
   const total = curso.semanas.length * 7;
   const d = Math.min(dias, total - 1);
   return { semana: Math.floor(d / 7) + 1, dia: (d % 7) + 1, terminou: dias >= total };
@@ -83,3 +83,10 @@ export const NOMES_MOLDE = {
 };
 export const DIAS_SEMANA = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 export const ehOpcional = (dia) => dia >= 6; // sábado e domingo
+
+// Dados da "semana" para mostrar nas telas: a semana 0 é o Prólogo.
+export function infoSemana(curso, numero) {
+  if (numero === 0) return { numero: 0, rotulo: 'Prólogo', regiao: curso.prologo?.regiao || 'Prólogo', tema: curso.prologo?.tema || '' };
+  const s = curso.semanas.find((x) => x.numero === numero) || { numero, regiao: '', tema: '' };
+  return { ...s, rotulo: `Semana ${numero}` };
+}

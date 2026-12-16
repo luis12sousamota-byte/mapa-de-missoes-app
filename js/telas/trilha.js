@@ -1,57 +1,82 @@
-// TELA TRILHA — o mapa das 8 semanas.
-// Semanas já feitas aparecem resumidas, a semana atual aparece aberta com os 7 dias,
-// e as próximas aparecem fechadas com cadeado.
+// TELA TRILHA — o mapa das 8 semanas, montado a partir do curso.json e dos arquivos de cada dia.
+// - Semanas anteriores: aparecem fechadas, com a opção de abrir e rever as missões.
+// - Semana atual: aberta, com os 7 dias (o de hoje brilha).
+// - Semanas futuras: com cadeado.
+// "Feito" de verdade (com o progresso do aluno) chega no Passo 4.
 
 import { icones } from '../componentes/icones.js';
 import { esc } from '../componentes/util.js';
-import { trilha } from '../dados-demo.js';
+import { diaAtual, lerCurso, lerMissao, liberado, montarId, NOMES_MOLDE, DIAS_SEMANA, ehOpcional } from '../conteudo.js';
+
+// Funções que chegam como desbloqueio ao longo da trilha.
+const DESBLOQUEIOS = {
+  2: 'Desbloqueia: Caderno, Flashcards, Conquistas e Lembretes',
+  3: 'Desbloqueia: Gráficos de progresso'
+};
 
 export const telaTrilha = {
-  html() {
-    const atual = trilha.find((s) => s.atual);
-    const feitasDias = trilha.filter((s) => s.concluida).length * 7 + 1;
+  async carregar() {
+    const [hoje, curso] = await Promise.all([diaAtual(), lerCurso()]);
+    // Lê os arquivos das semanas já liberadas (até a atual).
+    const semanas = await Promise.all(curso.semanas.map(async (s) => {
+      if (s.numero > hoje.semana) return { ...s, dias: null };
+      const dias = await Promise.all([1, 2, 3, 4, 5, 6, 7].map((d) => lerMissao(s.numero, d).catch(() => null)));
+      return { ...s, dias };
+    }));
+    return { hoje, semanas };
+  },
 
-    const blocos = trilha.map((s) => {
-      if (s.concluida) {
-        return `
-          <div class="cartao" style="flex-direction:row;align-items:center;gap:12px;padding:10px 12px">
-            <div style="width:36px;height:36px;border-radius:50%;background:var(--dourado-escuro);display:flex;align-items:center;justify-content:center">${icones.check()}</div>
-            <div><b style="font-size:14px">Semana ${s.numero} · ${esc(s.regiao)}</b><div class="texto-suave" style="font-size:12px">Concluída</div></div>
-          </div>
-          ${s.marco ? `<div class="marco">${esc(s.marco)}</div>` : ''}`;
+  html(_, { hoje, semanas }) {
+    const blocos = semanas.map((s) => {
+      const marco = DESBLOQUEIOS[s.numero] ? `<div class="marco">Semana ${s.numero} · ${DESBLOQUEIOS[s.numero]}</div>` : '';
+      if (!s.dias) {
+        return `${marco}<div class="semana-fechada linha">${icones.cadeado(18, '#8A7556')}<span>Semana ${s.numero} · ${esc(s.regiao)}</span></div>`;
       }
-      if (s.atual) {
-        const dias = s.dias.map((d) => {
-          const conteudo = d.estado === 'hoje'
-            ? `<span class="bolinha">${icones.play(18, '#1E1611')}</span>`
-            : d.estado === 'feito'
-              ? `<span class="bolinha">${icones.check()}</span>`
-              : d.estado === 'opcional'
-                ? '<span class="bolinha"></span>'
-                : `<span class="bolinha">${icones.cadeado(16)}</span>`;
-          const texto = `<span>${esc(d.rotulo)}${d.detalhe ? `<small>${esc(d.detalhe)}</small>` : ''}</span>`;
-          const classe = `dia ${d.estado}`;
-          // Só dá para abrir o dia de hoje e os dias já feitos.
-          return d.id && (d.estado === 'hoje' || d.estado === 'feito')
-            ? `<a class="${classe}" href="#/missao/${d.id}/1">${conteudo}${texto}</a>`
-            : `<div class="${classe}">${conteudo}${texto}</div>`;
-        }).join('');
-        return `
+      const atual = s.numero === hoje.semana;
+      const dias = `<div class="trilha-dias">${s.dias.map((m, i) => dia(s.numero, i + 1, m, hoje)).join('')}</div>`;
+      if (atual) {
+        return `${marco}
           <div class="linha entre" style="margin-top:4px">
             <h2 class="titulo" style="font-size:17px;color:var(--dourado)">Semana ${s.numero} · ${esc(s.regiao)}</h2>
-            <span class="texto-suave" style="font-size:12px">${esc(s.habilidade)}</span>
-          </div>
-          <div class="trilha-dias">${dias}</div>`;
+            <span class="texto-suave" style="font-size:12px">${esc(s.tema)}</span>
+          </div>${dias}`;
       }
-      return `<div class="semana-fechada linha">${icones.cadeado(18, '#8A7556')}<span>Semana ${s.numero} · ${esc(s.regiao)}</span></div>`;
+      return `${marco}
+        <details class="cartao semana-passada">
+          <summary class="linha" style="gap:12px">
+            <span style="width:36px;height:36px;border-radius:50%;background:var(--dourado-escuro);display:flex;align-items:center;justify-content:center">${icones.check()}</span>
+            <span class="cresce"><b style="font-size:14px">Semana ${s.numero} · ${esc(s.regiao)}</b><span class="texto-suave" style="display:block;font-size:12px">Toque para rever as missões</span></span>
+          </summary>${dias}
+        </details>`;
     }).join('');
 
+    const missoesLiberadas = (hoje.semana - 1) * 7 + hoje.dia;
     return `
       <header>
         <h1 class="titulo" style="font-size:22px">A Trilha</h1>
-        <span class="italico" style="font-size:16px;color:var(--suave-2)">Semana ${atual.numero} de 8 · ${feitasDias - 1} de 56 missões</span>
+        <span class="italico" style="font-size:16px;color:var(--suave-2)">Semana ${hoje.semana} de ${semanas.length} · ${missoesLiberadas} de ${semanas.length * 7} missões liberadas</span>
       </header>
-      ${blocos}
-    `;
+      ${blocos}`;
   }
 };
+
+function dia(semana, d, m, hoje) {
+  const ehHoje = semana === hoje.semana && d === hoje.dia;
+  const aberto = liberado(semana, d, hoje);
+  const opcional = ehOpcional(d);
+  const nomeMolde = m ? NOMES_MOLDE[m.molde] || m.molde : '';
+  const rotulo = `${DIAS_SEMANA[d - 1]}${nomeMolde ? ` · ${esc(nomeMolde)}` : ''}`;
+  const detalhe = !m ? (aberto ? 'Em preparação' : '')
+    : ehHoje ? `Hoje · ${esc(m.titulo)}`
+    : aberto ? esc(m.titulo)
+    : (semana === hoje.semana && d === hoje.dia + 1 ? 'Abre amanhã' : '');
+  const estado = ehHoje ? 'hoje' : opcional ? 'opcional' : aberto ? 'feito' : 'fechado';
+  const bolinha = ehHoje ? `<span class="bolinha">${icones.play(18, '#1E1611')}</span>`
+    : opcional ? '<span class="bolinha"></span>'
+    : aberto ? `<span class="bolinha">${icones.play(16, '#1E1611')}</span>`
+    : `<span class="bolinha">${icones.cadeado(16)}</span>`;
+  const texto = `<span>${rotulo}${opcional ? ' <small style="display:inline;color:var(--verde)">· bônus</small>' : ''}${detalhe ? `<small>${detalhe}</small>` : ''}</span>`;
+  return m && aberto
+    ? `<a class="dia ${estado}" href="#/missao/${montarId(semana, d)}/1">${bolinha}${texto}</a>`
+    : `<div class="dia ${estado}">${bolinha}${texto}</div>`;
+}

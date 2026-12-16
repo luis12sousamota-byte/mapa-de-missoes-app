@@ -1,0 +1,8 @@
+{
+  "observacao": "Cada item precisa de um código único (B001, B002…), que as missões usam para mostrar o conteúdo. nivel: A2, B1 ou A2-B1. tipo: Canal, Vídeo, Série, Podcast, Site, Livro.",
+  "itens": [
+    { "codigo": "B001", "titulo": "Exemplo de canal", "tipo": "Canal", "nivel": "A2", "interesses": ["Dia a dia"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." },
+    { "codigo": "B002", "titulo": "Exemplo de série", "tipo": "Série", "nivel": "B1", "interesses": ["Comédia"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." },
+    { "codigo": "B003", "titulo": "Exemplo de podcast", "tipo": "Podcast", "nivel": "A2-B1", "interesses": ["Viagem"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." }
+  ]
+}

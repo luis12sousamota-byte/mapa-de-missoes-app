@@ -1,0 +1,18 @@
+{
+  "dataInicio": null,
+  "observacao": "dataInicio: a segunda-feira em que a turma começa, no formato AAAA-MM-DD (ex.: 2027-02-15). Enquanto estiver null, o app mostra a semana 1, dia 1.",
+  "personagens": {
+    "emma": { "nome": "Emma" },
+    "leo": { "nome": "Leo" }
+  },
+  "semanas": [
+    { "numero": 1, "regiao": "O Acampamento", "tema": "Quem eu sou hoje", "habilidade": "Falar 1 minuto sobre você" },
+    { "numero": 2, "regiao": "A Trilha", "tema": "Rotina, hábitos e gostos", "habilidade": "Descrever seu dia, o que ama e o que não suporta" },
+    { "numero": 3, "regiao": "A Taverna", "tema": "Histórias que aconteceram", "habilidade": "Contar histórias" },
+    { "numero": 4, "regiao": "O Mercado", "tema": "Resolver coisas do dia a dia", "habilidade": "Pedir, explicar um problema, negociar" },
+    { "numero": 5, "regiao": "A Biblioteca", "tema": "Opiniões sobre o que você consome", "habilidade": "Recomendar e dizer por quê" },
+    { "numero": 6, "regiao": "O Observatório", "tema": "Metas e planos", "habilidade": "Falar dos seus planos" },
+    { "numero": 7, "regiao": "A Ponte", "tema": "Explicar e comparar", "habilidade": "Explicar, comparar, aconselhar" },
+    { "numero": 8, "regiao": "O Castelo", "tema": "A jornada completa", "habilidade": "Quem você era e quem é agora" }
+  ]
+}

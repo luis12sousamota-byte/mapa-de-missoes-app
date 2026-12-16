@@ -1,0 +1,103 @@
+{
+  "id": "s01-d1",
+  "semana": 1,
+  "dia": 1,
+  "molde": "escuta",
+  "titulo": "Quem eu sou hoje",
+  "resumo": "Ouça a Emma se apresentar e conte para ela quem você é hoje.",
+  "objetivo": "falar sobre você: o que você faz e do que você curte",
+  "personagem": "emma",
+  "video": null,
+
+  "expressaoDoDia": {
+    "texto": "to be into something",
+    "significado": "curtir muito algo, estar envolvido com algo",
+    "exemplo": "I'm really into cooking these days. I try a new recipe every weekend.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/o-que-significa-em-ingles/"
+  },
+
+  "expressoes": [
+    { "t": "I'm into…", "pt": "Eu curto…", "ex": "I'm into series and podcasts.", "exPt": "Eu curto séries e podcasts.", "audio": null },
+    { "t": "These days, I'm…", "pt": "Ultimamente, eu estou…", "ex": "These days, I'm learning to cook.", "exPt": "Ultimamente, eu estou aprendendo a cozinhar.", "audio": null },
+    { "t": "I'm the kind of person who…", "pt": "Sou o tipo de pessoa que…", "ex": "I'm the kind of person who loves mornings.", "exPt": "Sou o tipo de pessoa que ama as manhãs.", "audio": null }
+  ],
+
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Hi! I'm Emma. I'm so happy you're here! I sent you a voice message.",
+      "fala": "Hi! So, I'm Emma. I'm from Chicago, and I work as a graphic designer. These days, I'm learning to play the guitar. It's hard, but I love it! I'm into podcasts, coffee and long walks. What about you? Tell me about you! What do you do, and what are you into these days?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Responda a Emma: conte o que você faz e do que você curte, usando <b>I'm into…</b> e <b>These days, I'm…</b>",
+      "dicas": [
+        { "t": "I work as…", "pt": "Eu trabalho como…", "ex": "I work as a nurse." },
+        { "t": "I study…", "pt": "Eu estudo…", "ex": "I study engineering." },
+        { "t": "I live in…", "pt": "Eu moro em…", "ex": "I live in Campinas." },
+        { "t": "in my free time", "pt": "no meu tempo livre", "ex": "In my free time, I watch series." }
+      ],
+      "respostaEmma": "Oh, nice to meet you! I love that.",
+      "respostaModelo": "Hi Emma! I'm Ana. I work as a teacher, and I live in Campinas. I'm into series and k-pop. These days, I'm learning English, and I'm really enjoying it!",
+      "checklist": ["Disse o que eu faço", "Usei \"I'm into…\"", "Usei \"These days, I'm…\""]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Okay, one more question!",
+      "fala": "Okay, one more question! I'm the kind of person who wakes up early. I love mornings! What about you? What kind of person are you? Are you a morning person or a night owl?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Conte que tipo de pessoa você é, usando <b>I'm the kind of person who…</b>",
+      "dicas": [
+        { "t": "a morning person", "pt": "uma pessoa da manhã", "ex": "I'm not a morning person." },
+        { "t": "a night owl", "pt": "uma pessoa da noite (coruja)", "ex": "I'm a night owl. I sleep really late." },
+        { "t": "a homebody", "pt": "uma pessoa caseira", "ex": "I'm a homebody. I love staying in." }
+      ],
+      "respostaEmma": "Haha, I get it! We're very different.",
+      "respostaModelo": "I'm the kind of person who sleeps late. I'm a night owl! I'm into movies, so I usually watch something at night.",
+      "checklist": ["Usei \"I'm the kind of person who…\"", "Dei um exemplo do meu dia"]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Last challenge for today!",
+      "fala": "Last challenge for today! Record one minute about you. Who are you today? What do you do, what are you into, and what kind of person are you? Keep this audio. You'll listen to it again at the end of the journey!",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Grave cerca de 1 minuto: <b>quem é você hoje?</b> Use as 3 expressões. Este áudio volta na semana 8, para você ouvir o quanto evoluiu.",
+      "dicas": [
+        { "t": "I'm also…", "pt": "Eu também sou…", "ex": "I'm also a big fan of football." },
+        { "t": "My goal is to…", "pt": "Minha meta é…", "ex": "My goal is to speak English with confidence." }
+      ],
+      "respostaEmma": "Wow, that was great! Save this audio. You'll love hearing it in week 8.",
+      "respostaModelo": "Hi! I'm Ana. I work as a teacher, and I live in Campinas. I'm into series and k-pop. These days, I'm learning English. I'm the kind of person who sleeps late. My goal is to speak English with confidence.",
+      "checklist": ["Falei por cerca de 1 minuto", "Usei as 3 expressões", "Enviei o áudio para a comunidade"]
+    }
+  ],
+
+  "lightning": {
+    "tema": "Presente simples e contínuo",
+    "xp": 15,
+    "questoes": [
+      { "texto": "I ___ as a nurse.", "opcoes": ["work", "working", "works"], "certa": 0, "explicacao": "Com I, o verbo fica na forma base: I work." },
+      { "texto": "These days, I ___ to cook.", "opcoes": ["learn", "am learning", "learns"], "certa": 1, "explicacao": "These days fala de algo em andamento: I'm learning." },
+      { "texto": "She ___ podcasts. She listens every day.", "opcoes": ["is into", "into", "are into"], "certa": 0, "explicacao": "Com she, usamos is: She's into podcasts." },
+      { "texto": "What ___ you into?", "opcoes": ["is", "are", "do"], "certa": 1, "explicacao": "Com you, usamos are: What are you into?" },
+      { "texto": "I'm the kind of person who ___ early.", "opcoes": ["wake up", "wakes up", "waking up"], "certa": 1, "explicacao": "Depois de \"the kind of person who\", o verbo vai com -s: who wakes up." },
+      { "texto": "He ___ in São Paulo, but he's from Recife.", "opcoes": ["live", "lives", "living"], "certa": 1, "explicacao": "Com he, o presente simples ganha -s: he lives." }
+    ]
+  },
+
+  "flashcards": [
+    { "frente": "I'm into…", "verso": "Eu curto… — I'm into series and podcasts." },
+    { "frente": "These days, I'm…", "verso": "Ultimamente, eu estou… — These days, I'm learning to cook." },
+    { "frente": "I'm the kind of person who…", "verso": "Sou o tipo de pessoa que… — I'm the kind of person who loves mornings." }
+  ],
+
+  "barril": []
+}

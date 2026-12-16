@@ -1,0 +1,13 @@
+{
+  "observacao": "Técnicas das quintas-feiras (molde Exploração). A missão aponta para a técnica pelo id, por exemplo \"estrategia\": \"shadowing\".",
+  "tecnicas": [
+    { "id": "tres-passadas", "semana": 1, "nome": "Escuta em 3 passadas", "passos": ["Assista sem legenda e pegue a ideia geral.", "Assista com legenda em inglês e repare nas expressões.", "Assista de novo sem legenda e perceba quanto você entende agora."] },
+    { "id": "caca-expressoes", "semana": 2, "nome": "Caça às expressões", "passos": ["Assista ou leia prestando atenção em frases úteis.", "Escolha 3 expressões que você usaria.", "Anote no caderno com um exemplo seu."] },
+    { "id": "recontar", "semana": 3, "nome": "Recontar", "passos": ["Assista ou leia até o fim.", "Sem olhar de novo, conte com as suas palavras o que aconteceu.", "Volte ao conteúdo e veja o que faltou."] },
+    { "id": "shadowing", "semana": 4, "nome": "Shadowing", "passos": ["Escolha um trecho curto, de 10 a 20 segundos.", "Ouça uma vez prestando atenção no ritmo.", "Repita junto com o falante, frase por frase, imitando a entonação."] },
+    { "id": "resumo-opiniao", "semana": 5, "nome": "Resumo + opinião", "passos": ["Resuma o conteúdo em 3 frases.", "Diga em 1 frase o que você achou e por quê."] },
+    { "id": "voz-alta", "semana": 6, "nome": "Ler em voz alta e gravar", "passos": ["Escolha um parágrafo curto.", "Leia em voz alta e grave.", "Ouça o original e compare com a sua gravação."] },
+    { "id": "explicar", "semana": 7, "nome": "Explicar para alguém", "passos": ["Imagine um amigo que não viu o conteúdo.", "Explique para ele em 1 minuto, do jeito mais simples possível."] },
+    { "id": "plano-de-voo", "semana": 8, "nome": "Plano de voo", "passos": ["Escolha 2 conteúdos do Barril que você curte.", "Escolha 2 técnicas do seu Grimório.", "Monte a sua rotina: o que, quando e por quanto tempo."] }
+  ]
+}

@@ -3,7 +3,8 @@
 import { icones } from '../componentes/icones.js';
 import { esc } from '../componentes/util.js';
 import { estaInstalado, ehIphone, podeInstalarComUmToque, instalarAgora } from '../componentes/instalacao.js';
-import { aluno, barril } from '../dados-demo.js';
+import { aluno } from '../dados-demo.js';
+import { lerBarril } from '../conteudo.js';
 
 // ---------- ESTUDO ----------
 // Caderno e Flashcards chegam como desbloqueio da semana 2 (Passo 8).
@@ -20,8 +21,9 @@ export const telaEstudo = {
 };
 
 // ---------- BARRIL ----------
-// Biblioteca curada, com filtro por nível. No Passo 3 ela passa a vir do barril.json.
+// Biblioteca curada, com filtro por nível. Vem do arquivo conteudo/barril.json.
 export const telaBarril = {
+  async carregar() { return { barril: await lerBarril() }; },
   html() {
     return `
       <header>
@@ -33,10 +35,11 @@ export const telaBarril = {
       </div>
       <div id="listaBarril" style="display:flex;flex-direction:column;gap:10px"></div>`;
   },
-  ligar(raiz) {
+  ligar(raiz, _, { barril }) {
     const lista = raiz.querySelector('#listaBarril');
     const desenhar = (nivel) => {
-      const itens = barril.filter((b) => nivel === 'Todos' || b.nivel === nivel);
+      // Um item "A2-B1" aparece tanto no filtro A2 quanto no B1.
+      const itens = barril.filter((b) => nivel === 'Todos' || String(b.nivel).includes(nivel));
       lista.innerHTML = itens.map((b) => `
         <a class="cartao" href="${esc(b.link)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
           <div class="linha entre"><span class="rotulo" style="color:var(--verde)">${esc(b.tipo)} · ${esc(b.nivel)}</span>${icones.linkExterno()}</div>

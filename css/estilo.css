@@ -288,3 +288,26 @@ body.reserva-selo { --reserva-selo: 64px; }
 body.reserva-selo .nav { height: calc(var(--altura-nav) + var(--reserva-selo) + env(safe-area-inset-bottom)); padding-bottom: calc(var(--reserva-selo) + env(safe-area-inset-bottom)); }
 body.reserva-selo #tela { padding-bottom: calc(var(--altura-nav) + var(--reserva-selo) + 20px + env(safe-area-inset-bottom)); }
 body.reserva-selo.tela-cheia #tela { padding-bottom: 0; }
+
+.carregando { text-align: center; color: var(--suave); padding: 40px 0; }
+.explicacao { display: flex; flex-direction: column; gap: 4px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.explicacao.ok { background: rgba(143,193,160,.15); border: 1px solid var(--verde); }
+.explicacao.nao { background: rgba(224,138,91,.12); border: 1px solid var(--cobre); }
+.semana-passada summary { list-style: none; cursor: pointer; }
+.semana-passada summary::-webkit-details-marker { display: none; }
+.semana-passada[open] .trilha-dias { margin-top: 10px; }
+
+/* --- Pré-visualização (só para o professor) --- */
+.grade-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dia-previa { min-height: 44px; border-radius: 8px; border: 2px solid var(--borda); background: var(--madeira-3); font-size: 12px; font-weight: 600; padding: 0; }
+.dia-previa.pronto { border-color: var(--verde); }
+.dia-previa.problema { border-color: var(--cobre); background: #5A2A1D; }
+.dia-previa.vazio { opacity: .55; border-style: dashed; }
+.dia-previa.selecionado { outline: 2px solid var(--dourado); outline-offset: 2px; }
+.legenda-previa { display: flex; gap: 14px; font-size: 12px; color: var(--suave); }
+.legenda-previa span { display: flex; align-items: center; gap: 5px; }
+.ponto { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 2px solid; }
+.ponto.pronto { border-color: var(--verde); } .ponto.problema { border-color: var(--cobre); background: #5A2A1D; } .ponto.vazio { border-color: var(--borda); border-style: dashed; }
+.problemas { background: rgba(224,138,91,.12); border: 1px solid var(--cobre); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.problemas ul { margin: 6px 0 0; padding-left: 18px; }
+.tudo-certo { background: rgba(143,193,160,.15); border: 1px solid var(--verde); border-radius: 10px; padding: 10px 12px; font-size: 14px; }

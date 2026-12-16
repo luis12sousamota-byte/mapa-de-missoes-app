@@ -5,9 +5,10 @@
 // 2. o botão "voltar" do celular funciona naturalmente entre as telas.
 //
 // Cada tela é um objeto com:
-//   html(param)        → devolve o HTML da tela
-//   ligar(raiz, param) → (opcional) liga os botões; pode devolver uma função de "limpeza"
-//   telaCheia          → (opcional) true esconde a barra de navegação (usado na Missão)
+//   carregar(param)           → (opcional) busca o que a tela precisa (ex.: o JSON da missão)
+//   html(param, dados)        → devolve o HTML da tela
+//   ligar(raiz, param, dados) → (opcional) liga os botões; pode devolver uma função de "limpeza"
+//   telaCheia                 → (opcional) true esconde a barra de navegação (usado na Missão)
 
 import { icones } from './componentes/icones.js';
 import { RESERVAR_ESPACO_SELO } from './config.js';
@@ -16,6 +17,8 @@ import { telaMissao } from './telas/missao.js';
 import { telaTrilha } from './telas/trilha.js';
 import { telaRanking } from './telas/ranking.js';
 import { telaEstudo, telaBarril, telaPerfil, telaInstalar } from './telas/outras.js';
+import { telaPrevia } from './telas/previa.js';
+import { esc } from './componentes/util.js';
 
 const rotas = {
   hoje: telaHoje,
@@ -25,7 +28,8 @@ const rotas = {
   estudo: telaEstudo,
   barril: telaBarril,
   perfil: telaPerfil,
-  instalar: telaInstalar
+  instalar: telaInstalar,
+  previa: telaPrevia // página de pré-visualização do conteúdo (não aparece nas abas)
 };
 
 // As 5 abas da barra de baixo.
@@ -52,22 +56,37 @@ function lerEndereco() {
   return { nome, param: partes.slice(1).join('/') };
 }
 
-function mostrarTela() {
+let trocaAtual = 0; // evita que uma tela lenta apareça por cima de outra aberta depois
+
+async function mostrarTela() {
   const { nome, param } = lerEndereco();
   const tela = rotas[nome];
+  const minhaTroca = ++trocaAtual;
 
   // Antes de trocar de tela, a anterior desliga o que estava usando (ex.: microfone).
   if (limpezaAnterior) { limpezaAnterior(); limpezaAnterior = null; }
 
   document.body.classList.toggle('tela-cheia', !!tela.telaCheia);
-  areaTela.innerHTML = tela.html(param);
-  limpezaAnterior = tela.ligar?.(areaTela, param) || null;
-
-  // Marca a aba ativa (o Perfil e o Instalar não têm aba; a Missão esconde a barra).
   nav.querySelectorAll('a').forEach((a) => {
     if (a.dataset.rota === nome) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+
+  let dados = null;
+  if (tela.carregar) {
+    areaTela.innerHTML = '<p class="carregando" role="status">Carregando…</p>';
+    try {
+      dados = await tela.carregar(param);
+    } catch (erro) {
+      if (minhaTroca !== trocaAtual) return;
+      areaTela.innerHTML = `<div class="cartao"><b>Não deu para carregar.</b><span class="texto-suave">Confira a internet e tente de novo.</span><span class="texto-suave" style="font-size:12px">${esc(erro.message)}</span><button class="botao" onclick="location.reload()">Tentar de novo</button></div>`;
+      return;
+    }
+    if (minhaTroca !== trocaAtual) return; // o aluno já foi para outra tela
+  }
+
+  areaTela.innerHTML = tela.html(param, dados);
+  limpezaAnterior = tela.ligar?.(areaTela, param, dados) || null;
 
   window.scrollTo(0, 0);
   // Coloca o foco no topo da tela nova, para quem usa leitor de tela.

@@ -19,7 +19,7 @@
 import { icones, retrato } from '../componentes/icones.js';
 import { esc, mostrarXp, tocar, tocarComProgresso, duracaoFala, formatarTempo, onda, horaAgora } from '../componentes/util.js';
 import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/gravador.js';
-import { missaoDoDia, semanaAtual } from '../dados-demo.js';
+import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE } from '../conteudo.js';
 
 const XP_COMUNIDADE = 5;
 const NOMES = { emma: 'Emma', leo: 'Leo' };
@@ -27,8 +27,26 @@ const NOMES = { emma: 'Emma', leo: 'Leo' };
 export const telaMissao = {
   telaCheia: true,
 
-  html() {
-    const m = missaoDoDia; // no Passo 3: buscar a missão pelo id que vem no endereço
+  // Lê o id do endereço (#/missao/s01-d1/2), confere se o dia já foi liberado e abre o JSON.
+  async carregar(param) {
+    const [id, partes, origem] = String(param || '').split('/');
+    const pos = lerId(id);
+    if (!pos) return { erro: 'Missão não encontrada.' };
+    const hoje = await diaAtual();
+    // A página de pré-visualização (#/previa) pode abrir qualquer dia, para você conferir antes.
+    if (origem !== 'previa' && !liberado(pos.semana, pos.dia, hoje)) return { erro: 'Esta missão ainda não foi liberada.' };
+    const [missao, curso] = await Promise.all([lerMissao(pos.semana, pos.dia), lerCurso()]);
+    if (!missao) return { erro: 'Esta missão ainda está sendo preparada.' };
+    return { missao, partes, semana: curso.semanas.find((s) => s.numero === pos.semana) || { regiao: '' } };
+  },
+
+  html(_, dados) {
+    if (dados.erro) {
+      return `<div style="padding:24px 16px;display:flex;flex-direction:column;gap:12px">
+        <h1 class="titulo" style="font-size:20px">${esc(dados.erro)}</h1>
+        <a class="botao botao-dourado" href="#/hoje">Voltar para Hoje</a></div>`;
+    }
+    const m = dados.missao;
     return `
       <div class="missao-topo">
         <a href="#/hoje" class="botao-icone" style="border:none" aria-label="Sair da missão">${icones.fechar()}</a>
@@ -45,12 +63,14 @@ export const telaMissao = {
     `;
   },
 
-  ligar(raiz, param) {
-    const m = missaoDoDia;
+  ligar(raiz, _, dados) {
+    if (dados.erro) return;
+    const m = dados.missao;
+    const semanaAtual = dados.semana;
     const nome = NOMES[m.personagem] || 'Emma';
     // Quantas partes (camadas) o aluno escolheu na tela Hoje: 5 min = 1, 10 min = 2, 15 min = 3.
     // A missão termina quando ele completa essas partes; não há botão para ir além.
-    const alvo = Math.min(m.camadas.length, Math.max(1, Number(String(param || '').split('/')[1]) || 1));
+    const alvo = Math.min(m.camadas.length, Math.max(1, Number(dados.partes) || 1));
     const minutosTotais = m.camadas.slice(0, alvo).reduce((soma, c) => soma + c.minutos, 0);
 
     // ----- estado -----
@@ -90,7 +110,7 @@ export const telaMissao = {
       const v = m.video;
       $('#etapa').innerHTML = `
         <div class="prep">
-          <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(m.molde)}</span>
+          <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
           <div class="objetivo"><b>Objetivo:</b> no fim desta missão, você vai conseguir <b>${esc(m.objetivo)}</b>, por áudio ou texto.</div>
 
           <h2 class="subtitulo">Como fazer</h2>

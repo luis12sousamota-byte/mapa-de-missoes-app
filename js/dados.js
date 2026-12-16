@@ -94,8 +94,9 @@ export async function salvarPerfil({ apelido, avatar }) {
   const sb = await cliente();
   const usuario = await usuarioAtual();
   const { error } = await sb.from('perfis').upsert({ id: usuario.id, apelido: apelido.trim(), avatar });
-  if (!error) perfilCache = { apelido: apelido.trim(), avatar };
-  return !error;
+  if (error) { console.warn('Perfil não salvo:', error); salvarPerfil.ultimoErro = error.message; return false; }
+  perfilCache = { apelido: apelido.trim(), avatar };
+  return true;
 }
 
 // Reduz a foto para 256 px (fica pequena e rápida) e envia para o armazenamento.

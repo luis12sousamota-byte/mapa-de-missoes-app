@@ -137,7 +137,7 @@ export const telaExplorador = {
       const ok = await salvarPerfil({ apelido: $('#apelido').value, avatar });
       // Primeira vez: mostra as boas-vindas. Editando depois: volta para Hoje.
       if (ok) location.hash = perfil ? '#/hoje' : '#/boasvindas';
-      else { $('#mensagem').hidden = false; $('#mensagem').textContent = 'Não deu para salvar. Tente de novo.'; }
+      else { $('#mensagem').hidden = false; $('#mensagem').textContent = `Não deu para salvar. Tente de novo. (${salvarPerfil.ultimoErro || 'erro desconhecido'})`; }
     });
   }
 };

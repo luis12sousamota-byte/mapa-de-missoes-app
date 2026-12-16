@@ -177,3 +177,15 @@ alter table public.revisoes enable row level security;
 drop policy if exists "revisoes: só o dono" on public.revisoes;
 create policy "revisoes: só o dono" on public.revisoes
   for all to authenticated using (usuario = auth.uid()) with check (usuario = auth.uid());
+
+-- ---------------------------------------------------------------------
+-- 8. PERMISSÕES DE ACESSO
+--    Projetos novos do Supabase não liberam tabelas novas para o app automaticamente.
+--    Estas linhas liberam SÓ o necessário; as regras de cima (RLS) continuam valendo:
+--    cada aluno só mexe nos próprios dados.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.perfis to authenticated;
+grant select, insert on public.xp to authenticated;
+grant select, insert, update, delete on public.anotacoes to authenticated;
+grant select, insert, update, delete on public.revisoes to authenticated;

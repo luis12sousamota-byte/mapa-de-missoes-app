@@ -66,9 +66,9 @@ function escolherFormato() {
 
 // A extensão do arquivo precisa combinar com o formato, senão o WhatsApp pode não reconhecer.
 function extensaoDe(tipo) {
-  if (tipo.includes('mp4') || tipo.includes('aac')) return 'm4a';
+  if (tipo.includes('mp4') || tipo.includes('m4a') || tipo.includes('aac')) return 'm4a';
   if (tipo.includes('ogg')) return 'ogg';
-  return 'webm';
+  return 'weba'; // extensão de áudio WebM que o Chrome aceita compartilhar
 }
 
 // ---------- Estado da gravação ----------
@@ -179,11 +179,14 @@ const LEGENDA = '#TESTE · Mapa de Missões\nQuero feedback em: pronúncia';
 
 botaoCompartilhar.addEventListener('click', async () => {
   if (!audioGravado) return;
-  // O Chrome do Android recusa compartilhar arquivos cujo tipo traz detalhes extras,
-  // como "audio/mp4;codecs=opus" (foi o "Permission denied" do primeiro teste).
-  // Então mandamos só o tipo "limpo": tudo antes do ponto e vírgula.
-  const tipo = audioGravado.type.split(';')[0].trim() || 'audio/mp4';
-  const arquivo = new File([audioGravado], `missao-teste.${extensaoDe(tipo)}`, { type: tipo });
+  // O Chrome só deixa compartilhar arquivos de uma lista fechada de tipos.
+  // Nessa lista, o .m4a aparece como "audio/x-m4a" e NÃO como "audio/mp4"
+  // (por isso deu "Permission denied" nos testes anteriores).
+  // Então: tiramos os detalhes depois do ";" e trocamos audio/mp4 por audio/x-m4a.
+  // O áudio em si não muda, só o "rótulo" do arquivo.
+  const tipoLimpo = audioGravado.type.split(';')[0].trim() || 'audio/mp4';
+  const tipo = tipoLimpo === 'audio/mp4' ? 'audio/x-m4a' : tipoLimpo;
+  const arquivo = new File([audioGravado], `missao-teste.${extensaoDe(tipoLimpo)}`, { type: tipo });
   anotar('Tipo usado no compartilhamento', tipo);
 
   const aceitaArquivo = !!(navigator.canShare && navigator.canShare({ files: [arquivo] }));

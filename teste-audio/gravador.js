@@ -46,9 +46,12 @@ anotar('Tem compartilhar (Web Share)', 'share' in navigator ? 'sim' : 'não');
 // - Android (Chrome) costuma gravar em WebM/Opus.
 // Testamos do melhor para o pior e usamos o primeiro que o aparelho aceitar.
 // O MP4 vem primeiro porque é o formato que o WhatsApp trata melhor como áudio.
+// IMPORTANTE (descoberto no teste do Android): pedir só "audio/mp4" faz o Chrome gravar
+// em MP4 com codec Opus, que alguns iPhones não tocam no WhatsApp. Por isso pedimos
+// primeiro o MP4 com AAC (mp4a.40.2), que toca em qualquer celular.
 const FORMATOS = [
-  'audio/mp4',
   'audio/mp4;codecs=mp4a.40.2',
+  'audio/mp4',
   'audio/webm;codecs=opus',
   'audio/webm',
   'audio/ogg;codecs=opus'
@@ -176,8 +179,12 @@ const LEGENDA = '#TESTE · Mapa de Missões\nQuero feedback em: pronúncia';
 
 botaoCompartilhar.addEventListener('click', async () => {
   if (!audioGravado) return;
-  const tipo = audioGravado.type;
+  // O Chrome do Android recusa compartilhar arquivos cujo tipo traz detalhes extras,
+  // como "audio/mp4;codecs=opus" (foi o "Permission denied" do primeiro teste).
+  // Então mandamos só o tipo "limpo": tudo antes do ponto e vírgula.
+  const tipo = audioGravado.type.split(';')[0].trim() || 'audio/mp4';
   const arquivo = new File([audioGravado], `missao-teste.${extensaoDe(tipo)}`, { type: tipo });
+  anotar('Tipo usado no compartilhamento', tipo);
 
   const aceitaArquivo = !!(navigator.canShare && navigator.canShare({ files: [arquivo] }));
   anotar('Aceita compartilhar arquivo de áudio', aceitaArquivo ? 'sim' : 'NÃO');
@@ -195,7 +202,14 @@ botaoCompartilhar.addEventListener('click', async () => {
     mostrarEstado('Enviado! Confira no WhatsApp se chegou como áudio e se a legenda apareceu.');
   } catch (erro) {
     // AbortError = a pessoa fechou a folha de compartilhar sem escolher nada (não é erro de verdade).
-    anotar('Compartilhar áudio', erro.name === 'AbortError' ? 'cancelado pela pessoa' : `FALHOU (${erro.name}: ${erro.message})`);
+    if (erro.name === 'AbortError') {
+      anotar('Compartilhar áudio', 'cancelado pela pessoa');
+    } else {
+      anotar('Compartilhar áudio', `FALHOU (${erro.name}: ${erro.message})`);
+      // Plano B automático: se o envio direto falhar, oferecemos o download.
+      linkBaixar.hidden = false;
+      mostrarEstado('Não deu para enviar direto. Use "Baixar o áudio" e mande pelo WhatsApp.', true);
+    }
   }
 });
 

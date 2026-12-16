@@ -31,6 +31,9 @@ export function criarGravador({ aoTerminar, aoErrar, limiteSegundos = 180 }) {
   let pedacos = [];
   let inicio = 0;
   let limite = null;
+  let cancelado = false;
+  let analisador = null;   // mede o volume da voz, para animar as barrinhas durante a gravação
+  let contextoAudio = null;
 
   async function iniciar() {
     try {
@@ -47,14 +50,26 @@ export function criarGravador({ aoTerminar, aoErrar, limiteSegundos = 180 }) {
       aoErrar('Este navegador não conseguiu iniciar a gravação.');
       return false;
     }
+    // Medidor de volume (opcional: se o aparelho não deixar, a gravação funciona igual).
+    try {
+      contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
+      analisador = contextoAudio.createAnalyser();
+      analisador.fftSize = 64;
+      contextoAudio.createMediaStreamSource(microfone).connect(analisador);
+    } catch { analisador = null; }
+
+    cancelado = false;
     pedacos = [];
     gravador.ondataavailable = (e) => { if (e.data?.size) pedacos.push(e.data); };
     gravador.onstop = () => {
       microfone.getTracks().forEach((t) => t.stop()); // apaga o indicador de microfone do celular
+      contextoAudio?.close();
+      if (cancelado) return;
       const tipo = gravador.mimeType || 'audio/mp4';
       const blob = new Blob(pedacos, { type: tipo });
       const segundos = Math.max(1, Math.round((Date.now() - inicio) / 1000));
       if (!blob.size) { aoErrar('A gravação veio vazia. Tente de novo.'); return; }
+      if (segundos < 2) { aoErrar('Áudio muito curto. Tente de novo.'); return; }
       aoTerminar({ blob, segundos, url: URL.createObjectURL(blob) });
     };
     gravador.start();
@@ -68,8 +83,23 @@ export function criarGravador({ aoTerminar, aoErrar, limiteSegundos = 180 }) {
     if (gravador?.state === 'recording') gravador.stop();
   }
 
+  // Para sem enviar (botão "Cancelar").
+  function cancelar() {
+    cancelado = true;
+    parar();
+  }
+
+  // Volume atual da voz, de 0 a 1.
+  function nivel() {
+    if (!analisador) return 0.3;
+    const dados = new Uint8Array(analisador.frequencyBinCount);
+    analisador.getByteFrequencyData(dados);
+    return Math.min(1, dados.reduce((a, b) => a + b, 0) / dados.length / 120);
+  }
+
   const gravando = () => gravador?.state === 'recording';
-  return { iniciar, parar, gravando };
+  const segundosGravados = () => Math.floor((Date.now() - inicio) / 1000);
+  return { iniciar, parar, cancelar, gravando, nivel, segundosGravados };
 }
 
 // Compartilha o áudio (ou só texto) pela folha de compartilhar do celular.

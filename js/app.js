@@ -10,6 +10,7 @@
 //   telaCheia          → (opcional) true esconde a barra de navegação (usado na Missão)
 
 import { icones } from './componentes/icones.js';
+import { RESERVAR_ESPACO_SELO } from './config.js';
 import { telaHoje } from './telas/hoje.js';
 import { telaMissao } from './telas/missao.js';
 import { telaTrilha } from './telas/trilha.js';
@@ -35,6 +36,8 @@ const ABAS = [
   { rota: 'estudo', nome: 'Estudo' },
   { rota: 'barril', nome: 'Barril' }
 ];
+
+document.body.classList.toggle('reserva-selo', RESERVAR_ESPACO_SELO);
 
 const areaTela = document.getElementById('tela');
 const nav = document.getElementById('nav');

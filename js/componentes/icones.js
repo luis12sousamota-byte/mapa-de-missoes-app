@@ -24,7 +24,7 @@ export const icones = {
   linkExterno: (t = 14) => svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>', t, 'stroke="#C9A24A" stroke-width="2"'),
   play: (t = 20, cor = '#54656F') => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="${cor}" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`,
   pausa: (t = 20, cor = '#54656F') => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="${cor}" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
-  enviar: (t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="#54656F" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>`,
+  enviar: (t = 20, cor = '#54656F') => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="${cor}" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>`,
   microfone: (t = 22) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFFFFF"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#FFFFFF" stroke-width="2" fill="none"/></svg>`,
   parar: (t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#FFFFFF"/></svg>`,
   tiques: () => `<svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53BDEB" stroke-width="1.6" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 1 6-8"/></svg>`,

@@ -1,14 +1,22 @@
-// TELA MISSÃO — input + conversa no estilo de app de mensagens + painel de conferência.
+// TELA MISSÃO — segue a estrutura da missão demo, que funcionou bem com os alunos.
 //
 // Endereço: #/missao/<id>/<camadas escolhidas>  (ex.: #/missao/s03-d1/2 = "10 minutos")
-// Fluxo de cada camada:
-//   1. a Emma (ou o Leo) manda a mensagem;
-//   2. o aluno responde por ÁUDIO (microfone) ou TEXTO (campo de digitação);
-//   3. ganha XP e aparece o painel: checklist, resposta-modelo, enviar à comunidade, aprofundar.
+//
+// ETAPA 1 · PREPARAÇÃO
+//   Objetivo da missão → "Como fazer" em 3 passos → (vídeo, se o molde tiver) →
+//   Expressões da missão (cada uma com áudio, tradução, exemplo e tradução do exemplo).
+//
+// ETAPA 2 · CONVERSA (no estilo do WhatsApp)
+//   A Emma "digita", manda um texto e depois uma MENSAGEM DE VOZ com a pergunta.
+//   Embaixo do áudio, três ajudas: Ouvir mais devagar · Transcrição · Dicas para responder.
+//   Depois vem a tarefa ("Sua missão: …") e o aluno responde por ÁUDIO ou TEXTO.
+//   A Emma reage à resposta e aparece o painel: checklist, resposta-modelo,
+//   enviar à comunidade e aprofundar (próxima camada).
+//
 // O XP aqui ainda é só visual; no Passo 4 ele passa a ser salvo no Supabase.
 
 import { icones, retrato } from '../componentes/icones.js';
-import { esc, mostrarXp, tocar, onda, horaAgora } from '../componentes/util.js';
+import { esc, mostrarXp, tocar, tocarComProgresso, duracaoFala, formatarTempo, onda, horaAgora } from '../componentes/util.js';
 import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/gravador.js';
 import { missaoDoDia, semanaAtual } from '../dados-demo.js';
 
@@ -18,63 +26,41 @@ const NOMES = { emma: 'Emma', leo: 'Leo' };
 export const telaMissao = {
   telaCheia: true,
 
-  html(param) {
+  html() {
     const m = missaoDoDia; // no Passo 3: buscar a missão pelo id que vem no endereço
-    const nome = NOMES[m.personagem] || 'Emma';
     return `
       <div class="missao-topo">
         <a href="#/hoje" class="botao-icone" style="border:none" aria-label="Sair da missão">${icones.fechar()}</a>
         <div class="cresce">
           <div class="titulo" style="font-size:16px">${esc(m.titulo)}</div>
-          <div class="texto-suave" id="rotuloCamada" style="font-size:12px"></div>
+          <div class="texto-suave" id="rotuloEtapa" style="font-size:12px"></div>
         </div>
         <div class="linha" style="gap:4px;background:var(--madeira-2);border:1px solid var(--borda-forte);border-radius:999px;padding:6px 10px">
           ${icones.estrela(14, '#E2C27A')}<span class="xp" style="font-size:13px" id="xpSessao">0 XP</span>
         </div>
       </div>
       <div class="missao-segmentos" id="segmentos"></div>
-
-      <div class="input-missao" id="input"></div>
-
-      <section class="chat" aria-label="Conversa com ${nome}">
-        <div class="chat-topo">
-          <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0">${retrato(m.personagem, 38)}</div>
-          <div class="cresce"><div style="font-size:16px;font-weight:600">${nome}</div><small>online</small></div>
-        </div>
-        <div class="chat-mensagens" id="mensagens" aria-live="polite">
-          <span class="chat-data">HOJE</span>
-        </div>
-        <div class="chat-barra" id="barra">
-          <form class="chat-campo" id="formTexto">
-            <label for="campoTexto" class="oculto-visual">Escreva sua resposta</label>
-            <input id="campoTexto" autocomplete="off" placeholder="Escreva sua resposta">
-            <button class="chat-enviar" type="submit" aria-label="Enviar resposta escrita">${icones.enviar()}</button>
-          </form>
-          <button class="chat-microfone" id="microfone" aria-label="Gravar resposta em áudio">${icones.microfone()}</button>
-        </div>
-      </section>
-
-      <section class="painel-missao" id="painel" hidden></section>
+      <div id="etapa" class="etapa"></div>
     `;
   },
 
   ligar(raiz, param) {
     const m = missaoDoDia;
-    const [, alvoTexto] = String(param || '').split('/');
-    const alvo = Math.min(3, Math.max(1, Number(alvoTexto) || 1)); // quantas camadas o aluno escolheu
+    const nome = NOMES[m.personagem] || 'Emma';
+    const alvo = Math.min(3, Math.max(1, Number(String(param || '').split('/')[1]) || 1)); // camadas escolhidas
 
-    // ----- estado da missão -----
-    let camada = 0;          // camada atual (0, 1 ou 2)
+    // ----- estado -----
+    let camada = 0;
     let respondeu = false;
-    let ultima = null;       // { tipo: 'audio', blob } ou { tipo: 'texto', texto }
+    let ultima = null;          // { tipo: 'audio', blob } ou { tipo: 'texto', texto }
     let xpSessao = 0;
     let compartilhou = false;
-    let audioTocando = null;
-    let limparGravador = null; // função que desliga o microfone ao sair da tela
+    let pararSom = null;        // para o áudio que estiver tocando
+    let limparGravacao = null;  // desliga o microfone ao sair da tela
+    const temporizadores = [];  // "digitando…" etc.; cancelados ao sair da tela
 
     const $ = (s) => raiz.querySelector(s);
-    const mensagens = $('#mensagens');
-    const painel = $('#painel');
+    const esperar = (ms) => new Promise((ok) => temporizadores.push(setTimeout(ok, ms)));
 
     function somarXp(qtd) {
       xpSessao += qtd;
@@ -82,108 +68,306 @@ export const telaMissao = {
       mostrarXp(qtd);
     }
 
-    // ----- topo: camadas -----
-    function desenharTopo() {
+    function desenharTopo(etapa) {
       const c = m.camadas[camada];
-      $('#rotuloCamada').textContent = `Camada ${camada + 1} de ${m.camadas.length} · ${c.minutos} min`;
-      $('#segmentos').innerHTML = m.camadas.map((_, i) => `<div class="${i <= camada ? 'feito' : ''}"></div>`).join('');
+      $('#rotuloEtapa').textContent = etapa === 'prep'
+        ? `Preparação · ~${c.minutos * alvo} min`
+        : `Camada ${camada + 1} de ${m.camadas.length} · ${c.minutos} min`;
+      $('#segmentos').innerHTML = m.camadas.map((_, i) => `<div class="${etapa !== 'prep' && i <= camada ? 'feito' : ''}"></div>`).join('');
     }
 
-    // ----- input (vídeo, texto ou nada) -----
-    function desenharInput() {
-      const inp = m.camadas[camada].input;
-      const caixa = $('#input');
-      if (!inp) { caixa.innerHTML = ''; return; }
-      if (inp.tipo === 'youtube' && inp.videoId) {
-        // youtube-nocookie: versão do YouTube que não grava cookies de rastreamento antes do play.
-        const ini = inp.inicio ? `&start=${inp.inicio}` : '';
-        const fim = inp.fim ? `&end=${inp.fim}` : '';
-        caixa.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(inp.videoId)}?rel=0&playsinline=1${ini}${fim}" title="Vídeo da missão" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      } else {
-        // Sem vídeo (ou vídeo fora do ar): mostra o plano B em texto, com botão de ouvir.
-        caixa.innerHTML = `
-          <div class="cartao">
-            <div class="linha entre"><span class="rotulo" style="color:var(--verde)">Leia ou ouça</span>
-              <button class="botao-icone" id="ouvirInput" aria-label="Ouvir o texto">${icones.som()}</button></div>
-            <p style="margin:0;font-size:15px">${esc(inp.planoB)}</p>
-          </div>`;
-        $('#ouvirInput').addEventListener('click', () => tocar({ texto: inp.planoB }));
-      }
+    // =====================================================================
+    // ETAPA 1 · PREPARAÇÃO
+    // =====================================================================
+    function mostrarPreparacao() {
+      desenharTopo('prep');
+      const v = m.video;
+      $('#etapa').innerHTML = `
+        <div class="prep">
+          <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(m.molde)}</span>
+          <div class="objetivo"><b>Objetivo:</b> no fim desta missão, você vai conseguir <b>${esc(m.objetivo)}</b>, por áudio ou texto.</div>
+
+          <h2 class="subtitulo">Como fazer</h2>
+          <ol class="passos-missao">
+            <li><span class="n" style="background:var(--dourado)">1</span><div><b>Aprenda as expressões</b><small>Ouça cada uma e leia o exemplo</small></div></li>
+            <li><span class="n" style="background:var(--teal)">2</span><div><b>Ouça a ${nome}</b><small>Se precisar, use: mais devagar, transcrição e dicas</small></div></li>
+            <li><span class="n" style="background:var(--verde)">3</span><div><b>Responda a ${nome}</b><small>Por áudio ou texto, falando de você</small></div></li>
+          </ol>
+
+          ${v ? `
+            <h2 class="subtitulo">Assista</h2>
+            <p class="texto-suave" style="margin:0;font-size:14px">${esc(v.instrucao || '')}</p>
+            <iframe class="video" src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&playsinline=1${v.inicio ? `&start=${v.inicio}` : ''}${v.fim ? `&end=${v.fim}` : ''}" title="Vídeo da missão" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>` : ''}
+
+          <h2 class="subtitulo">Expressões da missão</h2>
+          ${m.expressoes.map((e, i) => `
+            <div class="expressao-item">
+              <div class="cresce">
+                <div class="expressao-t">${esc(e.t)}</div>
+                <div class="expressao-pt">${esc(e.pt)}</div>
+                <div class="expressao-ex">“${esc(e.ex)}”<i>${esc(e.exPt)}</i></div>
+              </div>
+              <button class="botao-icone" data-ouvir="${i}" aria-label="Ouvir o exemplo">${icones.som()}</button>
+            </div>`).join('')}
+
+          <button class="botao botao-dourado" id="irConversa" style="margin-top:8px;min-height:54px">Ir para a conversa com a ${nome}</button>
+        </div>`;
+
+      $('#etapa').querySelectorAll('[data-ouvir]').forEach((b) => b.addEventListener('click', () => {
+        const e = m.expressoes[Number(b.dataset.ouvir)];
+        tocar({ audio: e.audio, texto: e.ex });
+      }));
+      $('#irConversa').addEventListener('click', mostrarConversa);
     }
 
-    // ----- balões da conversa -----
-    function adicionar(html) {
-      mensagens.insertAdjacentHTML('beforeend', html);
-      mensagens.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
-
-    function mensagensDaCamada() {
-      const c = m.camadas[camada];
-      if (camada === 0) {
-        adicionar(`<span class="chat-aviso">Responda por <b>áudio (+${c.xpAudio} XP)</b> ou por <b>texto (+${c.xpTexto} XP)</b></span>`);
-      }
-      c.mensagens.forEach((msg, i) => {
-        const id = `msg${camada}-${i}`;
-        // Mensagem de voz (o áudio do ElevenLabs entra no Passo 3; por enquanto, a voz do celular)
-        adicionar(`
-          <div class="balao dela">
-            <div class="balao-audio">
-              <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0">${retrato(msg.de, 40)}</div>
-              <button class="play" data-ouvir="${id}" aria-label="Ouvir mensagem de ${NOMES[msg.de]}">${icones.play()}</button>
-              <div class="onda">${onda(24, 1.7 + i)}</div>
-            </div>
-            <span class="hora">${horaAgora()}</span>
+    // =====================================================================
+    // ETAPA 2 · CONVERSA
+    // =====================================================================
+    function mostrarConversa() {
+      pararSom?.();
+      desenharTopo('chat');
+      window.scrollTo(0, 0);
+      $('#etapa').innerHTML = `
+        <section class="chat" aria-label="Conversa com ${nome}">
+          <div class="chat-topo">
+            <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0">${retrato(m.personagem, 38)}</div>
+            <div class="cresce"><div style="font-size:16px;font-weight:600">${nome}</div><small id="statusContato">online</small></div>
           </div>
-          <div class="balao dela">${esc(msg.texto)}<span class="hora">${horaAgora()}</span></div>`);
-        mensagens.querySelector(`[data-ouvir="${id}"]`).addEventListener('click', () => tocar({ audio: msg.audio, texto: msg.texto }));
+          <div class="chat-mensagens" id="mensagens" aria-live="polite">
+            <span class="chat-data">HOJE</span>
+          </div>
+          <div class="chat-barra" id="barra" hidden></div>
+        </section>
+        <section class="painel-missao" id="painel" hidden></section>`;
+      iniciarCamada();
+    }
+
+    // ----- peças da conversa -----
+    const mensagens = () => $('#mensagens');
+    function rolarParaBaixo() { requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })); }
+    function adicionar(html) {
+      mensagens().insertAdjacentHTML('beforeend', html);
+      rolarParaBaixo();
+      return mensagens().lastElementChild;
+    }
+
+    async function digitando(ms) {
+      $('#statusContato').textContent = 'digitando…';
+      const bolinhas = adicionar('<div class="balao dela digitando" aria-label="digitando"><i></i><i></i><i></i></div>');
+      await esperar(ms);
+      bolinhas.remove();
+      $('#statusContato').textContent = 'online';
+    }
+
+    // Balão de voz: botão play, "onda" que acende conforme toca, duração.
+    function balaoVoz({ texto, audio, velocidade = 1, rotulo = '', de = m.personagem }) {
+      const balao = adicionar(`
+        <div class="balao dela">
+          ${rotulo}
+          <div class="balao-audio">
+            <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0">${retrato(de, 40)}</div>
+            <button class="play" aria-label="Ouvir mensagem de voz">${icones.play()}</button>
+            <div class="onda">${onda(26, 1.7)}</div>
+          </div>
+          <span class="hora">${formatarTempo(duracaoFala(texto, velocidade))} · ${horaAgora()}</span>
+        </div>`);
+      const botao = balao.querySelector('.play');
+      const barras = [...balao.querySelectorAll('.onda span')];
+      let tocando = false;
+      botao.addEventListener('click', () => {
+        if (tocando) { pararSom?.(); return; }
+        pararSom?.();
+        tocando = true;
+        botao.innerHTML = icones.pausa();
+        pararSom = tocarComProgresso({
+          audio, texto, velocidade,
+          aoAvancar: (p) => barras.forEach((b, i) => b.classList.toggle('ouvida', i / barras.length <= p)),
+          aoTerminar: () => { tocando = false; botao.innerHTML = icones.play(); pararSom = null; }
+        });
+      });
+      return balao;
+    }
+
+    // ----- uma camada da conversa -----
+    async function iniciarCamada() {
+      const c = m.camadas[camada];
+      respondeu = false;
+      ultima = null;
+      $('#painel').hidden = true;
+
+      if (camada === 0) adicionar(`<span class="chat-aviso">Responda por <b>áudio (+${c.xpAudio} XP)</b> ou por <b>texto (+${c.xpTexto} XP)</b></span>`);
+      await digitando(900);
+      adicionar(`<div class="balao dela">${esc(c.abertura)}<span class="hora">${horaAgora()}</span></div>`);
+      await digitando(1000);
+      balaoVoz({ texto: c.fala, audio: c.audio });
+
+      // As três ajudas
+      const ajudas = adicionar(`
+        <div class="ajudas">
+          <button class="ajuda" data-ajuda="lento">Ouvir mais devagar</button>
+          <button class="ajuda" data-ajuda="transcricao">Transcrição</button>
+          <button class="ajuda" data-ajuda="dicas">Dicas para responder</button>
+        </div>`);
+      ajudas.querySelectorAll('.ajuda').forEach((b) => b.addEventListener('click', () => usarAjuda(b.dataset.ajuda, b, ajudas)));
+
+      adicionar(`<div class="tarefa"><span class="rotulo">Sua missão</span><div>${c.tarefa}</div></div>`);
+      montarBarra();
+    }
+
+    function usarAjuda(tipo, botao, ajudas) {
+      const c = m.camadas[camada];
+      if (botao.classList.contains('usada') && tipo !== 'lento') return;
+      botao.classList.add('usada');
+      let painelAjuda = '';
+
+      if (tipo === 'lento') {
+        // Usa o arquivo lento do ElevenLabs, se existir; senão toca o normal a 75% da velocidade.
+        const balao = balaoVoz({
+          texto: c.fala,
+          audio: c.audioLento || c.audio,
+          velocidade: c.audioLento ? 1 : 0.75,
+          rotulo: '<span class="rotulo" style="color:#027EB5;font-size:11px;display:block;margin-bottom:4px">Versão mais devagar</span>'
+        });
+        ajudas.parentNode.insertBefore(balao, ajudas.nextSibling);
+        balao.querySelector('.play').click();
+        return;
+      }
+      if (tipo === 'transcricao') {
+        // Destaca na transcrição as expressões da missão.
+        let texto = esc(c.fala);
+        m.expressoes.forEach((e) => e.t.split(' / ').forEach((parte) => {
+          const chave = parte.replace('…', '').trim();
+          if (!chave) return;
+          texto = texto.replace(new RegExp(chave.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (achado) => `<mark>${achado}</mark>`);
+        }));
+        painelAjuda = `<div class="painel-ajuda"><span class="rotulo">Transcrição</span><div>${texto}</div></div>`;
+      }
+      if (tipo === 'dicas') {
+        painelAjuda = `
+          <div class="painel-ajuda">
+            <span class="rotulo">Use na sua resposta</span>
+            ${m.expressoes.map((e) => `<div class="dica"><b>${esc(e.t)}</b> · ${esc(e.pt)}</div>`).join('')}
+            <span class="rotulo" style="margin-top:8px">Vocabulário extra</span>
+            ${c.dicas.map((d) => `<div class="dica"><b>${esc(d.t)}</b> · ${esc(d.pt)}<i>“${esc(d.ex)}”</i></div>`).join('')}
+          </div>`;
+      }
+      const tarefas = mensagens().querySelectorAll('.tarefa');
+      tarefas[tarefas.length - 1].insertAdjacentHTML('beforebegin', painelAjuda);
+      rolarParaBaixo();
+    }
+
+    // ----- barra de resposta (igual ao WhatsApp: o botão é microfone; vira "enviar" quando há texto) -----
+    function montarBarra() {
+      const barra = $('#barra');
+      barra.hidden = false;
+      barra.innerHTML = `
+        <div class="chat-campo">
+          <label for="campoTexto" class="oculto-visual">Responda em inglês</label>
+          <textarea id="campoTexto" rows="1" placeholder="Responda em inglês…"></textarea>
+        </div>
+        <button class="chat-microfone" id="acao" aria-label="Gravar áudio">${icones.microfone()}</button>`;
+
+      const campo = $('#campoTexto');
+      const acao = $('#acao');
+      campo.addEventListener('input', () => {
+        campo.style.height = 'auto';
+        campo.style.height = Math.min(campo.scrollHeight, 120) + 'px';
+        const temTexto = !!campo.value.trim();
+        acao.innerHTML = temTexto ? icones.enviar(22, '#FFFFFF') : icones.microfone();
+        acao.setAttribute('aria-label', temTexto ? 'Enviar resposta escrita' : 'Gravar áudio');
+      });
+      acao.addEventListener('click', () => {
+        if (respondeu) return;
+        if (campo.value.trim()) responderComTexto(campo.value.trim());
+        else comecarGravacao();
       });
     }
 
-    // ----- respostas do aluno -----
+    function comecarGravacao() {
+      if (!podeGravar()) { adicionar('<span class="chat-aviso">Este navegador não grava áudio. Escreva sua resposta.</span>'); return; }
+      const gravador = criarGravador({
+        aoTerminar: responderComAudio,
+        aoErrar: (msg) => { adicionar(`<span class="chat-aviso">${esc(msg)}</span>`); montarBarra(); }
+      });
+      limparGravacao = () => gravador.cancelar();
+      gravador.iniciar().then((ok) => {
+        if (!ok) return;
+        const barra = $('#barra');
+        barra.innerHTML = `
+          <div class="gravacao">
+            <span class="ponto-gravando"></span>
+            <span class="tempo-gravando" id="tempoGravando">0:00</span>
+            <div class="nivel" id="nivel">${'<i></i>'.repeat(14)}</div>
+            <button class="cancelar" id="cancelarGravacao">Cancelar</button>
+          </div>
+          <button class="chat-microfone" id="enviarGravacao" aria-label="Enviar áudio">${icones.enviar(22, '#FFFFFF')}</button>`;
+        const barras = [...barra.querySelectorAll('#nivel i')];
+        const relogio = setInterval(() => {
+          const t = $('#tempoGravando');
+          if (!t) { clearInterval(relogio); return; }
+          t.textContent = formatarTempo(gravador.segundosGravados());
+          const n = gravador.nivel();
+          barras.forEach((b) => { b.style.height = `${4 + Math.random() * n * 22}px`; });
+        }, 120);
+        $('#cancelarGravacao').addEventListener('click', () => { clearInterval(relogio); gravador.cancelar(); montarBarra(); });
+        $('#enviarGravacao').addEventListener('click', () => { clearInterval(relogio); gravador.parar(); });
+      });
+    }
+
     function responderComTexto(texto) {
-      if (respondeu || !texto.trim()) return;
-      ultima = { tipo: 'texto', texto: texto.trim() };
-      adicionar(`<div class="balao minha">${esc(ultima.texto)}<span class="hora">${horaAgora()} ${icones.tiques()}</span></div>`);
-      concluirResposta(m.camadas[camada].xpTexto);
+      ultima = { tipo: 'texto', texto };
+      adicionar(`<div class="balao minha">${esc(texto)}<span class="hora">${horaAgora()} ${icones.tiques()}</span></div>`);
+      depoisDaResposta(m.camadas[camada].xpTexto);
     }
 
     function responderComAudio({ blob, segundos, url }) {
       ultima = { tipo: 'audio', blob };
-      const id = `minha${camada}`;
-      const dur = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}`;
-      adicionar(`
+      const balao = adicionar(`
         <div class="balao minha">
           <div class="balao-audio">
-            <button class="play" data-meu="${id}" aria-label="Ouvir sua resposta">${icones.play()}</button>
-            <div class="onda">${onda(24, 2.3)}</div>
+            <button class="play" aria-label="Ouvir sua resposta">${icones.play()}</button>
+            <div class="onda">${onda(26, 2.3)}</div>
             <div style="width:40px;height:40px;border-radius:50%;background:var(--madeira-3);display:flex;align-items:center;justify-content:center;flex-shrink:0">${icones.escudo(22)}</div>
           </div>
-          <span class="hora">${dur} · ${horaAgora()} ${icones.tiques()}</span>
+          <span class="hora">${formatarTempo(segundos)} · ${horaAgora()} ${icones.tiques()}</span>
         </div>`);
-      const botao = mensagens.querySelector(`[data-meu="${id}"]`);
+      const botao = balao.querySelector('.play');
+      const barras = [...balao.querySelectorAll('.onda span')];
       const player = new Audio(url);
+      player.ontimeupdate = () => {
+        const p = player.duration && isFinite(player.duration) ? player.currentTime / player.duration : 0;
+        barras.forEach((b, i) => b.classList.toggle('ouvida', i / barras.length <= p));
+      };
+      player.onended = () => { botao.innerHTML = icones.play(); pararSom = null; };
       botao.addEventListener('click', () => {
-        if (audioTocando && audioTocando !== player) audioTocando.pause();
-        if (player.paused) { player.play(); audioTocando = player; botao.innerHTML = icones.pausa(); }
-        else { player.pause(); botao.innerHTML = icones.play(); }
+        if (player.paused) {
+          pararSom?.();
+          player.currentTime = 0;
+          player.play();
+          botao.innerHTML = icones.pausa();
+          pararSom = () => { player.pause(); botao.innerHTML = icones.play(); pararSom = null; };
+        } else pararSom?.();
       });
-      player.addEventListener('ended', () => { botao.innerHTML = icones.play(); });
-      concluirResposta(m.camadas[camada].xpAudio);
+      depoisDaResposta(m.camadas[camada].xpAudio);
     }
 
-    function concluirResposta(xp) {
+    async function depoisDaResposta(xp) {
       respondeu = true;
-      somarXp(xp);
+      limparGravacao = null;
       $('#barra').hidden = true;
+      somarXp(xp);
+      await digitando(1300);
+      adicionar(`<div class="balao dela">${esc(m.camadas[camada].respostaEmma)}<span class="hora">${horaAgora()}</span></div>`);
       desenharPainel();
     }
 
-    // ----- painel de conferência -----
+    // ----- painel depois da resposta -----
     function desenharPainel() {
       const c = m.camadas[camada];
       const temProxima = camada + 1 < m.camadas.length;
       const proxima = temProxima ? m.camadas[camada + 1] : null;
       const sugerida = camada + 1 < alvo; // o aluno escolheu mais tempo do que já fez
+      const painel = $('#painel');
 
       painel.hidden = false;
       painel.innerHTML = `
@@ -191,7 +375,11 @@ export const telaMissao = {
           <div class="linha entre"><b style="font-size:14px">Confira sua resposta</b>
             <button class="botao" id="verModelo" style="min-height:36px;border:none;color:var(--teal);padding:0">Ver resposta-modelo</button></div>
           ${c.checklist.map((item, i) => `<label><input type="checkbox" id="ck${i}">${esc(item)}</label>`).join('')}
-          <div class="modelo" id="modelo" hidden>${esc(c.respostaModelo)}</div>
+          <div class="modelo" id="modelo" hidden>
+            <div class="linha entre"><b style="font-size:13px">Resposta-modelo</b>
+              <button class="botao-icone" id="ouvirModelo" style="width:36px;height:36px;border-color:var(--teal)" aria-label="Ouvir a resposta-modelo">${icones.som(16)}</button></div>
+            <div>${esc(c.respostaModelo)}</div>
+          </div>
         </div>
         <div class="linha" style="flex-wrap:wrap;gap:6px" role="group" aria-label="Quero feedback em">
           <span style="font-size:13px;color:var(--marrom-rotulo)">Feedback em:</span>
@@ -203,90 +391,52 @@ export const telaMissao = {
             ? `<button class="botao-acao botao-teal" id="aprofundar">${sugerida ? 'Continuar' : 'Aprofundar'} · ${proxima.minutos} min<small>+${proxima.xpAudio} XP</small></button>`
             : `<a class="botao-acao botao-teal" href="#/hoje">Concluir missão<small>${xpSessao} XP hoje</small></a>`}
         </div>
-        ${temProxima && !sugerida ? `<a href="#/hoje" style="text-align:center;font-size:14px;color:var(--marrom-rotulo);min-height:32px">Terminar por hoje</a>` : ''}
-      `;
+        ${temProxima && !sugerida ? '<a href="#/hoje" style="text-align:center;font-size:14px;color:var(--marrom-rotulo);min-height:32px">Terminar por hoje</a>' : ''}`;
 
-      painel.querySelector('#verModelo').addEventListener('click', () => {
-        const caixa = painel.querySelector('#modelo');
-        caixa.hidden = !caixa.hidden;
-      });
-      painel.querySelector('#comunidade').addEventListener('click', enviarComunidade);
-      painel.querySelector('#aprofundar')?.addEventListener('click', aprofundar);
-      painel.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      $('#verModelo').addEventListener('click', () => { const x = $('#modelo'); x.hidden = !x.hidden; });
+      $('#ouvirModelo').addEventListener('click', () => tocar({ texto: c.respostaModelo }));
+      $('#comunidade').addEventListener('click', enviarComunidade);
+      $('#aprofundar')?.addEventListener('click', aprofundar);
+      rolarParaBaixo();
     }
 
-    // Monta a legenda com a etiqueta da missão (#S03D1) e o tipo de feedback pedido.
+    // Legenda com a etiqueta da missão (#S03D1) e o tipo de feedback pedido.
     function legenda() {
-      const pedidos = [...painel.querySelectorAll('.feedback:checked')].map((i) => i.value);
+      const pedidos = [...raiz.querySelectorAll('.feedback:checked')].map((i) => i.value);
       const etiqueta = `#S${String(m.semana).padStart(2, '0')}D${m.dia}`;
-      const pergunta = m.camadas[camada].mensagens.at(-1)?.texto || '';
-      return `${etiqueta} · ${semanaAtual.regiao}\n“${pergunta}”${pedidos.length ? `\nQuero feedback em: ${pedidos.join(', ')}` : ''}`;
+      return `${etiqueta} · ${semanaAtual.regiao} · ${m.titulo}${pedidos.length ? `\nQuero feedback em: ${pedidos.join(', ')}` : ''}`;
     }
 
     async function enviarComunidade() {
       const texto = ultima.tipo === 'texto' ? `${legenda()}\n\n${ultima.texto}` : legenda();
       const resultado = await compartilhar({ blob: ultima.tipo === 'audio' ? ultima.blob : null, texto, nomeArquivo: `missao-${m.id}` });
+      const aviso = $('#comunidade small');
       if (resultado === 'ok') {
         if (!compartilhou) { compartilhou = true; somarXp(XP_COMUNIDADE); }
-        painel.querySelector('#comunidade small').textContent = 'enviado';
+        aviso.textContent = 'enviado';
       } else if (resultado === 'falhou' && ultima.tipo === 'audio') {
-        baixar(ultima.blob, `missao-${m.id}`); // plano B: baixa o áudio para mandar pelo WhatsApp
-        painel.querySelector('#comunidade small').textContent = 'áudio baixado: envie pelo WhatsApp';
+        baixar(ultima.blob, `missao-${m.id}`); // plano B
+        aviso.textContent = 'áudio baixado: envie pelo WhatsApp';
       }
     }
 
     function aprofundar() {
       camada++;
-      respondeu = false;
-      ultima = null;
-      painel.hidden = true;
-      $('#barra').hidden = false;
-      desenharTopo();
-      desenharInput();
-      mensagensDaCamada();
-    }
-
-    // ----- barra de resposta -----
-    $('#formTexto').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const campo = $('#campoTexto');
-      responderComTexto(campo.value);
-      campo.value = '';
-      campo.blur();
-    });
-
-    const botaoMic = $('#microfone');
-    if (!podeGravar()) {
-      botaoMic.hidden = true; // aparelho sem gravador: fica só a resposta escrita
-    } else {
-      const gravador = criarGravador({
-        aoTerminar: responderComAudio,
-        aoErrar: (msg) => adicionar(`<span class="chat-aviso">${esc(msg)}</span>`)
-      });
-      botaoMic.addEventListener('click', async () => {
-        if (gravador.gravando()) {
-          gravador.parar();
-          botaoMic.classList.remove('gravando');
-          botaoMic.innerHTML = icones.microfone();
-          $('#formTexto').hidden = false;
-          $('#avisoGravando')?.remove();
-        } else if (!respondeu && await gravador.iniciar()) {
-          botaoMic.classList.add('gravando');
-          botaoMic.innerHTML = icones.parar();
-          botaoMic.setAttribute('aria-label', 'Parar a gravação');
-          $('#formTexto').hidden = true;
-          $('#barra').insertAdjacentHTML('afterbegin', '<span class="chat-gravando cresce" id="avisoGravando">Gravando… toque para parar</span>');
-        }
-      });
-      // Se o aluno sair da tela gravando, desliga o microfone.
-      limparGravador = () => gravador.parar();
+      desenharTopo('chat');
+      $('#painel').hidden = true;
+      adicionar(`<span class="chat-data">Camada ${camada + 1} · +${m.camadas[camada].minutos} min</span>`);
+      iniciarCamada();
     }
 
     // ----- começo -----
-    desenharTopo();
-    desenharInput();
-    mensagensDaCamada();
+    mostrarPreparacao();
 
-    return () => { limparGravador?.(); audioTocando?.pause(); speechSynthesis?.cancel(); };
+    // Limpeza ao sair da tela: para o som, desliga o microfone, cancela os "digitando…".
+    return () => {
+      pararSom?.();
+      limparGravacao?.();
+      temporizadores.forEach(clearTimeout);
+      speechSynthesis?.cancel();
+    };
   }
 };

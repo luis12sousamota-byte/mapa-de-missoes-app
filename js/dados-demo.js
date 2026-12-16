@@ -20,8 +20,11 @@ export const missaoDoDia = {
   dia: 1,
   molde: 'Escuta',
   titulo: 'O voo que nunca saiu',
-  resumo: 'Conte para a Emma um perrengue de viagem seu.',
+  resumo: 'Ouça o perrengue de aeroporto da Emma e conte um perrengue de viagem seu.',
+  objetivo: 'contar um perrengue de viagem em inglês, com começo, meio e fim',
   personagem: 'emma',
+
+  // Expressão do dia (aparece na tela Hoje)
   expressao: {
     texto: 'the funny thing is…',
     significado: 'o engraçado é que…',
@@ -29,33 +32,62 @@ export const missaoDoDia = {
     audio: null,
     linkExtra: 'https://www.mairovergara.com/category/o-que-significa-em-ingles/'
   },
+
+  // Vídeo da missão (molde Escuta). Sem vídeo: a própria mensagem de voz da Emma é o input.
+  video: null, // ex.: { id: 'abc123', inicio: 35, fim: 95, instrucao: 'Assista ao trecho e preste atenção em como ela conta a história.' }
+
+  // Expressões da missão: cada uma com tradução, frase de exemplo e tradução do exemplo.
+  expressoes: [
+    { t: 'So, the other day…', pt: 'Então, outro dia…', ex: 'So, the other day I went to the airport.', exPt: 'Então, outro dia eu fui ao aeroporto.' },
+    { t: 'Then… / After that…', pt: 'Depois… / Depois disso…', ex: 'Then the taxi was late. After that, I ran to the gate.', exPt: 'Depois o táxi atrasou. Depois disso, eu corri para o portão.' },
+    { t: 'The funny thing is…', pt: 'O engraçado é que…', ex: 'The funny thing is, the flight was delayed anyway.', exPt: 'O engraçado é que o voo atrasou de qualquer jeito.' }
+  ],
+
   camadas: [
     {
       minutos: 5, xpAudio: 30, xpTexto: 20,
-      input: { tipo: 'youtube', videoId: null, planoB: 'A traveler tells how she missed a flight in Lisbon. First, the taxi was late. Then, the security line was huge. Suddenly, she heard her name… The funny thing is, the flight was delayed anyway.' },
-      mensagens: [
-        { de: 'emma', texto: 'Haha, that airport story was crazy! Has anything like that ever happened to you?' }
+      abertura: 'Hey! You won’t believe what happened to me at the airport. I sent you a voice message.',
+      fala: 'So, the other day I went to the airport to fly to Lisbon. First, my taxi was late. Then, the security line was huge. After that, I ran to the gate… and suddenly I heard my name! The funny thing is, the flight was delayed anyway! Has anything like that ever happened to you? Tell me about a trip that went wrong.',
+      audio: null, audioLento: null,
+      tarefa: 'Responda à Emma: conte um perrengue de viagem seu usando <b>Then…</b> e <b>The funny thing is…</b>',
+      dicas: [
+        { t: 'miss a flight', pt: 'perder um voo', ex: 'I missed my flight to Recife.' },
+        { t: 'get lost', pt: 'se perder', ex: 'We got lost in the city center.' },
+        { t: 'lose my luggage', pt: 'perder minha mala', ex: 'The airline lost my luggage.' },
+        { t: 'be stuck', pt: 'ficar preso, empacado', ex: 'I was stuck at the airport for six hours.' }
       ],
-      respostaModelo: 'Oh yes! Last year my flight was cancelled. Then I slept at the airport… The funny thing is, I made a new friend there!',
-      checklist: ['Usei "then" ou "after that"', 'Contei começo, meio e fim', 'Usei "the funny thing is…"']
+      respostaEmma: 'Oh no, what a story! I can totally picture it.',
+      respostaModelo: 'Oh yes! So, the other day I went to Rio by bus. Then the bus broke down on the road. After that, we waited for three hours. The funny thing is, I made a new friend there!',
+      checklist: ['Usei "Then…" ou "After that…"', 'Contei começo, meio e fim', 'Usei "The funny thing is…"']
     },
     {
       minutos: 5, xpAudio: 20, xpTexto: 15,
-      input: null,
-      mensagens: [
-        { de: 'emma', texto: 'No way! And how did it end? Tell me what happened after that.' }
+      abertura: 'Wait, I want to know more!',
+      fala: 'So, how did it end? What happened after that? Please tell me there was a happy ending!',
+      audio: null, audioLento: null,
+      tarefa: 'Conte o final da história usando <b>After that…</b> e <b>suddenly</b>',
+      dicas: [
+        { t: 'in the end', pt: 'no fim', ex: 'In the end, everything was fine.' },
+        { t: 'finally', pt: 'finalmente', ex: 'We finally got a new flight.' },
+        { t: 'luckily', pt: 'por sorte', ex: 'Luckily, my friend picked me up.' }
       ],
-      respostaModelo: 'After that, I finally got a new flight. Suddenly, everything was fine!',
-      checklist: ['Usei "after that"', 'Usei "suddenly"']
+      respostaEmma: 'Haha, what an ending! Thanks for telling me.',
+      respostaModelo: 'After that, a new bus came. Suddenly, everyone started singing! In the end, we arrived at midnight, but it was fun.',
+      checklist: ['Usei "After that…"', 'Usei "suddenly"', 'Contei como terminou']
     },
     {
       minutos: 5, xpAudio: 20, xpTexto: 15,
-      input: null,
-      mensagens: [
-        { de: 'emma', texto: 'Love it! Last challenge: tell the whole story again in one minute, from the beginning.' }
+      abertura: 'Last challenge for today!',
+      fala: 'Okay, last challenge! Can you tell me the whole story again, from the beginning, in about one minute? Start with: So, the other day…',
+      audio: null, audioLento: null,
+      tarefa: 'Reconte a história inteira em cerca de 1 minuto, começando com <b>So, the other day…</b>',
+      dicas: [
+        { t: 'at first', pt: 'no começo', ex: 'At first, I was really nervous.' },
+        { t: 'it turned out that…', pt: 'acabou que…', ex: 'It turned out that the flight was cancelled.' }
       ],
-      respostaModelo: 'So, last year I was going to Recife. First, … Then, … The funny thing is, …',
-      checklist: ['Falei por cerca de 1 minuto', 'Usei 3 expressões da semana']
+      respostaEmma: 'That was amazing! Your story was super clear from beginning to end.',
+      respostaModelo: 'So, the other day I went to Rio by bus. At first, everything was fine. Then the bus broke down… After that… The funny thing is…',
+      checklist: ['Falei por cerca de 1 minuto', 'Usei as 3 expressões da missão']
     }
   ]
 };

@@ -60,3 +60,44 @@ export function onda(quantidade = 28, semente = 1.7) {
 export function horaAgora() {
   return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 }
+
+// Toca uma fala avisando o progresso (0 a 1), para acender a "onda" do balão de voz.
+// - Com arquivo (ElevenLabs): usa o tempo real do áudio.
+// - Sem arquivo: usa a voz do celular e estima a duração pelo número de palavras.
+// "velocidade" 0.75 = versão mais devagar. Devolve uma função que para o som.
+export function tocarComProgresso({ audio, texto, velocidade = 1, aoAvancar, aoTerminar }) {
+  if (audioAtual) { audioAtual.pause(); audioAtual = null; }
+  speechSynthesis?.cancel();
+  let relogio = null;
+  const fim = () => { clearInterval(relogio); aoAvancar?.(1); aoTerminar?.(); };
+
+  if (audio) {
+    const a = new Audio(audio);
+    a.playbackRate = velocidade;
+    audioAtual = a;
+    a.ontimeupdate = () => a.duration && aoAvancar?.(a.currentTime / a.duration);
+    a.onended = fim;
+    a.play().catch(() => { audioAtual = null; tocarComProgresso({ texto, velocidade, aoAvancar, aoTerminar }); });
+    return () => { a.pause(); clearInterval(relogio); aoTerminar?.(); };
+  }
+
+  if (!texto || !('speechSynthesis' in window)) { aoTerminar?.(); return () => {}; }
+  const fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = 'en-US';
+  fala.rate = 0.95 * velocidade;
+  const duracaoEstimada = (texto.split(/\s+/).length / 2.6) / velocidade; // segundos
+  const inicio = Date.now();
+  relogio = setInterval(() => aoAvancar?.(Math.min(0.98, (Date.now() - inicio) / 1000 / duracaoEstimada)), 150);
+  fala.onend = fim;
+  speechSynthesis.speak(fala);
+  return () => { speechSynthesis.cancel(); clearInterval(relogio); aoTerminar?.(); };
+}
+
+// Duração estimada (em segundos) de uma fala, para mostrar "0:14" no balão.
+export function duracaoFala(texto, velocidade = 1) {
+  return Math.max(2, Math.round((String(texto).split(/\s+/).length / 2.6) / velocidade));
+}
+
+export function formatarTempo(segundos) {
+  return `${Math.floor(segundos / 60)}:${String(Math.round(segundos) % 60).padStart(2, '0')}`;
+}

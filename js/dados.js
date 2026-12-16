@@ -52,7 +52,12 @@ export async function enviarCodigo(email) {
   if (erroLista) return 'Não deu para conferir o e-mail agora. Tente de novo.';
   if (!autorizado) return 'nao-autorizado';
   const { error } = await sb.auth.signInWithOtp({ email: limpo, options: { shouldCreateUser: true } });
-  if (error) return error.status === 429 ? 'Muitas tentativas. Espere um minuto e tente de novo.' : 'Não deu para enviar o código. Tente de novo.';
+  if (error) {
+    console.warn('Erro ao enviar código:', error);
+    if (error.status === 429) return 'Muitas tentativas. Espere um minuto e tente de novo.';
+    // O detalhe técnico entre parênteses ajuda a descobrir o problema (ex.: configuração do e-mail).
+    return `Não deu para enviar o código. Tente de novo. (${error.message || error.status || 'erro desconhecido'})`;
+  }
   return 'ok';
 }
 

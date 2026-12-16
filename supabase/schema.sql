@@ -142,3 +142,38 @@ drop policy if exists "avatares: cada um troca o seu" on storage.objects;
 create policy "avatares: cada um troca o seu" on storage.objects
   for update to authenticated
   using (bucket_id = 'avatares' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ---------------------------------------------------------------------
+-- 6. CADERNO (anotações do aluno). Desbloqueia na semana 2.
+--    tipo = 'expressao' → vira flashcard sozinha (frente = expressão, verso = significado/exemplo)
+--    tipo = 'livre'     → só vira flashcard se o aluno pedir (preenchendo frente e verso)
+-- ---------------------------------------------------------------------
+create table if not exists public.anotacoes (
+  id bigint generated always as identity primary key,
+  usuario uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  tipo text not null check (tipo in ('expressao', 'livre')),
+  texto text,                                   -- anotação livre
+  frente text,                                  -- expressão (ou frente do flashcard)
+  verso text,                                   -- significado / exemplo
+  criado_em timestamptz not null default now()
+);
+alter table public.anotacoes enable row level security;
+drop policy if exists "anotacoes: só o dono" on public.anotacoes;
+create policy "anotacoes: só o dono" on public.anotacoes
+  for all to authenticated using (usuario = auth.uid()) with check (usuario = auth.uid());
+
+-- ---------------------------------------------------------------------
+-- 7. REVISÃO DOS FLASHCARDS (sistema de caixas / Leitner)
+--    caixa 1 = revisa amanhã … caixa 5 = revisa daqui a 30 dias. Errou: volta para a caixa 1.
+-- ---------------------------------------------------------------------
+create table if not exists public.revisoes (
+  usuario uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  cartao text not null,                         -- "s01-d1:0" (deck pronto) ou "meu:15" (caderno)
+  caixa int not null default 1 check (caixa between 1 and 5),
+  revisar_em date not null,
+  primary key (usuario, cartao)
+);
+alter table public.revisoes enable row level security;
+drop policy if exists "revisoes: só o dono" on public.revisoes;
+create policy "revisoes: só o dono" on public.revisoes
+  for all to authenticated using (usuario = auth.uid()) with check (usuario = auth.uid());

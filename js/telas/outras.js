@@ -1,4 +1,4 @@
-// Telas menores: Estudo (bloqueada até a semana 2), Barril, Perfil e Instalar.
+// Telas menores: Barril, Perfil e Instalar.
 
 import { icones } from '../componentes/icones.js';
 import { esc } from '../componentes/util.js';
@@ -6,20 +6,6 @@ import { estaInstalado, ehIphone, podeInstalarComUmToque, instalarAgora } from '
 import { resumoDoAluno, sair, modoDemo } from '../dados.js';
 import { avatarHtml } from '../componentes/avatar.js';
 import { lerBarril } from '../conteudo.js';
-
-// ---------- ESTUDO ----------
-// Caderno e Flashcards chegam como desbloqueio da semana 2 (Passo 8).
-export const telaEstudo = {
-  html() {
-    return `
-      <header><h1 class="titulo" style="font-size:22px">Estudo</h1></header>
-      <div class="cartao cadeado">
-        <div style="display:flex;justify-content:center">${icones.cadeado(40, '#C9A24A')}</div>
-        <h2 class="titulo" style="font-size:18px">Caderno do Explorador</h2>
-        <p class="texto-suave" style="margin:0">Desbloqueia na semana 2. Aqui você vai anotar expressões que viram flashcards sozinhas e revisar os decks de cada semana.</p>
-      </div>`;
-  }
-};
 
 // ---------- BARRIL ----------
 // Biblioteca curada (conteudo/barril.json), com filtros por nível e por categoria.

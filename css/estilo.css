@@ -337,3 +337,11 @@ body.sem-nav .nav { display: none; }
 .pontos { display: flex; justify-content: center; gap: 8px; }
 .pontos i { width: 8px; height: 8px; border-radius: 50%; background: var(--borda-forte); }
 .pontos i.ativo { background: var(--dourado); width: 22px; border-radius: 4px; }
+
+/* --- Estudo --- */
+.aba-link { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 9px; color: var(--suave-2); text-decoration: none; font-size: 13px; }
+.aba-link[aria-selected="true"] { background: var(--dourado); color: var(--madeira); font-weight: 600; }
+.flashcard { background: var(--pergaminho); color: var(--tinta); border-radius: 18px; min-height: 220px; padding: 24px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.flashcard-frente { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 28px; }
+.flashcard-verso { font-size: 16px; color: var(--tinta-suave); border-top: 1px dashed var(--marrom-rotulo); padding-top: 14px; }
+.virar-cartao { display: flex; flex-direction: column; gap: 8px; }

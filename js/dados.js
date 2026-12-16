@@ -11,7 +11,7 @@ export const modoDemo = () => !SUPABASE_URL || !SUPABASE_CHAVE_PUBLICA;
 
 // A biblioteca do Supabase só é baixada quando o app está configurado.
 let clientePromessa = null;
-function cliente() {
+export function cliente() {
   if (!clientePromessa) {
     clientePromessa = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
       .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA, {

@@ -45,7 +45,7 @@
       "xpTexto": 20,
       "abertura": "Hey! You won’t believe what happened to me at the airport. I sent you a voice message.",
       "fala": "So, the other day I went to the airport to fly to Lisbon. First, my taxi was late. Then, the security line was huge. After that, I ran to the gate… and suddenly I heard my name! The funny thing is, the flight was delayed anyway! Has anything like that ever happened to you? Tell me about a trip that went wrong.",
-      "audio": null,
+      "audio": "/audio/s03-d1-p1.mp3",
       "audioLento": null,
       "tarefa": "Responda à Emma: conte um perrengue de viagem seu usando <b>Then…</b> e <b>The funny thing is…</b>",
       "dicas": [
@@ -84,7 +84,7 @@
       "xpTexto": 15,
       "abertura": "Wait, I want to know more!",
       "fala": "So, how did it end? What happened after that? Please tell me there was a happy ending!",
-      "audio": null,
+      "audio": "/audio/s03-d1-p2.mp3",
       "audioLento": null,
       "tarefa": "Conte o final da história usando <b>After that…</b> e <b>suddenly</b>",
       "dicas": [
@@ -118,7 +118,7 @@
       "xpTexto": 15,
       "abertura": "Last challenge for today!",
       "fala": "Okay, last challenge! Can you tell me the whole story again, from the beginning, in about one minute? Start with: So, the other day…",
-      "audio": null,
+      "audio": "/audio/s03-d1-p3.mp3",
       "audioLento": null,
       "tarefa": "Reconte a história inteira em cerca de 1 minuto, começando com <b>So, the other day…</b>",
       "dicas": [

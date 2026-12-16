@@ -45,7 +45,7 @@
       "xpTexto": 20,
       "abertura": "Hey! Can I tell you about my plans for this year? I sent you a voice message.",
       "fala": "So, this is the year I finally learn to cook. I've been meaning to do that forever! My goal is to cook dinner at home three times a week. And I'm gonna start going to the gym, too. What about you? What are your goals for this year?",
-      "audio": null,
+      "audio": "/audio/s06-d1-p1.mp3",
       "audioLento": null,
       "tarefa": "Responda a Emma: conte suas metas para este ano usando pelo menos <b>2 expressões</b> da missão",
       "dicas": [
@@ -83,7 +83,7 @@
       "xpTexto": 15,
       "abertura": "Okay, but goals need a plan!",
       "fala": "Okay, but goals need a plan! For me, the first step is easy: this weekend, I'm gonna buy a cookbook. What about you? How are you going to reach your goal? What's your first step?",
-      "audio": null,
+      "audio": "/audio/s06-d1-p2.mp3",
       "audioLento": null,
       "tarefa": "Conte qual é o primeiro passo para a sua meta, usando <b>I'm gonna…</b> e <b>My goal is to…</b>",
       "dicas": [
@@ -116,7 +116,7 @@
       "xpTexto": 15,
       "abertura": "Last challenge for today!",
       "fala": "Last challenge! Record about one minute about your biggest goal for this year. What is it, why does it matter to you, and how are you going to stick with it?",
-      "audio": null,
+      "audio": "/audio/s06-d1-p3.mp3",
       "audioLento": null,
       "tarefa": "Em cerca de 1 minuto: qual é a sua maior meta, por que ela importa e como você vai <b>stick with it</b>.",
       "dicas": [

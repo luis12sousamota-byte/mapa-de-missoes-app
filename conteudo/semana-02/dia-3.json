@@ -73,7 +73,7 @@
       "xpTexto": 20,
       "abertura": "Hey! I just read Júlia's text. I love talking about hobbies! I sent you an audio.",
       "fala": "So, in my free time, I'm really into photography. I take pictures every weekend, usually in the park. And once a week, I go to a dance class. It's salsa, and I'm terrible at it, haha! What about you? What do you do in your free time, and how often do you do it?",
-      "audio": null,
+      "audio": "/audio/s02-d3-p1.mp3",
       "audioLento": null,
       "tarefa": "Responda a Emma: conte seus hobbies e com que frequência você faz cada um, usando <b>In my free time, I…</b> e <b>once a week</b> ou <b>every weekend</b>",
       "dicas": [
@@ -112,7 +112,7 @@
       "xpTexto": 15,
       "abertura": "Okay, now I'm curious!",
       "fala": "Okay, now I'm curious! For me, photography is perfect, because it makes me look at the world in a different way. What about you? Why do you like your hobby? What do you love about it?",
-      "audio": null,
+      "audio": "/audio/s02-d3-p2.mp3",
       "audioLento": null,
       "tarefa": "Conte por que você gosta do seu hobby, usando <b>What I love about it is…</b>",
       "dicas": [
@@ -145,7 +145,7 @@
       "xpTexto": 15,
       "abertura": "Last challenge for today!",
       "fala": "Last challenge! I really want a new hobby. Which hobby do you recommend for me? How often should I do it, and why will I love it? Try to convince me in about one minute!",
-      "audio": null,
+      "audio": "/audio/s02-d3-p3.mp3",
       "audioLento": null,
       "tarefa": "Em cerca de 1 minuto, recomende um hobby para a Emma: o que é, com que frequência fazer e por que ela vai gostar.",
       "dicas": [

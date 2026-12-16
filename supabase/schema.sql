@@ -189,3 +189,21 @@ grant select, insert, update on public.perfis to authenticated;
 grant select, insert on public.xp to authenticated;
 grant select, insert, update, delete on public.anotacoes to authenticated;
 grant select, insert, update, delete on public.revisoes to authenticated;
+
+-- ---------------------------------------------------------------------
+-- 9. LEMBRETES (notificação diária no celular). Desbloqueia na semana 2.
+--    O app guarda aqui a "inscrição" de notificação do celular e a hora escolhida.
+--    Uma função do Netlify roda de hora em hora e avisa quem ainda não fez a missão do dia.
+-- ---------------------------------------------------------------------
+create table if not exists public.lembretes (
+  usuario uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  hora int not null check (hora between 0 and 23),      -- hora de Brasília
+  inscricao jsonb not null,
+  ativo boolean not null default true,
+  atualizado_em timestamptz not null default now()
+);
+alter table public.lembretes enable row level security;
+drop policy if exists "lembretes: só o dono" on public.lembretes;
+create policy "lembretes: só o dono" on public.lembretes
+  for all to authenticated using (usuario = auth.uid()) with check (usuario = auth.uid());
+grant select, insert, update, delete on public.lembretes to authenticated;

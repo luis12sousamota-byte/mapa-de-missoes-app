@@ -7,6 +7,7 @@ import { resumoDoAluno, sair, modoDemo, meuHistorico } from '../dados.js';
 import { conquistasDoAluno, resumirHistorico, xpPorDia } from '../conquistas.js';
 import { diaAtual } from '../conteudo.js';
 import { EMBLEMAS } from '../componentes/avatar.js';
+import { suportaLembretes, estadoLembrete, ativarLembrete, desativarLembrete } from '../lembretes.js';
 import { avatarHtml } from '../componentes/avatar.js';
 import { lerBarril } from '../conteudo.js';
 
@@ -70,10 +71,10 @@ export const telaBarril = {
 // ---------- PERFIL ----------
 export const telaPerfil = {
   async carregar() {
-    const [aluno, historico, hoje] = await Promise.all([resumoDoAluno(), meuHistorico(), diaAtual()]);
-    return { aluno, historico, hoje };
+    const [aluno, historico, hoje, lembrete] = await Promise.all([resumoDoAluno(), meuHistorico(), diaAtual(), estadoLembrete().catch(() => null)]);
+    return { aluno, historico, hoje, lembrete };
   },
-  html(_, { aluno, historico, hoje }) {
+  html(_, { aluno, historico, hoje, lembrete }) {
     // Conquistas abrem na semana 2 e gráficos na semana 3 (ou no modo de teste).
     const conquistasAbertas = hoje.semana >= 2 || hoje.teste;
     const graficosAbertos = hoje.semana >= 3 || hoje.teste;
@@ -89,6 +90,7 @@ export const telaPerfil = {
         <div class="status"><span class="status-numero" style="color:var(--dourado)">${aluno.posicao}º</span><span class="status-legenda">no ranking</span></div>
       </div>
       <div class="cartao"><b>Grimório de Técnicas</b><span class="texto-suave">As técnicas de estudo que você aprende às quintas ficam guardadas aqui.</span></div>
+      ${conquistasAbertas ? secaoLembrete(lembrete) : '<div class="cartao linha">' + icones.cadeado(18, '#C9A24A') + '<span><b>Lembrete diário</b><br><span class="texto-suave">Desbloqueia na semana 2.</span></span></div>'}
       ${conquistasAbertas ? secaoConquistas(historico) : '<div class="cartao linha">' + icones.cadeado(18, '#C9A24A') + '<span><b>Conquistas</b><br><span class="texto-suave">Desbloqueiam na semana 2.</span></span></div>'}
       ${graficosAbertos ? secaoGraficos(historico) : '<div class="cartao linha">' + icones.cadeado(18, '#C9A24A') + '<span><b>Gráficos de progresso</b><br><span class="texto-suave">Desbloqueiam na semana 3.</span></span></div>'}
       <a class="botao" href="#/instalar">Como instalar o app</a>
@@ -96,8 +98,46 @@ export const telaPerfil = {
   },
   ligar(raiz) {
     raiz.querySelector('#sair')?.addEventListener('click', async () => { await sair(); location.hash = '#/entrar'; });
+
+    const aviso = (t) => { const a = raiz.querySelector('#avisoLembrete'); if (a) { a.hidden = !t; a.textContent = t || ''; } };
+    raiz.querySelector('#ativarLembrete')?.addEventListener('click', async (e) => {
+      e.target.disabled = true;
+      const r = await ativarLembrete(Number(raiz.querySelector('#horaLembrete').value));
+      e.target.disabled = false;
+      if (r === 'ok') window.dispatchEvent(new HashChangeEvent('hashchange'));
+      else if (r === 'negado') aviso('Você não permitiu notificações. Libere nas configurações do celular (Notificações > Mapa de Missões) e tente de novo.');
+      else aviso('Não deu para ativar agora. Tente de novo.');
+    });
+    raiz.querySelector('#desativarLembrete')?.addEventListener('click', async () => {
+      if (await desativarLembrete()) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
   }
 };
+
+// Lembrete diário: escolher a hora e ligar/desligar.
+function secaoLembrete(lembrete) {
+  const iphoneNaoInstalado = /iphone|ipad/i.test(navigator.userAgent) && !(window.navigator.standalone === true);
+  if (!suportaLembretes() || iphoneNaoInstalado) {
+    return `<div class="cartao"><b>Lembrete diário</b><span class="texto-suave">${iphoneNaoInstalado
+      ? 'No iPhone, os lembretes funcionam com o app instalado na tela inicial. Instale e abra pelo ícone.'
+      : 'Este navegador não recebe notificações. Os lembretes continuam no grupo do WhatsApp.'}</span></div>`;
+  }
+  const horas = Array.from({ length: 18 }, (_, i) => i + 6); // das 6h às 23h
+  return `
+    <section class="cartao" aria-labelledby="tituloLembrete">
+      <b id="tituloLembrete">Lembrete diário</b>
+      ${lembrete
+        ? `<span>Ligado às <b>${lembrete.hora}h</b>. Só chega se você ainda não fez a missão do dia.</span>
+           <button class="botao" id="desativarLembrete">Desligar lembrete</button>`
+        : `<span class="texto-suave">Escolha a hora e o app te avisa, se você ainda não tiver feito a missão.</span>
+           <div class="linha">
+             <label for="horaLembrete" class="oculto-visual">Hora do lembrete</label>
+             <select id="horaLembrete" class="campo" style="flex:1">${horas.map((h) => `<option value="${h}" ${h === 19 ? 'selected' : ''}>${h}h</option>`).join('')}</select>
+             <button class="botao botao-dourado" id="ativarLembrete">Ativar</button>
+           </div>`}
+      <p id="avisoLembrete" class="mensagem" hidden></p>
+    </section>`;
+}
 
 function emblemaConquista(nome, ganha) {
   const cor = ganha ? '#E2C27A' : '#6B5038';

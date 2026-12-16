@@ -56,3 +56,19 @@ O e-mail que vem no Supabase só manda 2 mensagens por hora, então o login prec
 3. **Nunca** use a chave `service_role` no app: ela dá acesso total ao banco.
 
 Pronto: o app passa a pedir login e a salvar XP, streak e ranking de verdade.
+
+## Lembretes diários (notificação no celular)
+
+O código já está pronto. Para ligar, são 3 passos (uma vez só):
+
+1. **Supabase → SQL Editor**: rode de novo o `schema.sql` inteiro (ele só acrescenta a tabela `lembretes`; o que já existe não muda).
+2. **Netlify → Project configuration → Environment variables → Add a variable**, crie duas:
+   - `SUPABASE_SERVICE_ROLE`: no Supabase, *Project Settings → API Keys → service_role / secret* (copie e cole direto; **não mande no chat**).
+   - `VAPID_PRIVADA`: a chave privada dos lembretes que o Claude te passou.
+3. **Netlify → Deploys → Trigger deploy** para a função começar a rodar.
+
+Como conferir: em *Netlify → Logs → Functions → lembretes* aparece de hora em hora "Xh: N lembrete(s) enviado(s)".
+Se faltar alguma variável, o log diz "Lembretes desligados" e nada quebra.
+
+Como funciona para o aluno: Perfil → Lembrete diário → escolhe a hora → Ativar.
+Só recebe se ainda não fez a missão do dia. No iPhone, precisa estar com o app instalado na tela inicial.

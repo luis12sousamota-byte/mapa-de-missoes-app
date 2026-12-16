@@ -326,7 +326,7 @@ body.reserva-selo.tela-cheia #tela { padding-bottom: 0; }
 .entrada { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
 .campo { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--borda-forte); background: var(--madeira); color: var(--pergaminho); font-size: 17px; padding: 0 14px; }
 .campo:focus { outline: 2px solid var(--dourado); outline-offset: 1px; }
-.campo-codigo { font-size: 28px; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; }
+.campo-codigo { font-size: 26px; letter-spacing: .25em; text-align: center; font-variant-numeric: tabular-nums; }
 .mensagem { margin: 0; background: rgba(224,138,91,.12); border: 1px solid var(--cobre); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
 .emblemas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; justify-items: center; }
 .emblema { border: none; background: transparent; padding: 4px; border-radius: 50%; }

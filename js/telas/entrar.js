@@ -1,4 +1,4 @@
-// LOGIN SEM SENHA: o aluno digita o e-mail da compra, recebe um código de 6 dígitos
+// LOGIN SEM SENHA: o aluno digita o e-mail da compra, recebe um código (6 a 8 dígitos, conforme o Supabase)
 // e digita o código aqui mesmo, dentro do app.
 // (Por que código e não link mágico? No iPhone, o link abre no Safari e não no app instalado.)
 //
@@ -25,7 +25,7 @@ export const telaEntrar = {
 
         <form id="formCodigo" class="cartao" style="gap:10px" hidden>
           <label for="codigo"><b>Digite o código</b><br><small class="texto-suave" id="avisoEmail"></small></label>
-          <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required class="campo campo-codigo" placeholder="000000">
+          <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required class="campo campo-codigo" placeholder="código do e-mail">
           <button class="botao botao-dourado" type="submit">Entrar</button>
           <button class="botao" type="button" id="trocarEmail" style="border:none;color:var(--suave)">Usar outro e-mail</button>
         </form>

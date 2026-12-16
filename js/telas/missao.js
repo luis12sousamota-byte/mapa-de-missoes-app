@@ -11,7 +11,8 @@
 //   Embaixo do áudio, três ajudas: Ouvir mais devagar · Transcrição · Dicas para responder.
 //   Depois vem a tarefa ("Sua missão: …") e o aluno responde por ÁUDIO ou TEXTO.
 //   A Emma reage à resposta e aparece o painel: checklist, resposta-modelo,
-//   enviar à comunidade e aprofundar (próxima camada).
+//   enviar à comunidade e, se o aluno escolheu 10 ou 15 min, a próxima parte.
+//   Com 5 min a missão termina na 1ª parte; com 10 min, na 2ª; com 15 min, na 3ª.
 //
 // O XP aqui ainda é só visual; no Passo 4 ele passa a ser salvo no Supabase.
 
@@ -47,7 +48,10 @@ export const telaMissao = {
   ligar(raiz, param) {
     const m = missaoDoDia;
     const nome = NOMES[m.personagem] || 'Emma';
-    const alvo = Math.min(3, Math.max(1, Number(String(param || '').split('/')[1]) || 1)); // camadas escolhidas
+    // Quantas partes (camadas) o aluno escolheu na tela Hoje: 5 min = 1, 10 min = 2, 15 min = 3.
+    // A missão termina quando ele completa essas partes; não há botão para ir além.
+    const alvo = Math.min(m.camadas.length, Math.max(1, Number(String(param || '').split('/')[1]) || 1));
+    const minutosTotais = m.camadas.slice(0, alvo).reduce((soma, c) => soma + c.minutos, 0);
 
     // ----- estado -----
     let camada = 0;
@@ -71,9 +75,11 @@ export const telaMissao = {
     function desenharTopo(etapa) {
       const c = m.camadas[camada];
       $('#rotuloEtapa').textContent = etapa === 'prep'
-        ? `Preparação · ~${c.minutos * alvo} min`
-        : `Camada ${camada + 1} de ${m.camadas.length} · ${c.minutos} min`;
-      $('#segmentos').innerHTML = m.camadas.map((_, i) => `<div class="${etapa !== 'prep' && i <= camada ? 'feito' : ''}"></div>`).join('');
+        ? `Missão de ${minutosTotais} min`
+        : `Parte ${camada + 1} de ${alvo} · missão de ${minutosTotais} min`;
+      // Só aparecem as partes que o aluno escolheu (5 min = 1, 10 min = 2, 15 min = 3).
+      $('#segmentos').style.gridTemplateColumns = `repeat(${alvo}, minmax(0, 1fr))`;
+      $('#segmentos').innerHTML = m.camadas.slice(0, alvo).map((_, i) => `<div class="${etapa !== 'prep' && i <= camada ? 'feito' : ''}"></div>`).join('');
     }
 
     // =====================================================================
@@ -364,9 +370,9 @@ export const telaMissao = {
     // ----- painel depois da resposta -----
     function desenharPainel() {
       const c = m.camadas[camada];
-      const temProxima = camada + 1 < m.camadas.length;
+      // Só há próxima parte se o aluno escolheu mais tempo (10 ou 15 min) e ainda não chegou nela.
+      const temProxima = camada + 1 < alvo;
       const proxima = temProxima ? m.camadas[camada + 1] : null;
-      const sugerida = camada + 1 < alvo; // o aluno escolheu mais tempo do que já fez
       const painel = $('#painel');
 
       painel.hidden = false;
@@ -388,10 +394,9 @@ export const telaMissao = {
         <div class="grade-2">
           <button class="botao-acao botao-escuro" id="comunidade">Enviar à comunidade<small>${compartilhou ? 'já enviado hoje' : `+${XP_COMUNIDADE} XP`}</small></button>
           ${temProxima
-            ? `<button class="botao-acao botao-teal" id="aprofundar">${sugerida ? 'Continuar' : 'Aprofundar'} · ${proxima.minutos} min<small>+${proxima.xpAudio} XP</small></button>`
-            : `<a class="botao-acao botao-teal" href="#/hoje">Concluir missão<small>${xpSessao} XP hoje</small></a>`}
-        </div>
-        ${temProxima && !sugerida ? '<a href="#/hoje" style="text-align:center;font-size:14px;color:var(--marrom-rotulo);min-height:32px">Terminar por hoje</a>' : ''}`;
+            ? `<button class="botao-acao botao-teal" id="aprofundar">Próxima parte · ${proxima.minutos} min<small>+${proxima.xpAudio} XP</small></button>`
+            : `<a class="botao-acao botao-teal" href="#/hoje">Concluir missão<small>${xpSessao} XP nesta missão</small></a>`}
+        </div>`;
 
       $('#verModelo').addEventListener('click', () => { const x = $('#modelo'); x.hidden = !x.hidden; });
       $('#ouvirModelo').addEventListener('click', () => tocar({ texto: c.respostaModelo }));
@@ -424,7 +429,7 @@ export const telaMissao = {
       camada++;
       desenharTopo('chat');
       $('#painel').hidden = true;
-      adicionar(`<span class="chat-data">Camada ${camada + 1} · +${m.camadas[camada].minutos} min</span>`);
+      adicionar(`<span class="chat-data">Parte ${camada + 1} de ${alvo}</span>`);
       iniciarCamada();
     }
 

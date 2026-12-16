@@ -1,0 +1,228 @@
+{
+  "id": "s06-d1",
+  "semana": 6,
+  "dia": 1,
+  "molde": "escuta",
+  "titulo": "Minhas metas para este ano",
+  "resumo": "Ouça as metas da Emma e conte para ela as suas.",
+  "objetivo": "contar suas metas para este ano e como você vai chegar lá",
+  "personagem": "emma",
+  "video": null,
+  "expressaoDoDia": {
+    "texto": "stick with it",
+    "significado": "manter o ritmo, não desistir",
+    "exemplo": "Starting is easy. The hard part is sticking with it.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/o-que-significa-em-ingles/"
+  },
+  "expressoes": [
+    {
+      "t": "My goal is to…",
+      "pt": "Minha meta é…",
+      "ex": "My goal is to travel to Canada.",
+      "exPt": "Minha meta é viajar para o Canadá.",
+      "audio": null
+    },
+    {
+      "t": "I've been meaning to…",
+      "pt": "Faz tempo que eu quero…",
+      "ex": "I've been meaning to learn Spanish for ages.",
+      "exPt": "Faz séculos que eu quero aprender espanhol.",
+      "audio": null
+    },
+    {
+      "t": "This is the year I finally…",
+      "pt": "Este é o ano em que eu finalmente…",
+      "ex": "This is the year I finally learn to drive.",
+      "exPt": "Este é o ano em que eu finalmente aprendo a dirigir.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Hey! Can I tell you about my plans for this year? I sent you a voice message.",
+      "fala": "So, this is the year I finally learn to cook. I've been meaning to do that forever! My goal is to cook dinner at home three times a week. And I'm gonna start going to the gym, too. What about you? What are your goals for this year?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Responda a Emma: conte suas metas para este ano usando pelo menos <b>2 expressões</b> da missão",
+      "dicas": [
+        {
+          "t": "get in shape",
+          "pt": "entrar em forma",
+          "ex": "I'm gonna start running to get in shape."
+        },
+        {
+          "t": "cut back on",
+          "pt": "diminuir (algo)",
+          "ex": "I'm gonna cut back on sugar."
+        },
+        {
+          "t": "save up for",
+          "pt": "juntar dinheiro para",
+          "ex": "I'm saving up for a trip to Chile."
+        },
+        {
+          "t": "pick up (a hobby)",
+          "pt": "começar (um hobby)",
+          "ex": "I've been meaning to pick up the guitar."
+        }
+      ],
+      "respostaEmma": "Love that! Let's keep each other on track this year!",
+      "respostaModelo": "This is the year I finally get in shape. I've been meaning to start running for a long time. My goal is to run three times a week.",
+      "checklist": [
+        "Disse pelo menos uma meta",
+        "Usei 2 expressões da missão"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Okay, but goals need a plan!",
+      "fala": "Okay, but goals need a plan! For me, the first step is easy: this weekend, I'm gonna buy a cookbook. What about you? How are you going to reach your goal? What's your first step?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Conte qual é o primeiro passo para a sua meta, usando <b>I'm gonna…</b> e <b>My goal is to…</b>",
+      "dicas": [
+        {
+          "t": "First, I'm gonna…",
+          "pt": "Primeiro, eu vou…",
+          "ex": "First, I'm gonna download an app."
+        },
+        {
+          "t": "step by step",
+          "pt": "passo a passo",
+          "ex": "I'm gonna do it step by step."
+        },
+        {
+          "t": "every single day",
+          "pt": "todo santo dia",
+          "ex": "I study for ten minutes every single day."
+        }
+      ],
+      "respostaEmma": "That's a smart plan. Small steps work!",
+      "respostaModelo": "First, I'm gonna buy new running shoes. My goal is to run for ten minutes, three times a week, and do it step by step.",
+      "checklist": [
+        "Disse o primeiro passo",
+        "Usei \"I'm gonna…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Last challenge for today!",
+      "fala": "Last challenge! Record about one minute about your biggest goal for this year. What is it, why does it matter to you, and how are you going to stick with it?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Em cerca de 1 minuto: qual é a sua maior meta, por que ela importa e como você vai <b>stick with it</b>.",
+      "dicas": [
+        {
+          "t": "it matters to me because…",
+          "pt": "isso importa para mim porque…",
+          "ex": "It matters to me because I want a better job."
+        },
+        {
+          "t": "stick with it",
+          "pt": "manter o ritmo, não desistir",
+          "ex": "This time, I'm gonna stick with it."
+        }
+      ],
+      "respostaEmma": "Wow, I'm rooting for you! Let's check in on each other later this year.",
+      "respostaModelo": "My biggest goal is to speak English with confidence. It matters to me because I want to travel and work abroad. This is the year I finally do it. I'm gonna study every single day and stick with it.",
+      "checklist": [
+        "Falei por cerca de 1 minuto",
+        "Expliquei por que a meta importa",
+        "Enviei o áudio para a comunidade"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Falar de metas e planos",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "My goal ___ to travel to Canada.",
+        "opcoes": [
+          "is",
+          "are",
+          "be"
+        ],
+        "certa": 0,
+        "explicacao": "Com goal (singular), usamos is: My goal is to…"
+      },
+      {
+        "texto": "Escolha a versão correta:",
+        "opcoes": [
+          "I want travel to Canada.",
+          "I want to travel to Canada.",
+          "I wants travel to Canada."
+        ],
+        "certa": 1,
+        "explicacao": "Depois de want vem to + verbo: I want to travel."
+      },
+      {
+        "texto": "This is the year I ___ learn to drive.",
+        "opcoes": [
+          "finally",
+          "final",
+          "finish"
+        ],
+        "certa": 0,
+        "explicacao": "This is the year I finally… = este é o ano em que eu finalmente…"
+      },
+      {
+        "texto": "I've been meaning ___ Spanish.",
+        "opcoes": [
+          "to learn",
+          "learning",
+          "learn"
+        ],
+        "certa": 0,
+        "explicacao": "I've been meaning to + verbo: faz tempo que eu quero…"
+      },
+      {
+        "texto": "\"Vou começar a malhar mais.\"",
+        "opcoes": [
+          "I'm gonna start working out more.",
+          "I will to start work out more.",
+          "I go to start working more out."
+        ],
+        "certa": 0,
+        "explicacao": "I'm gonna start + verbo com -ing. Gonna (= going to) é como os nativos falam no dia a dia."
+      },
+      {
+        "texto": "Starting is easy. The hard part is ___ with it.",
+        "opcoes": [
+          "sticking",
+          "stick",
+          "to sticking"
+        ],
+        "certa": 0,
+        "explicacao": "Depois de \"the hard part is\", o verbo vai com -ing: sticking with it."
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "My goal is to…",
+      "verso": "Minha meta é… — My goal is to travel to Canada."
+    },
+    {
+      "frente": "I've been meaning to…",
+      "verso": "Faz tempo que eu quero… — I've been meaning to learn Spanish for ages."
+    },
+    {
+      "frente": "This is the year I finally…",
+      "verso": "Este é o ano em que eu finalmente… — This is the year I finally learn to drive."
+    },
+    {
+      "frente": "stick with it",
+      "verso": "manter o ritmo, não desistir — The hard part is sticking with it."
+    }
+  ],
+  "barril": []
+}

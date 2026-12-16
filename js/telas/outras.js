@@ -21,25 +21,40 @@ export const telaEstudo = {
 };
 
 // ---------- BARRIL ----------
-// Biblioteca curada, com filtro por nível. Vem do arquivo conteudo/barril.json.
+// Biblioteca curada (conteudo/barril.json), com filtros por nível e por categoria.
 export const telaBarril = {
   async carregar() { return { barril: await lerBarril() }; },
-  html() {
+  html(_, { barril }) {
+    const categorias = [...new Set(barril.map((b) => b.categoria).filter(Boolean))];
     return `
       <header>
         <h1 class="titulo" style="font-size:22px">Barril de Conteúdos</h1>
-        <span class="italico" style="font-size:16px;color:var(--suave-2)">O que assistir, ouvir e ler, escolhido a dedo</span>
+        <span class="italico" style="font-size:16px;color:var(--suave-2)">${barril.length} conteúdos para assistir, ouvir e ler, escolhidos a dedo</span>
       </header>
       <div class="filtros" role="group" aria-label="Filtrar por nível">
-        ${['Todos', 'A2', 'B1'].map((n, i) => `<button aria-pressed="${i === 0}" data-nivel="${n}">${n}</button>`).join('')}
+        ${['Todos', 'A1', 'A2', 'B1'].map((n, i) => `<button aria-pressed="${i === 0}" data-nivel="${n}">${n === 'Todos' ? 'Todos os níveis' : n}</button>`).join('')}
       </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        ${['Todas', ...categorias].map((c, i) => `<button aria-pressed="${i === 0}" data-categoria="${esc(c)}">${esc(c === 'Todas' ? 'Todas as categorias' : c)}</button>`).join('')}
+      </div>
+      <span class="texto-suave" id="contagemBarril"></span>
       <div id="listaBarril" style="display:flex;flex-direction:column;gap:10px"></div>`;
   },
   ligar(raiz, _, { barril }) {
     const lista = raiz.querySelector('#listaBarril');
-    const desenhar = (nivel) => {
-      // Um item "A2-B1" aparece tanto no filtro A2 quanto no B1.
-      const itens = barril.filter((b) => nivel === 'Todos' || String(b.nivel).includes(nivel));
+    let nivel = 'Todos';
+    let categoria = 'Todas';
+
+    // Um item "A2-B1" aparece nos filtros A2 e B1; "A1-B1" aparece nos três.
+    const ORDEM = ['A1', 'A2', 'B1'];
+    const cobre = (faixa, n) => {
+      const [ini, fim = ini] = String(faixa).split('-');
+      return ORDEM.indexOf(n) >= ORDEM.indexOf(ini) && ORDEM.indexOf(n) <= ORDEM.indexOf(fim);
+    };
+
+    const desenhar = () => {
+      const itens = barril.filter((b) => (nivel === 'Todos' || cobre(b.nivel, nivel)) && (categoria === 'Todas' || b.categoria === categoria));
+      raiz.querySelector('#contagemBarril').textContent = `${itens.length} conteúdo${itens.length === 1 ? '' : 's'}`;
       lista.innerHTML = itens.map((b) => `
         <a class="cartao" href="${esc(b.link)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
           <div class="linha entre"><span class="rotulo" style="color:var(--verde)">${esc(b.tipo)} · ${esc(b.nivel)}</span>${icones.linkExterno()}</div>
@@ -47,12 +62,18 @@ export const telaBarril = {
           <span class="texto-suave">${esc(b.porque)}</span>
         </a>`).join('');
     };
-    const botoes = raiz.querySelectorAll('[data-nivel]');
-    botoes.forEach((b) => b.addEventListener('click', () => {
-      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      desenhar(b.dataset.nivel);
-    }));
-    desenhar('Todos');
+
+    const grupo = (atributo, definir) => {
+      const botoes = raiz.querySelectorAll(`[data-${atributo}]`);
+      botoes.forEach((b) => b.addEventListener('click', () => {
+        botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        definir(b.dataset[atributo]);
+        desenhar();
+      }));
+    };
+    grupo('nivel', (v) => { nivel = v; });
+    grupo('categoria', (v) => { categoria = v; });
+    desenhar();
   }
 };
 

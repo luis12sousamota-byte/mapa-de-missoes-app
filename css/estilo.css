@@ -311,3 +311,13 @@ body.reserva-selo.tela-cheia #tela { padding-bottom: 0; }
 .problemas { background: rgba(224,138,91,.12); border: 1px solid var(--cobre); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
 .problemas ul { margin: 6px 0 0; padding-left: 18px; }
 .tudo-certo { background: rgba(143,193,160,.15); border: 1px solid var(--verde); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+
+/* Texto de leitura na preparação da missão */
+.leitura { background: var(--pergaminho); color: var(--tinta); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.leitura-titulo { font-family: Cinzel, serif; font-size: 18px; }
+.leitura p { margin: 0; font-size: 16px; line-height: 1.6; }
+.leitura mark { background: #F6DFA0; color: var(--tinta); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+.leitura .botao-icone { border-color: var(--teal); }
+.glossario { border-top: 1px dashed var(--marrom-rotulo); padding-top: 8px; font-size: 14px; }
+.glossario summary { font-weight: 600; color: var(--teal); cursor: pointer; min-height: 36px; display: flex; align-items: center; }
+.glossario div { padding: 3px 0; }

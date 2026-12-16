@@ -22,6 +22,17 @@ import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/
 import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE } from '../conteudo.js';
 
 const XP_COMUNIDADE = 5;
+const CORES_PASSOS = ['var(--dourado)', 'var(--teal)', 'var(--verde)', 'var(--cobre)', 'var(--dourado-escuro)'];
+
+// Deixa em destaque, dentro de um texto, as expressões da missão.
+function destacar(html, expressoes) {
+  (expressoes || []).forEach((e) => String(e.t).split(' / ').forEach((parte) => {
+    const chave = parte.replace(/…/g, '').trim();
+    if (chave.length < 3) return;
+    html = html.replace(new RegExp(chave.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (achado) => `<mark>${achado}</mark>`);
+  }));
+  return html;
+}
 const NOMES = { emma: 'Emma', leo: 'Leo' };
 
 export const telaMissao = {
@@ -108,6 +119,14 @@ export const telaMissao = {
     function mostrarPreparacao() {
       desenharTopo('prep');
       const v = m.video;
+      // Os passos do "Como fazer" mudam conforme o que a missão tem (texto, vídeo…).
+      const passos = [
+        ...(m.leitura ? [['Leia o texto', 'Ouça também, se quiser, e repare nas expressões destacadas']] : []),
+        ...(v ? [['Assista ao vídeo', esc(v.instrucao || 'Preste atenção em como as pessoas falam')]] : []),
+        ['Aprenda as expressões', 'Ouça cada uma e leia o exemplo'],
+        [`Ouça a ${nome}`, 'Se precisar, use: mais devagar, transcrição e dicas'],
+        [`Responda a ${nome}`, 'Por áudio ou texto, falando de você']
+      ];
       $('#etapa').innerHTML = `
         <div class="prep">
           <span class="rotulo" style="color:var(--suave)">Semana ${m.semana} · ${esc(semanaAtual.regiao)} · ${esc(NOMES_MOLDE[m.molde] || m.molde)}</span>
@@ -115,10 +134,23 @@ export const telaMissao = {
 
           <h2 class="subtitulo">Como fazer</h2>
           <ol class="passos-missao">
-            <li><span class="n" style="background:var(--dourado)">1</span><div><b>Aprenda as expressões</b><small>Ouça cada uma e leia o exemplo</small></div></li>
-            <li><span class="n" style="background:var(--teal)">2</span><div><b>Ouça a ${nome}</b><small>Se precisar, use: mais devagar, transcrição e dicas</small></div></li>
-            <li><span class="n" style="background:var(--verde)">3</span><div><b>Responda a ${nome}</b><small>Por áudio ou texto, falando de você</small></div></li>
+            ${passos.map((p, i) => `<li><span class="n" style="background:${CORES_PASSOS[i % CORES_PASSOS.length]}">${i + 1}</span><div><b>${p[0]}</b><small>${p[1]}</small></div></li>`).join('')}
           </ol>
+
+          ${m.leitura ? `
+            <h2 class="subtitulo">Leia</h2>
+            <article class="leitura">
+              <div class="linha entre">
+                <b class="leitura-titulo">${esc(m.leitura.titulo || '')}</b>
+                <button class="botao-icone" id="ouvirLeitura" aria-label="Ouvir o texto">${icones.som()}</button>
+              </div>
+              ${m.leitura.autor ? `<span class="texto-suave" style="font-size:13px">${esc(m.leitura.autor)}</span>` : ''}
+              ${m.leitura.texto.split(/\n\s*\n/).map((par) => `<p>${destacar(esc(par), m.expressoes)}</p>`).join('')}
+              ${(m.leitura.glossario || []).length ? `
+                <details class="glossario"><summary>Palavras úteis do texto</summary>
+                  ${m.leitura.glossario.map((g) => `<div><b>${esc(g.t)}</b> · ${esc(g.pt)}</div>`).join('')}
+                </details>` : ''}
+            </article>` : ''}
 
           ${v ? `
             <h2 class="subtitulo">Assista</h2>
@@ -143,6 +175,7 @@ export const telaMissao = {
         const e = m.expressoes[Number(b.dataset.ouvir)];
         tocar({ audio: e.audio, texto: e.ex });
       }));
+      $('#ouvirLeitura')?.addEventListener('click', () => tocar({ audio: m.leitura.audio, texto: m.leitura.texto }));
       $('#irConversa').addEventListener('click', mostrarConversa);
     }
 

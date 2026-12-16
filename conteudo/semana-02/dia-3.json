@@ -1,0 +1,263 @@
+{
+  "id": "s02-d3",
+  "semana": 2,
+  "dia": 3,
+  "molde": "leitura",
+  "titulo": "O que você faz no tempo livre?",
+  "resumo": "Leia como a Júlia usa o tempo livre e conte para a Emma os seus hobbies.",
+  "objetivo": "falar dos seus hobbies: o que você faz, com que frequência e por que gosta",
+  "personagem": "emma",
+  "video": null,
+  "leitura": {
+    "titulo": "My Free Time",
+    "autor": "Júlia, 27, Belo Horizonte",
+    "audio": null,
+    "texto": "Hi! I'm Júlia. I work in an office all day, so my free time is really important to me.\n\nIn my free time, I love cooking. I cook something new every weekend, usually on Sunday. What I love about it is the music, the smells and the surprise at the end. Sometimes it's great, and sometimes it's a disaster!\n\nI also go running twice a week, on Tuesdays and Thursdays. Honestly, I don't love the first ten minutes. But after that, I feel amazing. What I love about running is that it helps me clear my head.\n\nAnd once a week, I play board games with my friends. It's cheap, it's fun, and we always laugh a lot.\n\nWhat about you? What do you do in your free time?",
+    "glossario": [
+      {
+        "t": "smells",
+        "pt": "cheiros"
+      },
+      {
+        "t": "honestly",
+        "pt": "sinceramente"
+      },
+      {
+        "t": "clear my head",
+        "pt": "esvaziar a cabeça, desanuviar"
+      },
+      {
+        "t": "board games",
+        "pt": "jogos de tabuleiro"
+      },
+      {
+        "t": "laugh",
+        "pt": "rir"
+      }
+    ]
+  },
+  "expressaoDoDia": {
+    "texto": "hang out (with)",
+    "significado": "sair, passar um tempo junto (com amigos)",
+    "exemplo": "Every weekend, I hang out with my friends at the park.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/phrasal-verbs/"
+  },
+  "expressoes": [
+    {
+      "t": "In my free time, I…",
+      "pt": "No meu tempo livre, eu…",
+      "ex": "In my free time, I play the guitar.",
+      "exPt": "No meu tempo livre, eu toco violão.",
+      "audio": null
+    },
+    {
+      "t": "once a week / every weekend",
+      "pt": "uma vez por semana / todo fim de semana",
+      "ex": "I go to the gym once a week, and I visit my parents every weekend.",
+      "exPt": "Eu vou à academia uma vez por semana e visito meus pais todo fim de semana.",
+      "audio": null
+    },
+    {
+      "t": "What I love about it is…",
+      "pt": "O que eu amo nisso é…",
+      "ex": "What I love about it is that it helps me relax.",
+      "exPt": "O que eu amo nisso é que me ajuda a relaxar.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Hey! I just read Júlia's text. I love talking about hobbies! I sent you an audio.",
+      "fala": "So, in my free time, I'm really into photography. I take pictures every weekend, usually in the park. And once a week, I go to a dance class. It's salsa, and I'm terrible at it, haha! What about you? What do you do in your free time, and how often do you do it?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Responda a Emma: conte seus hobbies e com que frequência você faz cada um, usando <b>In my free time, I…</b> e <b>once a week</b> ou <b>every weekend</b>",
+      "dicas": [
+        {
+          "t": "twice a week",
+          "pt": "duas vezes por semana",
+          "ex": "I play football twice a week."
+        },
+        {
+          "t": "almost every day",
+          "pt": "quase todo dia",
+          "ex": "I read almost every day, before bed."
+        },
+        {
+          "t": "I'm a big fan of…",
+          "pt": "Eu sou muito fã de…",
+          "ex": "I'm a big fan of video games."
+        },
+        {
+          "t": "hang out with friends",
+          "pt": "sair com os amigos",
+          "ex": "Every weekend, I hang out with my friends."
+        }
+      ],
+      "respostaEmma": "Nice! That sounds like a great way to relax.",
+      "respostaModelo": "In my free time, I play the guitar and watch series. I play the guitar almost every day, usually at night. And every weekend, I hang out with my friends.",
+      "checklist": [
+        "Disse pelo menos um hobby",
+        "Disse com que frequência faço",
+        "Usei \"In my free time, I…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Okay, now I'm curious!",
+      "fala": "Okay, now I'm curious! For me, photography is perfect, because it makes me look at the world in a different way. What about you? Why do you like your hobby? What do you love about it?",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Conte por que você gosta do seu hobby, usando <b>What I love about it is…</b>",
+      "dicas": [
+        {
+          "t": "it helps me relax",
+          "pt": "me ajuda a relaxar",
+          "ex": "Cooking helps me relax after work."
+        },
+        {
+          "t": "it's a great way to…",
+          "pt": "é um ótimo jeito de…",
+          "ex": "It's a great way to meet new people."
+        },
+        {
+          "t": "I feel…",
+          "pt": "Eu me sinto…",
+          "ex": "After running, I feel amazing."
+        }
+      ],
+      "respostaEmma": "I totally get it! That makes a lot of sense.",
+      "respostaModelo": "What I love about it is that it helps me relax. After a long day, playing the guitar is a great way to forget my problems.",
+      "checklist": [
+        "Usei \"What I love about it is…\"",
+        "Dei um motivo de verdade"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Last challenge for today!",
+      "fala": "Last challenge! I really want a new hobby. Which hobby do you recommend for me? How often should I do it, and why will I love it? Try to convince me in about one minute!",
+      "audio": null,
+      "audioLento": null,
+      "tarefa": "Em cerca de 1 minuto, recomende um hobby para a Emma: o que é, com que frequência fazer e por que ela vai gostar.",
+      "dicas": [
+        {
+          "t": "You should try…",
+          "pt": "Você deveria experimentar…",
+          "ex": "You should try rock climbing!"
+        },
+        {
+          "t": "It's perfect for…",
+          "pt": "É perfeito para…",
+          "ex": "It's perfect for people who love nature."
+        },
+        {
+          "t": "You don't need…",
+          "pt": "Você não precisa de…",
+          "ex": "You don't need a lot of money."
+        }
+      ],
+      "respostaEmma": "Okay, you convinced me! I'm going to try it this week.",
+      "respostaModelo": "You should try cooking! You can start once a week, every weekend. What I love about it is the surprise at the end. It's perfect for people who like music and good food. You don't need a lot of money!",
+      "checklist": [
+        "Falei por cerca de 1 minuto",
+        "Usei uma expressão de frequência",
+        "Usei \"What I love about it is…\"",
+        "Enviei o áudio para a comunidade"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Frequência e hobbies",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "I go running ___ a week.",
+        "opcoes": [
+          "twice",
+          "two",
+          "second"
+        ],
+        "certa": 0,
+        "explicacao": "Duas vezes por semana = twice a week. Uma vez = once a week."
+      },
+      {
+        "texto": "In my free time, I love ___.",
+        "opcoes": [
+          "cook",
+          "cooking",
+          "to cooking"
+        ],
+        "certa": 1,
+        "explicacao": "Depois de love, like e hate, o mais natural é o verbo com -ing: I love cooking."
+      },
+      {
+        "texto": "She plays tennis every ___.",
+        "opcoes": [
+          "weekend",
+          "weekends",
+          "week-end"
+        ],
+        "certa": 0,
+        "explicacao": "Every vem com o singular: every weekend, every day."
+      },
+      {
+        "texto": "How ___ do you play board games?",
+        "opcoes": [
+          "often",
+          "many",
+          "much"
+        ],
+        "certa": 0,
+        "explicacao": "How often…? pergunta com que frequência."
+      },
+      {
+        "texto": "What I love about it ___ the music.",
+        "opcoes": [
+          "is",
+          "are",
+          "be"
+        ],
+        "certa": 0,
+        "explicacao": "\"What I love about it\" funciona como uma coisa só: What I love about it is…"
+      },
+      {
+        "texto": "I ___ go to the gym. Maybe once a month.",
+        "opcoes": [
+          "rarely",
+          "always",
+          "every"
+        ],
+        "certa": 0,
+        "explicacao": "Rarely = raramente. Combina com \"maybe once a month\"."
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "In my free time, I…",
+      "verso": "No meu tempo livre, eu… — In my free time, I play the guitar."
+    },
+    {
+      "frente": "once a week / every weekend",
+      "verso": "uma vez por semana / todo fim de semana — I go to the gym once a week, and I visit my parents every weekend."
+    },
+    {
+      "frente": "What I love about it is…",
+      "verso": "O que eu amo nisso é… — What I love about it is that it helps me relax."
+    },
+    {
+      "frente": "hang out (with)",
+      "verso": "sair, passar um tempo junto — Every weekend, I hang out with my friends."
+    }
+  ],
+  "barril": []
+}

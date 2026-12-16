@@ -27,6 +27,9 @@ export function validarMissao(m, { semana, dia } = {}) {
   exigir(texto(m.objetivo), 'Falta "objetivo" (completa a frase "você vai conseguir…").');
   exigir(PERSONAGENS.includes(m.personagem), `"personagem" precisa ser ${PERSONAGENS.join(' ou ')}.`);
 
+  if (m.leitura) {
+    exigir(texto(m.leitura.titulo) && texto(m.leitura.texto), '"leitura" precisa de "titulo" e "texto".');
+  }
   if (m.video) {
     exigir(texto(m.video.id), '"video" precisa de "id" (o código do YouTube, depois de v=).');
   }

@@ -1,8 +1,1067 @@
 {
-  "observacao": "Cada item precisa de um código único (B001, B002…), que as missões usam para mostrar o conteúdo. nivel: A2, B1 ou A2-B1. tipo: Canal, Vídeo, Série, Podcast, Site, Livro.",
+  "observacao": "Cada item precisa de um código único (B001, B002…), que as missões usam para mostrar o conteúdo. nivel: A1, A2, B1 ou faixas como A2-B1. categoria: o grupo que aparece no filtro do Barril. tipo: Canal, Vídeo, Série, Podcast, Site, Livro.",
   "itens": [
-    { "codigo": "B001", "titulo": "Exemplo de canal", "tipo": "Canal", "nivel": "A2", "interesses": ["Dia a dia"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." },
-    { "codigo": "B002", "titulo": "Exemplo de série", "tipo": "Série", "nivel": "B1", "interesses": ["Comédia"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." },
-    { "codigo": "B003", "titulo": "Exemplo de podcast", "tipo": "Podcast", "nivel": "A2-B1", "interesses": ["Viagem"], "link": "#", "porque": "Item de exemplo: substitua pela sua curadoria." }
+    {
+      "codigo": "B001",
+      "titulo": "Bob the Canadian",
+      "tipo": "Canal",
+      "nivel": "A1-A2",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/@LearnEnglishwithBobtheCanadian",
+      "porque": "Inglês cotidiano, vocabulário visual e explicações lentas. Ótimo para os primeiros contatos."
+    },
+    {
+      "codigo": "B002",
+      "titulo": "English with Tiffany",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/@SpeakEnglishWithTiffani",
+      "porque": "Conversação, vocabulário e expressões naturais para ganhar confiança ao falar."
+    },
+    {
+      "codigo": "B003",
+      "titulo": "English by Sprout",
+      "tipo": "Canal",
+      "nivel": "A1-A2",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/results?search_query=English+by+Sprout",
+      "porque": "Inglês compreensível, com linguagem acessível e exposição em contexto."
+    },
+    {
+      "codigo": "B004",
+      "titulo": "VocaEnglish",
+      "tipo": "Canal",
+      "nivel": "A1-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/results?search_query=VocaEnglish",
+      "porque": "Vocabulário em contexto, para ir ampliando o repertório."
+    },
+    {
+      "codigo": "B005",
+      "titulo": "Easy English",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/@EasyEnglishVideos",
+      "porque": "Entrevistas de rua, conversas autênticas e sotaques variados. Ponte entre o inglês adaptado e o real."
+    },
+    {
+      "codigo": "B006",
+      "titulo": "Steve Kaufmann",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/@Thelinguist",
+      "porque": "Aprender por exposição: leitura, escuta, vocabulário e estratégias de estudo."
+    },
+    {
+      "codigo": "B007",
+      "titulo": "Speak English With Mr. Duncan",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/@EnglishAddict",
+      "porque": "Aulas descontraídas, longas e cheias de inglês do dia a dia."
+    },
+    {
+      "codigo": "B008",
+      "titulo": "English with Adriana",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/results?search_query=English+with+Adriana",
+      "porque": "Inglês cotidiano explicado com calma."
+    },
+    {
+      "codigo": "B009",
+      "titulo": "Learn English Through Stories",
+      "tipo": "Canal",
+      "nivel": "A1-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/results?search_query=learn+english+through+stories",
+      "porque": "Histórias narradas devagar: ótimo para escutar sem pressa."
+    },
+    {
+      "codigo": "B010",
+      "titulo": "Comprehensible input em inglês (busca)",
+      "tipo": "Canal",
+      "nivel": "A1-B1",
+      "categoria": "Inglês compreensível",
+      "link": "https://www.youtube.com/results?search_query=english+comprehensible+input",
+      "porque": "Vários canais de histórias ilustradas, slow English e conversas adaptadas."
+    },
+    {
+      "codigo": "B011",
+      "titulo": "engVid",
+      "tipo": "Canal",
+      "nivel": "A1-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.engvid.com",
+      "porque": "Vários professores, sotaques diferentes e milhares de aulas para tirar dúvidas específicas."
+    },
+    {
+      "codigo": "B012",
+      "titulo": "Speak English With Vanessa",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@SpeakEnglishWithVanessa",
+      "porque": "Conversação, expressões e inglês natural."
+    },
+    {
+      "codigo": "B013",
+      "titulo": "English with Lucy",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@EnglishwithLucy",
+      "porque": "Pronúncia britânica, vocabulário e expressões."
+    },
+    {
+      "codigo": "B014",
+      "titulo": "Rachel's English",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@rachelsenglish",
+      "porque": "Pronúncia americana, connected speech e entonação."
+    },
+    {
+      "codigo": "B015",
+      "titulo": "mmmEnglish",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@mmmEnglish_Emma",
+      "porque": "Fluência, speaking e vocabulário."
+    },
+    {
+      "codigo": "B016",
+      "titulo": "English with Jennifer",
+      "tipo": "Canal",
+      "nivel": "A1-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@EnglishwithJennifer",
+      "porque": "Gramática, vocabulário e pronúncia em aulas bem estruturadas."
+    },
+    {
+      "codigo": "B017",
+      "titulo": "Papa Teach Me",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@PapaTeachMe",
+      "porque": "Humor, expressões e situações do dia a dia em inglês britânico."
+    },
+    {
+      "codigo": "B018",
+      "titulo": "Arnel's Everyday English",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/results?search_query=Arnel%27s+Everyday+English",
+      "porque": "Expressões do dia a dia e conversas reais."
+    },
+    {
+      "codigo": "B019",
+      "titulo": "Hadar · Accent's Way",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@hadar.shemesh",
+      "porque": "Pronúncia e sotaque americano, com foco em soar natural."
+    },
+    {
+      "codigo": "B020",
+      "titulo": "Learn English with TV Series",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Professores nativos",
+      "link": "https://www.youtube.com/@LearnEnglishWithTVSeries",
+      "porque": "Aprender expressões com cenas de séries e filmes."
+    },
+    {
+      "codigo": "B021",
+      "titulo": "The Cottage Fairy",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=The+Cottage+Fairy",
+      "porque": "Slow living, natureza, livros e reflexões, com linguagem narrativa e calma."
+    },
+    {
+      "codigo": "B022",
+      "titulo": "Jonna Jinton",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Jonna+Jinton",
+      "porque": "Natureza, arte, cotidiano e histórias pessoais."
+    },
+    {
+      "codigo": "B023",
+      "titulo": "Yes Theory",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Yes+Theory",
+      "porque": "Viagens, desafios e histórias inspiradoras."
+    },
+    {
+      "codigo": "B024",
+      "titulo": "Kara and Nate",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Kara+and+Nate",
+      "porque": "Viagens, aeroportos, hotéis e comida pelo mundo."
+    },
+    {
+      "codigo": "B025",
+      "titulo": "Drew Binsky",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Drew+Binsky",
+      "porque": "Países, culturas, pessoas e curiosidades."
+    },
+    {
+      "codigo": "B026",
+      "titulo": "Matt D'Avella",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Matt+D%27Avella",
+      "porque": "Hábitos, produtividade, minimalismo e rotina."
+    },
+    {
+      "codigo": "B027",
+      "titulo": "Michelle Choi",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Michelle+Choi",
+      "porque": "Rotina, organização e estilo de vida."
+    },
+    {
+      "codigo": "B028",
+      "titulo": "Rachel Aust",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Rachel+Aust",
+      "porque": "Organização, hábitos e vida minimalista."
+    },
+    {
+      "codigo": "B029",
+      "titulo": "Best Ever Food Review Show",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Best+Ever+Food+Review+Show",
+      "porque": "Comida de rua e gastronomia pelo mundo."
+    },
+    {
+      "codigo": "B030",
+      "titulo": "The Tim Traveller",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=The+Tim+Traveller",
+      "porque": "Lugares curiosos e histórias por trás deles."
+    },
+    {
+      "codigo": "B031",
+      "titulo": "Bald and Bankrupt",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Bald+and+Bankrupt",
+      "porque": "Viagens fora do roteiro e encontros com moradores."
+    },
+    {
+      "codigo": "B032",
+      "titulo": "Indigo Traveller",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Indigo+Traveller",
+      "porque": "Documentários de viagem por lugares pouco visitados."
+    },
+    {
+      "codigo": "B033",
+      "titulo": "Rick Steves' Europe",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Estilo de vida e viagens",
+      "link": "https://www.youtube.com/results?search_query=Rick+Steves%27+Europe",
+      "porque": "Turismo, história e cultura europeia, com fala clara."
+    },
+    {
+      "codigo": "B034",
+      "titulo": "Kurzgesagt – In a Nutshell",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=Kurzgesagt+%E2%80%93+In+a+Nutshell",
+      "porque": "Ciência e grandes perguntas em animações excelentes. Vocabulário às vezes avançado."
+    },
+    {
+      "codigo": "B035",
+      "titulo": "TED-Ed",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=TED-Ed",
+      "porque": "Vídeos animados curtos sobre ciência, história e curiosidades."
+    },
+    {
+      "codigo": "B036",
+      "titulo": "Veritasium",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=Veritasium",
+      "porque": "Experimentos e ideias de física que desafiam a intuição."
+    },
+    {
+      "codigo": "B037",
+      "titulo": "Vsauce",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=Vsauce",
+      "porque": "Perguntas curiosas sobre ciência e comportamento humano."
+    },
+    {
+      "codigo": "B038",
+      "titulo": "AsapSCIENCE",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=AsapSCIENCE",
+      "porque": "Ciência do dia a dia, corpo humano e psicologia."
+    },
+    {
+      "codigo": "B039",
+      "titulo": "SciShow",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=SciShow",
+      "porque": "Descobertas científicas, natureza e tecnologia."
+    },
+    {
+      "codigo": "B040",
+      "titulo": "The Infographics Show",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=The+Infographics+Show",
+      "porque": "Histórias, cenários hipotéticos e fatos em animação."
+    },
+    {
+      "codigo": "B041",
+      "titulo": "TED Talks",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=TED+Talks",
+      "porque": "Palestras sobre ideias, ciência e sociedade, para quem já acompanha apresentações."
+    },
+    {
+      "codigo": "B042",
+      "titulo": "CGP Grey",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=CGP+Grey",
+      "porque": "História e sistemas explicados de forma clara."
+    },
+    {
+      "codigo": "B043",
+      "titulo": "Half as Interesting",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=Half+as+Interesting",
+      "porque": "Curiosidades rápidas e bem-humoradas."
+    },
+    {
+      "codigo": "B044",
+      "titulo": "MinuteEarth",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=MinuteEarth",
+      "porque": "Natureza e ciência em vídeos curtos."
+    },
+    {
+      "codigo": "B045",
+      "titulo": "The Action Lab",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=The+Action+Lab",
+      "porque": "Experimentos científicos caseiros e surpreendentes."
+    },
+    {
+      "codigo": "B046",
+      "titulo": "Mark Rober",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=Mark+Rober",
+      "porque": "Engenharia e experimentos divertidos."
+    },
+    {
+      "codigo": "B047",
+      "titulo": "National Geographic",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=National+Geographic",
+      "porque": "Natureza e documentários."
+    },
+    {
+      "codigo": "B048",
+      "titulo": "CrashCourse",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Ciência e curiosidades",
+      "link": "https://www.youtube.com/results?search_query=CrashCourse",
+      "porque": "História, ciência e humanidades em aulas dinâmicas."
+    },
+    {
+      "codigo": "B049",
+      "titulo": "History Matters",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=History+Matters",
+      "porque": "História em animações curtas."
+    },
+    {
+      "codigo": "B050",
+      "titulo": "Simple History",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=Simple+History",
+      "porque": "Acontecimentos históricos em animação."
+    },
+    {
+      "codigo": "B051",
+      "titulo": "OverSimplified",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=OverSimplified",
+      "porque": "História com humor e animações."
+    },
+    {
+      "codigo": "B052",
+      "titulo": "Geography Now",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=Geography+Now",
+      "porque": "Países, culturas e geografia."
+    },
+    {
+      "codigo": "B053",
+      "titulo": "Wendover Productions",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=Wendover+Productions",
+      "porque": "Economia, transporte e logística."
+    },
+    {
+      "codigo": "B054",
+      "titulo": "RealLifeLore",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=RealLifeLore",
+      "porque": "Geografia, história e questões globais."
+    },
+    {
+      "codigo": "B055",
+      "titulo": "Johnny Harris",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=Johnny+Harris",
+      "porque": "Documentários sobre política e geopolítica."
+    },
+    {
+      "codigo": "B056",
+      "titulo": "Kings and Generals",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=Kings+and+Generals",
+      "porque": "Civilizações e história militar."
+    },
+    {
+      "codigo": "B057",
+      "titulo": "The Armchair Historian",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "História e geografia",
+      "link": "https://www.youtube.com/results?search_query=The+Armchair+Historian",
+      "porque": "História ilustrada."
+    },
+    {
+      "codigo": "B058",
+      "titulo": "The School of Life",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=The+School+of+Life",
+      "porque": "Filosofia, relacionamentos e autoconhecimento."
+    },
+    {
+      "codigo": "B059",
+      "titulo": "Einzelgänger",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=Einzelg%C3%A4nger",
+      "porque": "Estoicismo, filosofia oriental e reflexões."
+    },
+    {
+      "codigo": "B060",
+      "titulo": "Pursuit of Wonder",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=Pursuit+of+Wonder",
+      "porque": "Histórias filosóficas e questões existenciais."
+    },
+    {
+      "codigo": "B061",
+      "titulo": "Academy of Ideas",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=Academy+of+Ideas",
+      "porque": "Filosofia, psicologia e sociedade."
+    },
+    {
+      "codigo": "B062",
+      "titulo": "Sprouts",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=Sprouts",
+      "porque": "Psicologia e aprendizagem em animações."
+    },
+    {
+      "codigo": "B063",
+      "titulo": "After Skool",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=After+Skool",
+      "porque": "Ideias e palestras ilustradas."
+    },
+    {
+      "codigo": "B064",
+      "titulo": "Big Think",
+      "tipo": "Canal",
+      "nivel": "B1",
+      "categoria": "Psicologia e filosofia",
+      "link": "https://www.youtube.com/results?search_query=Big+Think",
+      "porque": "Especialistas falando de comportamento, ciência e sociedade."
+    },
+    {
+      "codigo": "B065",
+      "titulo": "The Graham Norton Show",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=The+Graham+Norton+Show",
+      "porque": "Entrevistas com celebridades e humor britânico."
+    },
+    {
+      "codigo": "B066",
+      "titulo": "WIRED",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=WIRED",
+      "porque": "Especialistas e cultura pop, como nas séries de perguntas e respostas."
+    },
+    {
+      "codigo": "B067",
+      "titulo": "Vanity Fair",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=Vanity+Fair",
+      "porque": "Entrevistas e cultura."
+    },
+    {
+      "codigo": "B068",
+      "titulo": "Jubilee",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=Jubilee",
+      "porque": "Debates e opiniões entre pessoas comuns."
+    },
+    {
+      "codigo": "B069",
+      "titulo": "Cut",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=Cut",
+      "porque": "Situações sociais, relacionamentos e entrevistas."
+    },
+    {
+      "codigo": "B070",
+      "titulo": "Dude Perfect",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=Dude+Perfect",
+      "porque": "Desafios e esportes."
+    },
+    {
+      "codigo": "B071",
+      "titulo": "Good Mythical Morning",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=Good+Mythical+Morning",
+      "porque": "Humor, comida e desafios."
+    },
+    {
+      "codigo": "B072",
+      "titulo": "The Tonight Show Starring Jimmy Fallon",
+      "tipo": "Canal",
+      "nivel": "A2-B1",
+      "categoria": "Entretenimento e cultura",
+      "link": "https://www.youtube.com/results?search_query=The+Tonight+Show+Starring+Jimmy+Fallon",
+      "porque": "Entrevistas e comédia."
+    },
+    {
+      "codigo": "B073",
+      "titulo": "EnglishClass101",
+      "tipo": "Podcast",
+      "nivel": "A1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/EnglishClass101/podcasts",
+      "porque": "Diálogos e vocabulário básico."
+    },
+    {
+      "codigo": "B074",
+      "titulo": "ESLPod",
+      "tipo": "Podcast",
+      "nivel": "A1-A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/ESLPod/podcasts",
+      "porque": "Conversas explicadas e inglês cotidiano."
+    },
+    {
+      "codigo": "B075",
+      "titulo": "Coffee Break English",
+      "tipo": "Podcast",
+      "nivel": "A1-A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Coffee%20Break%20English/podcasts",
+      "porque": "Lições curtas e bem estruturadas."
+    },
+    {
+      "codigo": "B076",
+      "titulo": "VOA Learning English",
+      "tipo": "Podcast",
+      "nivel": "A1-B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/VOA%20Learning%20English/podcasts",
+      "porque": "Notícias e histórias em inglês simplificado."
+    },
+    {
+      "codigo": "B077",
+      "titulo": "Learning Easy English (BBC)",
+      "tipo": "Podcast",
+      "nivel": "A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Learning%20Easy%20English%20%28BBC%29/podcasts",
+      "porque": "Conversas sobre situações reais. Um dos favoritos da curadoria."
+    },
+    {
+      "codigo": "B078",
+      "titulo": "The English We Speak (BBC)",
+      "tipo": "Podcast",
+      "nivel": "A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/The%20English%20We%20Speak%20%28BBC%29/podcasts",
+      "porque": "Expressões e frases comuns em episódios curtíssimos."
+    },
+    {
+      "codigo": "B079",
+      "titulo": "Adept English",
+      "tipo": "Podcast",
+      "nivel": "A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Adept%20English/podcasts",
+      "porque": "Listening e vocabulário."
+    },
+    {
+      "codigo": "B080",
+      "titulo": "Spotlight English",
+      "tipo": "Podcast",
+      "nivel": "A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Spotlight%20English/podcasts",
+      "porque": "Histórias e temas do cotidiano, narrados devagar. Um dos favoritos da curadoria."
+    },
+    {
+      "codigo": "B081",
+      "titulo": "Easy English Podcast",
+      "tipo": "Podcast",
+      "nivel": "A2",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Easy%20English%20Podcast/podcasts",
+      "porque": "Conversas naturais e cultura."
+    },
+    {
+      "codigo": "B082",
+      "titulo": "6 Minute English (BBC)",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/6%20Minute%20English%20%28BBC%29/podcasts",
+      "porque": "Ciência, cultura e atualidades em 6 minutos. Um dos favoritos da curadoria."
+    },
+    {
+      "codigo": "B083",
+      "titulo": "Luke's English Podcast",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Luke%27s%20English%20Podcast/podcasts",
+      "porque": "Humor, cultura e conversas longas."
+    },
+    {
+      "codigo": "B084",
+      "titulo": "All Ears English",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/All%20Ears%20English/podcasts",
+      "porque": "Conversação e expressões naturais."
+    },
+    {
+      "codigo": "B085",
+      "titulo": "Culips English Podcast",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/Culips%20English%20Podcast/podcasts",
+      "porque": "Conversas e vocabulário do dia a dia."
+    },
+    {
+      "codigo": "B086",
+      "titulo": "English Learning for Curious Minds",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/English%20Learning%20for%20Curious%20Minds/podcasts",
+      "porque": "História, ciência e cultura para curiosos. Um dos favoritos da curadoria."
+    },
+    {
+      "codigo": "B087",
+      "titulo": "The British English Podcast",
+      "tipo": "Podcast",
+      "nivel": "B1",
+      "categoria": "Podcasts",
+      "link": "https://open.spotify.com/search/The%20British%20English%20Podcast/podcasts",
+      "porque": "Cultura e inglês britânico."
+    },
+    {
+      "codigo": "B088",
+      "titulo": "Oxford Bookworms Library",
+      "tipo": "Livro",
+      "nivel": "A1-B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Oxford+Bookworms+Library",
+      "porque": "Coleção graduada por nível: ficção, clássicos adaptados, mistério e não ficção."
+    },
+    {
+      "codigo": "B089",
+      "titulo": "Penguin Readers",
+      "tipo": "Livro",
+      "nivel": "A1-B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Penguin+Readers",
+      "porque": "Histórias originais e adaptações famosas, em vários níveis."
+    },
+    {
+      "codigo": "B090",
+      "titulo": "Cambridge English Readers",
+      "tipo": "Livro",
+      "nivel": "A1-B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Cambridge+English+Readers",
+      "porque": "Ficção feita para estudantes: suspense, romance, aventura e mistério."
+    },
+    {
+      "codigo": "B091",
+      "titulo": "Black Cat Reading and Training",
+      "tipo": "Livro",
+      "nivel": "A1-B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Black+Cat+Reading+and+Training",
+      "porque": "Narrativas adaptadas com atividades complementares."
+    },
+    {
+      "codigo": "B092",
+      "titulo": "The Wizard of Oz (graded reader)",
+      "tipo": "Livro",
+      "nivel": "A2",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Wizard+of+Oz+%28graded+reader%29",
+      "porque": "Clássico adaptado: escolha a edição graduada do seu nível."
+    },
+    {
+      "codigo": "B093",
+      "titulo": "The Adventures of Tom Sawyer (graded reader)",
+      "tipo": "Livro",
+      "nivel": "A2",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Adventures+of+Tom+Sawyer+%28graded+reader%29",
+      "porque": "Clássico adaptado: escolha a edição graduada do seu nível."
+    },
+    {
+      "codigo": "B094",
+      "titulo": "Robinson Crusoe (graded reader)",
+      "tipo": "Livro",
+      "nivel": "A2",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Robinson+Crusoe+%28graded+reader%29",
+      "porque": "Clássico adaptado: escolha a edição graduada do seu nível."
+    },
+    {
+      "codigo": "B095",
+      "titulo": "Sherlock Holmes (graded reader)",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Sherlock+Holmes+%28graded+reader%29",
+      "porque": "Mistério clássico em edição adaptada."
+    },
+    {
+      "codigo": "B096",
+      "titulo": "The Secret Garden (graded reader)",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Secret+Garden+%28graded+reader%29",
+      "porque": "Clássico adaptado."
+    },
+    {
+      "codigo": "B097",
+      "titulo": "Frankenstein (graded reader)",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Frankenstein+%28graded+reader%29",
+      "porque": "Clássico adaptado."
+    },
+    {
+      "codigo": "B098",
+      "titulo": "Dracula (graded reader)",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Dracula+%28graded+reader%29",
+      "porque": "Clássico adaptado."
+    },
+    {
+      "codigo": "B099",
+      "titulo": "Wonder — R. J. Palacio",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Wonder+%E2%80%94+R.+J.+Palacio",
+      "porque": "Original com linguagem acessível."
+    },
+    {
+      "codigo": "B100",
+      "titulo": "The Little Prince — Antoine de Saint-Exupéry",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Little+Prince+%E2%80%94+Antoine+de+Saint-Exup%C3%A9ry",
+      "porque": "Original curto e acessível."
+    },
+    {
+      "codigo": "B101",
+      "titulo": "Charlotte's Web — E. B. White",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Charlotte%27s+Web+%E2%80%94+E.+B.+White",
+      "porque": "Original com linguagem simples."
+    },
+    {
+      "codigo": "B102",
+      "titulo": "The Giver — Lois Lowry",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Giver+%E2%80%94+Lois+Lowry",
+      "porque": "Original, ótimo para discutir."
+    },
+    {
+      "codigo": "B103",
+      "titulo": "Animal Farm — George Orwell",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=Animal+Farm+%E2%80%94+George+Orwell",
+      "porque": "Original curto."
+    },
+    {
+      "codigo": "B104",
+      "titulo": "The Curious Incident of the Dog in the Night-Time — Mark Haddon",
+      "tipo": "Livro",
+      "nivel": "B1",
+      "categoria": "Livros e leitura graduada",
+      "link": "https://www.google.com/search?q=The+Curious+Incident+of+the+Dog+in+the+Night-Time+%E2%80%94+Mark+Haddon",
+      "porque": "Original com narração única."
+    },
+    {
+      "codigo": "B105",
+      "titulo": "British Council LearnEnglish",
+      "tipo": "Site",
+      "nivel": "A1-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://learnenglish.britishcouncil.org",
+      "porque": "Textos por nível (A1, A2, B1) com atividades de compreensão."
+    },
+    {
+      "codigo": "B106",
+      "titulo": "News in Levels",
+      "tipo": "Site",
+      "nivel": "A1-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.newsinlevels.com",
+      "porque": "A mesma notícia em três níveis de dificuldade."
+    },
+    {
+      "codigo": "B107",
+      "titulo": "ESL Fast",
+      "tipo": "Site",
+      "nivel": "A1-A2",
+      "categoria": "Sites de leitura",
+      "link": "https://www.eslfast.com",
+      "porque": "Histórias curtas e diálogos com áudio."
+    },
+    {
+      "codigo": "B108",
+      "titulo": "Breaking News English",
+      "tipo": "Site",
+      "nivel": "A2-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://breakingnewsenglish.com",
+      "porque": "Notícias em vários níveis, com áudio em velocidades diferentes e exercícios."
+    },
+    {
+      "codigo": "B109",
+      "titulo": "VOA Learning English (site)",
+      "tipo": "Site",
+      "nivel": "A2-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://learningenglish.voanews.com",
+      "porque": "Notícias, ciência e cultura em inglês adaptado, com áudio."
+    },
+    {
+      "codigo": "B110",
+      "titulo": "Simple Wikipedia",
+      "tipo": "Site",
+      "nivel": "A2-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://simple.wikipedia.org",
+      "porque": "Enciclopédia com artigos simplificados."
+    },
+    {
+      "codigo": "B111",
+      "titulo": "DOGOnews",
+      "tipo": "Site",
+      "nivel": "A2-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.dogonews.com",
+      "porque": "Notícias de ciência e curiosidades com linguagem simples."
+    },
+    {
+      "codigo": "B112",
+      "titulo": "Wonderopolis",
+      "tipo": "Site",
+      "nivel": "A2-B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.wonderopolis.org",
+      "porque": "Respostas curiosas para perguntas do dia a dia."
+    },
+    {
+      "codigo": "B113",
+      "titulo": "HowStuffWorks",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.howstuffworks.com",
+      "porque": "Como as coisas funcionam: ciência e tecnologia."
+    },
+    {
+      "codigo": "B114",
+      "titulo": "Mental Floss",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.mentalfloss.com",
+      "porque": "Curiosidades e cultura."
+    },
+    {
+      "codigo": "B115",
+      "titulo": "The Conversation",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://theconversation.com",
+      "porque": "Ciência e sociedade explicadas por especialistas."
+    },
+    {
+      "codigo": "B116",
+      "titulo": "Britannica",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.britannica.com",
+      "porque": "Conhecimento geral confiável."
+    },
+    {
+      "codigo": "B117",
+      "titulo": "Atlas Obscura",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.atlasobscura.com",
+      "porque": "Lugares e curiosidades pelo mundo."
+    },
+    {
+      "codigo": "B118",
+      "titulo": "Smithsonian Magazine",
+      "tipo": "Site",
+      "nivel": "B1",
+      "categoria": "Sites de leitura",
+      "link": "https://www.smithsonianmag.com",
+      "porque": "História e ciência."
+    }
   ]
 }

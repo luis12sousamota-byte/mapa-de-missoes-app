@@ -345,3 +345,12 @@ body.sem-nav .nav { display: none; }
 .flashcard-frente { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 28px; }
 .flashcard-verso { font-size: 16px; color: var(--tinta-suave); border-top: 1px dashed var(--marrom-rotulo); padding-top: 14px; }
 .virar-cartao { display: flex; flex-direction: column; gap: 8px; }
+
+/* --- Conquistas --- */
+.grade-conquistas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.conquista { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 6px; border-radius: 12px; background: var(--madeira); border: 1px solid var(--borda); opacity: .55; }
+.conquista.ganha { opacity: 1; border-color: var(--dourado-escuro); }
+.conquista b { font-size: 13px; }
+.conquista small { font-size: 11px; color: var(--suave); }
+.emblema-conquista { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--borda-forte); display: flex; align-items: center; justify-content: center; }
+.emblema-conquista.ganha { border-color: var(--dourado); box-shadow: 0 0 12px rgba(226,194,122,.35); }

@@ -3,7 +3,10 @@
 import { icones } from '../componentes/icones.js';
 import { esc } from '../componentes/util.js';
 import { estaInstalado, ehIphone, podeInstalarComUmToque, instalarAgora } from '../componentes/instalacao.js';
-import { resumoDoAluno, sair, modoDemo } from '../dados.js';
+import { resumoDoAluno, sair, modoDemo, meuHistorico } from '../dados.js';
+import { conquistasDoAluno, resumirHistorico, xpPorDia } from '../conquistas.js';
+import { diaAtual } from '../conteudo.js';
+import { EMBLEMAS } from '../componentes/avatar.js';
 import { avatarHtml } from '../componentes/avatar.js';
 import { lerBarril } from '../conteudo.js';
 
@@ -66,8 +69,14 @@ export const telaBarril = {
 
 // ---------- PERFIL ----------
 export const telaPerfil = {
-  async carregar() { return { aluno: await resumoDoAluno() }; },
-  html(_, { aluno }) {
+  async carregar() {
+    const [aluno, historico, hoje] = await Promise.all([resumoDoAluno(), meuHistorico(), diaAtual()]);
+    return { aluno, historico, hoje };
+  },
+  html(_, { aluno, historico, hoje }) {
+    // Conquistas abrem na semana 2 e gráficos na semana 3 (ou no modo de teste).
+    const conquistasAbertas = hoje.semana >= 2 || hoje.teste;
+    const graficosAbertos = hoje.semana >= 3 || hoje.teste;
     return `
       <header class="linha" style="gap:14px">
         ${avatarHtml(aluno.avatar, 64)}
@@ -80,7 +89,8 @@ export const telaPerfil = {
         <div class="status"><span class="status-numero" style="color:var(--dourado)">${aluno.posicao}º</span><span class="status-legenda">no ranking</span></div>
       </div>
       <div class="cartao"><b>Grimório de Técnicas</b><span class="texto-suave">As técnicas de estudo que você aprende às quintas ficam guardadas aqui.</span></div>
-      <div class="cartao"><b>Conquistas e gráficos</b><span class="texto-suave">Chegam nas semanas 2 e 3 da trilha.</span></div>
+      ${conquistasAbertas ? secaoConquistas(historico) : '<div class="cartao linha">' + icones.cadeado(18, '#C9A24A') + '<span><b>Conquistas</b><br><span class="texto-suave">Desbloqueiam na semana 2.</span></span></div>'}
+      ${graficosAbertos ? secaoGraficos(historico) : '<div class="cartao linha">' + icones.cadeado(18, '#C9A24A') + '<span><b>Gráficos de progresso</b><br><span class="texto-suave">Desbloqueiam na semana 3.</span></span></div>'}
       <a class="botao" href="#/instalar">Como instalar o app</a>
       ${modoDemo() ? '<span class="texto-suave" style="text-align:center">Modo demonstração: login e dados reais ainda não configurados.</span>' : '<button class="botao" id="sair" style="border-color:var(--cobre);color:var(--cobre)">Sair</button>'}`;
   },
@@ -88,6 +98,54 @@ export const telaPerfil = {
     raiz.querySelector('#sair')?.addEventListener('click', async () => { await sair(); location.hash = '#/entrar'; });
   }
 };
+
+function emblemaConquista(nome, ganha) {
+  const cor = ganha ? '#E2C27A' : '#6B5038';
+  return `<span class="emblema-conquista ${ganha ? 'ganha' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMAS[nome] || EMBLEMAS.estrela}</svg></span>`;
+}
+
+function secaoConquistas(historico) {
+  const lista = conquistasDoAluno(historico);
+  const ganhas = lista.filter((c) => c.ganha).length;
+  return `
+    <section class="cartao" aria-labelledby="tituloConquistas">
+      <div class="linha entre"><b id="tituloConquistas">Conquistas</b><span class="texto-suave">${ganhas} de ${lista.length}</span></div>
+      <div class="grade-conquistas">
+        ${lista.map((c) => `
+          <div class="conquista ${c.ganha ? 'ganha' : ''}">
+            ${emblemaConquista(c.emblema, c.ganha)}
+            <b>${esc(c.nome)}</b>
+            <small>${esc(c.desc)}</small>
+          </div>`).join('')}
+      </div>
+    </section>`;
+}
+
+// Gráfico de barras simples (SVG): XP por dia nas últimas 2 semanas, com os totais acima.
+function secaoGraficos(historico) {
+  const r = resumirHistorico(historico);
+  const dias = xpPorDia(historico, 14);
+  const maior = Math.max(30, ...dias.map((d) => d.xp));
+  const L = 320, A = 120, larg = L / dias.length;
+  const barras = dias.map((d, i) => {
+    const h = Math.round((d.xp / maior) * (A - 22));
+    const x = i * larg + 3;
+    const rotulo = (dias.length - 1 - i) % 3 === 0 ? `<text x="${x + (larg - 6) / 2}" y="${A - 4}" text-anchor="middle" font-size="9" fill="#A8916C">${d.dia.slice(8)}/${d.dia.slice(5, 7)}</text>` : '';
+    return `<rect x="${x}" y="${A - 16 - h}" width="${larg - 6}" height="${Math.max(h, d.xp ? 2 : 0)}" rx="3" fill="${i === dias.length - 1 ? '#E2C27A' : '#C9A24A'}" opacity="${d.xp ? 1 : 0.25}"><title>${d.dia}: ${d.xp} XP</title></rect>${rotulo}`;
+  }).join('');
+  return `
+    <section class="cartao" aria-labelledby="tituloGraficos">
+      <b id="tituloGraficos">Seu progresso</b>
+      <div class="grade-3">
+        <div class="status"><span class="status-numero" style="color:var(--dourado)">${r.partes}</span><span class="status-legenda">partes de missão</span></div>
+        <div class="status"><span class="status-numero" style="color:var(--dourado)">${r.partes * 5}</span><span class="status-legenda">minutos de prática</span></div>
+        <div class="status"><span class="status-numero" style="color:var(--dourado)">${r.diasAtivos}</span><span class="status-legenda">dias com missão</span></div>
+      </div>
+      <span class="texto-suave">XP por dia nas últimas 2 semanas</span>
+      <svg viewBox="0 0 ${L} ${A}" width="100%" role="img" aria-label="Gráfico de XP por dia nas últimas duas semanas">${barras}</svg>
+      <span class="texto-suave" style="font-size:13px">Total: ${r.xpTotal} XP desde o começo da jornada.</span>
+    </section>`;
+}
 
 // ---------- INSTALAR ----------
 // Android: botão que abre a instalação do próprio Chrome.

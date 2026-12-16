@@ -216,3 +216,20 @@ export async function comparacao() {
     { rotulo: 'Minutos', agora: agora.minutos, antes: antes.minutos }
   ];
 }
+
+// =====================================================================
+// HISTÓRICO COMPLETO (para Conquistas e Gráficos)
+// =====================================================================
+export async function meuHistorico() {
+  if (modoDemo()) {
+    // Exemplo para o modo demonstração: alguns dias de atividade.
+    return [0, 1, 2, 4, 5, 6, 8].flatMap((d, i) => [
+      { tipo: 'missao', quantidade: 30, dia: hojeBR(-d), missao: `s01-d${(i % 7) + 1}`, parte: 1 },
+      { tipo: 'lightning', quantidade: 15, dia: hojeBR(-d), missao: `s01-d${(i % 7) + 1}`, parte: null }
+    ]).concat([{ tipo: 'comunidade', quantidade: 5, dia: hojeBR(-1), missao: 's01-d1', parte: null }]);
+  }
+  const { data } = await (await cliente()).from('xp').select('tipo, quantidade, dia, missao, parte').order('dia');
+  return data || [];
+}
+
+export { calcularStreak };

@@ -1,0 +1,233 @@
+/* =========================================================
+   Mapa de Missões — estilo do app
+   Organização deste arquivo:
+   1. Cores e medidas (variáveis)   2. Base da página
+   3. Barra de navegação            4. Peças reutilizáveis (cartões, botões, selos)
+   5. Telas (Hoje, Missão, Trilha, Ranking, Barril, Perfil, Instalar)
+   6. Animações
+   ========================================================= */
+
+/* ---------- 1. Cores e medidas ---------- */
+:root {
+  --madeira: #1E1611;
+  --madeira-2: #2C2017;
+  --madeira-3: #3A2A1D;
+  --rodape: #150F0B;
+  --borda: #4A3626;
+  --borda-forte: #6B5038;
+  --pergaminho: #F3E7CC;
+  --tinta: #2A1E14;
+  --tinta-suave: #4A3A2A;
+  --marrom-rotulo: #6B4E2E;
+  --dourado: #E2C27A;
+  --dourado-escuro: #C9A24A;
+  --suave: #BFA982;
+  --suave-2: #D9C59A;
+  --apagado: #A8916C;
+  --teal: #2F5D62;
+  --verde: #8FC1A0;
+  --cobre: #E08A5B;
+  --altura-nav: 72px;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+/* Garante que elementos escondidos com o atributo "hidden" fiquem escondidos mesmo quando têm display:flex no CSS. */
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--madeira);
+  color: var(--pergaminho);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--dourado-escuro); }
+h1, h2, h3 { margin: 0; }
+.titulo { font-family: Cinzel, serif; font-weight: 700; }
+.italico { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+.rotulo { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* A área onde as telas aparecem. O espaço embaixo evita que a barra de navegação cubra o conteúdo. */
+#tela {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(var(--altura-nav) + 20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* A tela de missão ocupa tudo (sem barra de navegação). */
+body.tela-cheia #tela { padding: 0; max-width: 480px; min-height: 100dvh; gap: 0; }
+body.tela-cheia .nav { display: none; }
+
+/* ---------- 3. Barra de navegação ---------- */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  height: calc(var(--altura-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--rodape);
+  border-top: 1px solid var(--borda);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center;
+}
+.nav a {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: var(--apagado); text-decoration: none; font-size: 11px; min-height: 48px; justify-content: center;
+}
+.nav a svg { stroke: currentColor; }
+.nav a[aria-current="page"] { color: var(--dourado); font-weight: 600; }
+
+/* ---------- 4. Peças reutilizáveis ---------- */
+.cartao { background: var(--madeira-2); border: 1px solid var(--borda); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.cartao-claro { background: var(--pergaminho); color: var(--tinta); border: 1px solid var(--dourado-escuro); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.linha { display: flex; align-items: center; gap: 8px; }
+.entre { justify-content: space-between; }
+.cresce { flex-grow: 1; min-width: 0; }
+.xp { font-size: 12px; font-weight: 700; color: var(--dourado); white-space: nowrap; }
+.selo { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; }
+.selo-teal { background: var(--teal); color: var(--pergaminho); }
+.selo-dourado { background: var(--dourado); color: var(--madeira); }
+.texto-suave { color: var(--suave); font-size: 13px; }
+
+.botao { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--borda-forte); background: transparent; color: var(--pergaminho); font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 0 14px; }
+.botao-dourado { border: none; background: var(--dourado); color: var(--madeira); }
+.botao-teal { border: none; background: var(--teal); color: var(--pergaminho); }
+.botao-escuro { border: none; background: var(--tinta); color: var(--pergaminho); }
+.botao-icone { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--verde); background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.grade-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+/* ---------- 5. Telas ---------- */
+
+/* --- Hoje --- */
+.saudacao { font-size: 17px; color: var(--suave-2); }
+.nome { font-size: 22px; letter-spacing: .04em; }
+.avatar { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--dourado-escuro); background: var(--madeira-3); display: flex; align-items: center; justify-content: center; text-decoration: none; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.status { background: var(--madeira-2); border: 1px solid var(--borda); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; text-align: center; }
+.status-numero { font-family: Cinzel, serif; font-weight: 700; font-size: 20px; }
+.status-legenda { font-size: 11px; color: var(--suave); }
+.status-xp { border-color: var(--borda-forte); }
+.status-xp .status-numero { font-size: 26px; line-height: 1.1; }
+.faixa-instalar { background: var(--teal); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--pergaminho); }
+
+.botao-tempo { height: 56px; border-radius: 12px; border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; }
+.botao-tempo b { font-size: 15px; }
+.botao-tempo small { font-size: 11px; font-weight: 700; color: #8A6420; }
+.botao-tempo.principal { background: var(--tinta); color: var(--pergaminho); border: none; }
+.botao-tempo.principal small { color: var(--dourado); }
+
+.segmentos { display: grid; gap: 4px; }
+.segmentos div { height: 4px; border-radius: 2px; background: var(--borda); }
+.opcao-quiz { height: 44px; border-radius: 10px; border: 1.5px solid var(--borda-forte); background: var(--madeira-3); color: var(--pergaminho); font-weight: 600; font-size: 15px; }
+.opcao-quiz.certa { background: #2F5D3A; border-color: var(--verde); }
+.opcao-quiz.errada { background: #5A2A1D; border-color: var(--cobre); }
+.expressao { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 24px; }
+
+/* --- Missão (conversa no estilo de app de mensagens) --- */
+.missao-topo { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 12px 6px; }
+.missao-segmentos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0 16px 10px; }
+.missao-segmentos div { height: 5px; border-radius: 3px; background: var(--borda); }
+.missao-segmentos .feito { background: var(--dourado); }
+.input-missao { margin: 0 12px 10px; }
+.input-missao iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block; }
+
+.chat { flex-grow: 1; display: flex; flex-direction: column; margin: 0 10px; border-radius: 22px 22px 0 0; overflow: hidden; background: #EFEAE2; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111B21; }
+.chat-topo { height: 56px; background: #008069; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #FFFFFF; }
+.chat-topo small { color: #D6F2EA; font-size: 12px; display: block; }
+.chat-mensagens { flex-grow: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 14px; min-height: 260px; }
+.chat-data { align-self: center; background: #FFFFFF; color: #54656F; font-size: 12px; border-radius: 8px; padding: 4px 10px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+.chat-aviso { align-self: center; max-width: 88%; text-align: center; background: #FFEECD; color: #54656F; font-size: 12.5px; border-radius: 8px; padding: 6px 10px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+.chat-aviso b { color: #3B4A54; }
+.balao { max-width: 82%; border-radius: 8px; padding: 6px 9px 4px; box-shadow: 0 1px .5px rgba(11,20,26,.13); display: flex; flex-direction: column; font-size: 14.5px; line-height: 1.35; }
+.balao.dela { align-self: flex-start; background: #FFFFFF; border-top-left-radius: 0; }
+.balao.minha { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 0; }
+.balao .hora { align-self: flex-end; font-size: 11px; color: #667781; display: flex; align-items: center; gap: 3px; }
+.balao-audio { display: flex; align-items: center; gap: 8px; width: 260px; max-width: 100%; }
+.balao-audio .play { width: 32px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
+.onda { display: flex; align-items: center; gap: 2px; height: 22px; flex-grow: 1; }
+.onda span { width: 3px; border-radius: 2px; background: #B4BEC4; }
+.balao.minha .onda span { background: #8FA89B; }
+.chat-barra { background: #F0F2F5; padding: 8px 8px 10px; display: flex; align-items: center; gap: 6px; }
+.chat-campo { flex-grow: 1; height: 44px; background: #FFFFFF; border-radius: 22px; display: flex; align-items: center; padding: 0 4px 0 14px; }
+.chat-campo input { flex-grow: 1; min-width: 0; border: none; outline: none; font-size: 16px; background: transparent; color: #111B21; }
+.chat-enviar { width: 38px; height: 38px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; }
+.chat-microfone { width: 48px; height: 48px; border: none; border-radius: 50%; background: #00A884; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chat-microfone.gravando { background: #D9481F; animation: pulso 1.2s ease-in-out infinite; }
+.chat-gravando { font-size: 13px; color: #D9481F; font-weight: 600; padding-left: 4px; }
+
+.painel-missao { background: var(--pergaminho); color: var(--tinta); padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.painel-missao .botao-acao { min-height: 52px; border-radius: 12px; border: none; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 13px; font-weight: 600; }
+.painel-missao .botao-acao small { font-size: 11px; font-weight: 700; color: var(--dourado); }
+.checklist label { display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 36px; }
+.checklist input { width: 20px; height: 20px; accent-color: var(--teal); }
+.modelo { background: #FFF8E8; border: 1px dashed var(--marrom-rotulo); border-radius: 10px; padding: 10px; font-size: 14px; }
+
+/* Selo de XP que sobe e brilha quando o aluno ganha pontos */
+.toast-xp { position: fixed; left: 50%; top: 38%; transform: translateX(-50%); z-index: 50; pointer-events: none; animation: xpsobe 1.8s ease-out forwards; }
+.toast-xp span { display: inline-block; font-weight: 700; font-size: 18px; color: var(--tinta); border-radius: 999px; padding: 8px 18px; box-shadow: 0 4px 18px rgba(201,162,74,.6); }
+
+/* --- Trilha --- */
+.trilha-dias { display: flex; flex-direction: column; gap: 4px; border-left: 2px dotted var(--borda-forte); margin-left: 40px; }
+.dia { display: flex; align-items: center; gap: 12px; margin-left: -23px; min-height: 48px; text-decoration: none; color: var(--suave-2); }
+.dia .bolinha { width: 44px; height: 44px; border-radius: 50%; background: var(--madeira-2); border: 2px solid var(--borda); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dia.feito .bolinha { background: var(--dourado-escuro); border-color: var(--dourado-escuro); }
+.dia.hoje .bolinha { background: var(--dourado); border: 3px solid var(--pergaminho); box-shadow: 0 0 0 4px rgba(226,194,122,.25); }
+.dia.hoje { color: var(--pergaminho); font-weight: 600; }
+.dia.opcional { margin-left: -17px; }
+.dia.opcional .bolinha { width: 32px; height: 32px; border-style: dashed; border-color: var(--borda-forte); }
+.dia small { display: block; font-size: 12px; color: var(--apagado); font-weight: 400; }
+.dia.hoje small { color: var(--dourado); }
+.marco { border: 1px dashed var(--verde); border-radius: 12px; padding: 8px 12px; color: #B8D8C2; font-size: 13px; }
+.semana-fechada { background: #19120D; border: 1px solid var(--madeira-3); border-radius: 12px; padding: 10px 12px; color: var(--apagado); font-size: 13px; }
+
+/* --- Ranking --- */
+.abas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: var(--madeira-2); border-radius: 12px; padding: 4px; }
+.abas button { height: 40px; border: none; border-radius: 9px; background: transparent; color: var(--suave-2); font-size: 13px; }
+.abas button[aria-selected="true"] { background: var(--dourado); color: var(--madeira); font-weight: 600; }
+.podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.podio > div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.podio .pedestal { width: 100%; border-radius: 10px 10px 0 0; background: var(--madeira-2); border: 1px solid var(--borda); display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; }
+.linha-ranking { display: flex; align-items: center; gap: 12px; background: var(--madeira-2); border-radius: 10px; padding: 12px; }
+.linha-ranking.eu { border: 1px solid var(--dourado-escuro); }
+.barra { flex-grow: 1; height: 8px; border-radius: 4px; background: #E0CFA8; overflow: hidden; }
+.barra div { height: 100%; background: var(--teal); border-radius: 4px; }
+
+/* --- Barril --- */
+.filtros { display: flex; gap: 6px; overflow-x: auto; }
+.filtros button { min-height: 36px; border-radius: 999px; border: 1px solid var(--borda-forte); background: transparent; color: var(--suave-2); padding: 0 14px; font-size: 13px; white-space: nowrap; }
+.filtros button[aria-pressed="true"] { background: var(--dourado); color: var(--madeira); border-color: var(--dourado); font-weight: 600; }
+
+/* --- Bloqueado (Estudo antes da semana 2) --- */
+.cadeado { text-align: center; padding: 28px 18px; }
+
+/* --- Instalar --- */
+.passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- 6. Animações ---------- */
+@keyframes chama { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08) rotate(2deg); } }
+@keyframes brilho { 0% { background-position: -120% 0; } 60%, 100% { background-position: 220% 0; } }
+@keyframes pisca { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,72,31,.5); } 50% { box-shadow: 0 0 0 10px rgba(217,72,31,0); } }
+@keyframes xpsobe { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 25% { transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -40px); } }
+
+.chama { animation: chama 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.numero-brilhante {
+  background: linear-gradient(100deg, var(--dourado) 30%, #FFF4D6 50%, var(--dourado) 70%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brilho 3s ease-in-out infinite;
+}
+.fundo-brilhante { background: linear-gradient(100deg, var(--dourado) 30%, #FFF6DC 50%, var(--dourado) 70%); background-size: 200% 100%; animation: brilho 1.6s linear infinite; }
+.estrela { position: absolute; animation: pisca 2.2s ease-in-out infinite; }
+.estrela.atraso { animation-delay: .8s; }
+
+/* Quem pediu menos movimento no celular não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+#tela:focus { outline: none; }

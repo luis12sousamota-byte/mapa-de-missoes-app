@@ -2,7 +2,7 @@
   "name": "Mapa de Missões",
   "short_name": "Mapa de Missões",
   "lang": "pt-BR",
-  "start_url": "/teste-audio/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1E1611",

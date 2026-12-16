@@ -2,23 +2,38 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- viewport-fit=cover: usa a tela toda no iPhone; o CSS cuida das bordas (safe-area) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mapa de Missões</title>
+  <meta name="description" content="Missões diárias de inglês da turma fundadora.">
+
+  <!-- Instalação na tela inicial -->
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
   <meta name="theme-color" content="#1E1611">
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-           background: #1E1611; color: #F3E7CC; font-family: system-ui, sans-serif; text-align: center; }
-    a { color: #E2C27A; font-weight: 600; }
-  </style>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mapa de Missões">
+  <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+  <link rel="icon" href="/icones/icon-192.png">
+
+  <!-- Fontes da identidade visual -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>
-  <!-- Página provisória: o app de verdade entra aqui nos próximos passos. -->
-  <main>
-    <h1>Mapa de Missões</h1>
-    <p>Em construção.</p>
-    <p><a href="/teste-audio/">Abrir o teste de áudio</a></p>
-  </main>
+  <!-- As telas são desenhadas aqui dentro pelo js/app.js -->
+  <main id="tela" tabindex="-1"></main>
+
+  <!-- Barra de navegação com as 5 abas -->
+  <nav id="nav" class="nav" aria-label="Navegação principal"></nav>
+
+  <!-- Aviso para navegadores muito antigos, que não rodam o app -->
+  <noscript><p style="padding:24px">Para usar o Mapa de Missões, ative o JavaScript ou atualize o navegador.</p></noscript>
+
+  <!-- type="module" permite dividir o código em vários arquivos (import/export) -->
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

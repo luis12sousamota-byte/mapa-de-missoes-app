@@ -1,0 +1,241 @@
+{
+  "id": "s01-d2",
+  "semana": 1,
+  "dia": 2,
+  "molde": "mensagem",
+  "titulo": "De onde eu sou",
+  "resumo": "A Emma te mandou áudios sobre a cidade dela. Responda contando de onde você é e onde mora hoje.",
+  "objetivo": "dizer de onde você é, onde mora e o que gosta na sua cidade",
+  "personagem": "emma",
+  "video": null,
+  "expressaoDoDia": {
+    "texto": "grow up",
+    "significado": "crescer (passar a infância em algum lugar)",
+    "exemplo": "I grew up in the countryside, so I love quiet places.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/phrasal-verbs/"
+  },
+  "expressoes": [
+    {
+      "t": "I'm originally from…",
+      "pt": "Eu sou de… (nasci em…)",
+      "ex": "I'm originally from Minas, but I live in São Paulo now.",
+      "exPt": "Eu sou de Minas, mas moro em São Paulo agora.",
+      "audio": null
+    },
+    {
+      "t": "I grew up in…",
+      "pt": "Eu cresci em…",
+      "ex": "I grew up in a small town near the beach.",
+      "exPt": "Eu cresci numa cidade pequena perto da praia.",
+      "audio": null
+    },
+    {
+      "t": "I've lived here for…",
+      "pt": "Eu moro aqui há…",
+      "ex": "I've lived here for five years.",
+      "exPt": "Eu moro aqui há cinco anos.",
+      "audio": null
+    },
+    {
+      "t": "What I like about it is…",
+      "pt": "O que eu gosto nisso é…",
+      "ex": "What I like about my city is the food.",
+      "exPt": "O que eu gosto na minha cidade é a comida.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Hey! Quick question for you. Listen to my audio!",
+      "fala": "Hey! So, I'm originally from Chicago, but I grew up in a small town in Michigan. Now I live in Chicago again. I've lived here for six years. What about you? Where are you originally from, and where do you live now?",
+      "audio": "/audio/s01-d2-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Responda a Emma: de onde você é e onde mora agora. Use <b>I'm originally from…</b> e <b>I've lived here for…</b>",
+      "dicas": [
+        {
+          "t": "I was born in…",
+          "pt": "Eu nasci em…",
+          "ex": "I was born in Salvador."
+        },
+        {
+          "t": "now",
+          "pt": "agora",
+          "ex": "Now I live in Curitiba."
+        },
+        {
+          "t": "a small town",
+          "pt": "uma cidade pequena",
+          "ex": "I grew up in a small town."
+        },
+        {
+          "t": "a big city",
+          "pt": "uma cidade grande",
+          "ex": "I live in a big city now."
+        }
+      ],
+      "respostaEmma": "Oh, cool! I want to know more about it.",
+      "respostaModelo": "Hi Emma! I'm originally from Amparo, a small town in São Paulo. I grew up there. Now I live in São Carlos. I've lived here for two years.",
+      "checklist": [
+        "Disse de onde eu sou",
+        "Disse onde moro agora",
+        "Usei \"I've lived here for…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Okay, now tell me about your city!",
+      "fala": "I love Chicago. What I like about it is the lake. In the summer, I go there every weekend. But honestly, the winter is terrible! It's so cold. What about your city? What do you like about it? And what don't you like?",
+      "audio": "/audio/s01-d2-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Conte o que você gosta e o que não gosta na sua cidade. Use <b>What I like about it is…</b>",
+      "dicas": [
+        {
+          "t": "the weather",
+          "pt": "o clima",
+          "ex": "The weather is hot all year."
+        },
+        {
+          "t": "the traffic",
+          "pt": "o trânsito",
+          "ex": "The traffic is terrible."
+        },
+        {
+          "t": "people are…",
+          "pt": "as pessoas são…",
+          "ex": "People are really friendly."
+        },
+        {
+          "t": "there's / there isn't…",
+          "pt": "tem / não tem…",
+          "ex": "There isn't much to do at night."
+        }
+      ],
+      "respostaEmma": "Haha, every city has good and bad things, right?",
+      "respostaModelo": "What I like about São Carlos is the people. They're really friendly. And it's quiet. But there isn't much to do at night, and the weather changes a lot!",
+      "checklist": [
+        "Usei \"What I like about it is…\"",
+        "Falei de uma coisa que não gosto"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Last one for today!",
+      "fala": "Last one! Record about one minute. Tell me where you're from, where you grew up, where you live now and what you like about it. Imagine I'm a new friend. So, where are you from, and what's your city like?",
+      "audio": "/audio/s01-d2-p3.mp3",
+      "audioLento": null,
+      "tarefa": "Grave cerca de 1 minuto sobre <b>de onde você é e onde mora</b>. Use as 4 expressões da missão.",
+      "dicas": [
+        {
+          "t": "so",
+          "pt": "então",
+          "ex": "I moved for work, so now I live in Campinas."
+        },
+        {
+          "t": "I moved to… in…",
+          "pt": "Eu me mudei para… em…",
+          "ex": "I moved to Rio in 2020."
+        }
+      ],
+      "respostaEmma": "That was great! Now I really want to visit your city.",
+      "respostaModelo": "I'm originally from Amparo. I grew up there, in a small town. In 2023, I moved to São Carlos to study, so I've lived here for two years. What I like about it is the people. They're friendly. But there isn't much to do at night!",
+      "checklist": [
+        "Falei por cerca de 1 minuto",
+        "Usei pelo menos 3 expressões",
+        "Enviei para a comunidade"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Presente simples e contínuo",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "I ___ in Curitiba now.",
+        "opcoes": [
+          "live",
+          "lives",
+          "living"
+        ],
+        "certa": 0,
+        "explicacao": "Com I, o verbo fica na forma base: I live."
+      },
+      {
+        "texto": "She ___ from Recife.",
+        "opcoes": [
+          "are",
+          "is",
+          "do"
+        ],
+        "certa": 1,
+        "explicacao": "Com she, usamos is: She is from Recife."
+      },
+      {
+        "texto": "I've lived here ___ three years.",
+        "opcoes": [
+          "since",
+          "for",
+          "in"
+        ],
+        "certa": 1,
+        "explicacao": "For + tempo (three years, a long time). Since vai com o ponto de partida (since 2020)."
+      },
+      {
+        "texto": "Where ___ you grow up?",
+        "opcoes": [
+          "do",
+          "did",
+          "are"
+        ],
+        "certa": 1,
+        "explicacao": "Crescer já terminou, então perguntamos no passado: Where did you grow up?"
+      },
+      {
+        "texto": "What I like about it ___ the food.",
+        "opcoes": [
+          "are",
+          "is",
+          "be"
+        ],
+        "certa": 1,
+        "explicacao": "\"What I like\" é uma coisa só, então usamos is."
+      },
+      {
+        "texto": "These days, my brother ___ in Portugal.",
+        "opcoes": [
+          "is living",
+          "are living",
+          "live"
+        ],
+        "certa": 0,
+        "explicacao": "These days fala de algo temporário, em andamento: is living."
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "I'm originally from…",
+      "verso": "Eu sou de… (nasci em…) — I'm originally from Minas, but I live in São Paulo now."
+    },
+    {
+      "frente": "I grew up in…",
+      "verso": "Eu cresci em… — I grew up in a small town near the beach."
+    },
+    {
+      "frente": "I've lived here for…",
+      "verso": "Eu moro aqui há… — I've lived here for five years."
+    },
+    {
+      "frente": "What I like about it is…",
+      "verso": "O que eu gosto nisso é… — What I like about my city is the food."
+    }
+  ],
+  "barril": []
+}

@@ -354,3 +354,8 @@ body.sem-nav .nav { display: none; }
 .conquista small { font-size: 11px; color: var(--suave); }
 .emblema-conquista { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--borda-forte); display: flex; align-items: center; justify-content: center; }
 .emblema-conquista.ganha { border-color: var(--dourado); box-shadow: 0 0 12px rgba(226,194,122,.35); }
+
+/* Conteúdos do Barril e técnica dentro da missão (quinta, domingo) */
+.conteudo-missao { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--madeira-2); border: 1px solid var(--borda-forte); color: var(--pergaminho); text-decoration: none; }
+.conteudo-missao .abrir { color: var(--dourado); font-weight: 600; font-size: 14px; margin-top: 4px; }
+.tecnica-passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }

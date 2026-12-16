@@ -1,0 +1,162 @@
+{
+  "id": "s01-d7",
+  "semana": 1,
+  "dia": 7,
+  "molde": "fogueira",
+  "titulo": "Fogueira: olhando para a semana",
+  "resumo": "Missão bônus: escolha um conteúdo leve do Barril e conte para a Emma como foi a sua primeira semana.",
+  "objetivo": "refletir sobre a sua semana em inglês",
+  "personagem": "emma",
+  "video": null,
+  "barril": [
+    "B078",
+    "B024",
+    "B035"
+  ],
+  "instrucaoBarril": "Sem técnica e sem pressão: escolha um conteúdo e curta uns minutos, só pelo prazer. Legenda em inglês, se quiser.",
+  "expressaoDoDia": {
+    "texto": "look back on",
+    "significado": "relembrar, olhar para trás (para algo que passou)",
+    "exemplo": "When I look back on this week, I feel proud.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/phrasal-verbs/"
+  },
+  "expressoes": [
+    {
+      "t": "This week, I realized…",
+      "pt": "Nesta semana, eu percebi…",
+      "ex": "This week, I realized that I understand more than I think.",
+      "exPt": "Nesta semana, eu percebi que entendo mais do que penso.",
+      "audio": null
+    },
+    {
+      "t": "I'm proud of…",
+      "pt": "Tenho orgulho de…",
+      "ex": "I'm proud of my first audio in English.",
+      "exPt": "Tenho orgulho do meu primeiro áudio em inglês.",
+      "audio": null
+    },
+    {
+      "t": "Next week, I want to…",
+      "pt": "Na semana que vem, eu quero…",
+      "ex": "Next week, I want to speak for two minutes.",
+      "exPt": "Na semana que vem, eu quero falar por dois minutos.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 25,
+      "xpTexto": 15,
+      "abertura": "Sunday by the campfire. Let's talk about your week.",
+      "fala": "Hey! It's Sunday. Let's sit by the campfire and look back on your first week. How was it? This week, I realized that you're braver than you think! What did you realize? And what are you proud of?",
+      "audio": "/audio/s01-d7-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Conte como foi a sua primeira semana: o que você percebeu e do que tem orgulho. Use <b>This week, I realized…</b> e <b>I'm proud of…</b>",
+      "dicas": [
+        {
+          "t": "it was hard / fun",
+          "pt": "foi difícil / divertido",
+          "ex": "It was hard, but fun."
+        },
+        {
+          "t": "I was nervous",
+          "pt": "Eu fiquei nervoso(a)",
+          "ex": "I was nervous on Monday."
+        }
+      ],
+      "respostaEmma": "I'm proud of you too. Really!",
+      "respostaModelo": "This week was fun, but a little hard. This week, I realized that I understand more than I think. I'm proud of my one-minute audio on Friday.",
+      "checklist": [
+        "Usei \"This week, I realized…\"",
+        "Usei \"I'm proud of…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 10,
+      "abertura": "One more thing before we sleep!",
+      "fala": "And what about next week? Next week we start a new region: the Trail! We'll talk about routines and things you love and hate. What do you want to do better next week?",
+      "audio": "/audio/s01-d7-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Diga o que você quer fazer melhor na próxima semana. Use <b>Next week, I want to…</b>",
+      "dicas": [
+        {
+          "t": "to be more consistent",
+          "pt": "ser mais constante",
+          "ex": "I want to be more consistent."
+        },
+        {
+          "t": "to do the 15-minute mission",
+          "pt": "fazer a missão de 15 minutos",
+          "ex": "I want to do the 15-minute mission."
+        }
+      ],
+      "respostaEmma": "Great plan! Good night, and see you on the Trail!",
+      "respostaModelo": "Next week, I want to do the mission every day. I also want to watch more videos from Bob the Canadian.",
+      "checklist": [
+        "Usei \"Next week, I want to…\"",
+        "Disse uma meta clara"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Revisão da semana",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "I'm proud ___ my progress.",
+        "opcoes": [
+          "of",
+          "for",
+          "about"
+        ],
+        "certa": 0,
+        "explicacao": "Proud of = orgulho de."
+      },
+      {
+        "texto": "Next week, I want ___ more.",
+        "opcoes": [
+          "speak",
+          "to speak",
+          "speaking"
+        ],
+        "certa": 1,
+        "explicacao": "Want to + verbo."
+      },
+      {
+        "texto": "This week, I realized ___ I like podcasts.",
+        "opcoes": [
+          "that",
+          "what",
+          "who"
+        ],
+        "certa": 0,
+        "explicacao": "Realized that + frase."
+      },
+      {
+        "texto": "He ___ the kind of person who helps everybody.",
+        "opcoes": [
+          "is",
+          "are",
+          "do"
+        ],
+        "certa": 0,
+        "explicacao": "He is the kind of person…"
+      },
+      {
+        "texto": "What ___ you into these days?",
+        "opcoes": [
+          "do",
+          "are",
+          "is"
+        ],
+        "certa": 1,
+        "explicacao": "To be into: are you into?"
+      }
+    ]
+  },
+  "flashcards": []
+}

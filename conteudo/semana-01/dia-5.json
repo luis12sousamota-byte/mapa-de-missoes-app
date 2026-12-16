@@ -1,0 +1,229 @@
+{
+  "id": "s01-d5",
+  "semana": 1,
+  "dia": 5,
+  "molde": "desafio",
+  "titulo": "Desafio: 1 minuto sobre você",
+  "resumo": "Junte tudo o que você usou na semana e grave 1 minuto sobre você para o grupo.",
+  "objetivo": "falar 1 minuto sobre você, com as expressões da semana, de forma ligada e natural",
+  "personagem": "emma",
+  "video": null,
+  "expressaoDoDia": {
+    "texto": "get out of my comfort zone",
+    "significado": "sair da minha zona de conforto",
+    "exemplo": "Speaking English in a group helps me get out of my comfort zone.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/o-que-significa-em-ingles/"
+  },
+  "expressoes": [
+    {
+      "t": "Also,…",
+      "pt": "Além disso,…",
+      "ex": "Also, I'm into cooking.",
+      "exPt": "Além disso, eu curto cozinhar.",
+      "audio": null
+    },
+    {
+      "t": "Honestly,…",
+      "pt": "Sinceramente,…",
+      "ex": "Honestly, I'm not a morning person.",
+      "exPt": "Sinceramente, eu não sou uma pessoa da manhã.",
+      "audio": null
+    },
+    {
+      "t": "That's why…",
+      "pt": "É por isso que…",
+      "ex": "I love music. That's why I play the guitar.",
+      "exPt": "Eu amo música. É por isso que toco violão.",
+      "audio": null
+    },
+    {
+      "t": "My goal is to…",
+      "pt": "Minha meta é…",
+      "ex": "My goal is to speak English with confidence.",
+      "exPt": "Minha meta é falar inglês com confiança.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "It's Friday! Challenge day! Let's warm up first.",
+      "fala": "It's challenge day! Before the big audio, let's warm up. Tell me three quick things about you. One: what you do. Two: something you're into. Three: what kind of person you are. Short sentences are fine! So, who are you, in three quick sentences?",
+      "audio": "/audio/s01-d5-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Aquecimento: diga <b>3 coisas rápidas</b> sobre você, usando expressões da semana.",
+      "dicas": [
+        {
+          "t": "I'm into…",
+          "pt": "Eu curto…",
+          "ex": "I'm into football."
+        },
+        {
+          "t": "These days, I'm…",
+          "pt": "Ultimamente, eu estou…",
+          "ex": "These days, I'm learning to cook."
+        },
+        {
+          "t": "I'm the kind of person who…",
+          "pt": "Sou o tipo de pessoa que…",
+          "ex": "I'm the kind of person who plans everything."
+        },
+        {
+          "t": "I'm originally from…",
+          "pt": "Eu sou de…",
+          "ex": "I'm originally from Bahia."
+        }
+      ],
+      "respostaEmma": "Perfect warm-up! You're ready.",
+      "respostaModelo": "I work as a nurse. I'm into k-dramas. And I'm the kind of person who plans everything!",
+      "checklist": [
+        "Disse 3 coisas sobre mim",
+        "Usei pelo menos 2 expressões da semana"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Now let's connect the ideas!",
+      "fala": "Great! Now let's make it sound natural. Good speakers connect ideas with small words: also, honestly, that's why. For example: I love music. That's why I play the guitar. Honestly, I'm not very good! Can you connect two or three ideas about you?",
+      "audio": "/audio/s01-d5-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Ligue 2 ou 3 ideias sobre você com <b>Also</b>, <b>Honestly</b> e <b>That's why</b>.",
+      "dicas": [
+        {
+          "t": "and",
+          "pt": "e",
+          "ex": "I work all day, and I study at night."
+        },
+        {
+          "t": "but",
+          "pt": "mas",
+          "ex": "I'm tired, but I'm happy."
+        }
+      ],
+      "respostaEmma": "See? It sounds so much more natural now!",
+      "respostaModelo": "I'm into k-dramas. That's why I want to learn Korean too! Also, I love cooking. Honestly, I'm not a great cook, but I try.",
+      "checklist": [
+        "Usei \"That's why…\"",
+        "Usei \"Also\" ou \"Honestly\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "The big challenge! Record and share with the group.",
+      "fala": "This is it! Record one to two minutes about you. Who are you today? Where are you from, what do you do, what are you into, what kind of person are you, and what's your goal? Use the small words to connect ideas. Then share it with the group. I can't wait!",
+      "audio": "/audio/s01-d5-p3.mp3",
+      "audioLento": null,
+      "tarefa": "Grave <b>de 1 a 2 minutos</b> sobre quem você é hoje e envie para o grupo com <b>#S01D5</b>. Se quiser, compare com o áudio da segunda-feira.",
+      "dicas": [
+        {
+          "t": "Right now,…",
+          "pt": "Agora,…",
+          "ex": "Right now, my focus is English."
+        },
+        {
+          "t": "In the future,…",
+          "pt": "No futuro,…",
+          "ex": "In the future, I want to travel more."
+        }
+      ],
+      "respostaEmma": "You did it! Your first weekly challenge. I'm proud of you!",
+      "respostaModelo": "Hi! I'm Ana. I'm originally from Bahia, but I've lived in Campinas for ten years. I work as a nurse. The best part is helping people. Honestly, the hardest part is the night shifts. I'm into k-dramas. That's why I want to learn Korean too! I'm the kind of person who plans everything. These days, I'm learning English, and my goal is to speak with confidence.",
+      "checklist": [
+        "Falei de 1 a 2 minutos",
+        "Liguei as ideias",
+        "Enviei para o grupo com #S01D5"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Revisão da semana",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "I'm the kind of person who ___ everything.",
+        "opcoes": [
+          "plan",
+          "plans",
+          "planning"
+        ],
+        "certa": 1,
+        "explicacao": "Depois de \"who\", falando de uma pessoa, o verbo ganha -s: who plans."
+      },
+      {
+        "texto": "I love music. ___ I play the guitar.",
+        "opcoes": [
+          "Also",
+          "That's why",
+          "Honestly"
+        ],
+        "certa": 1,
+        "explicacao": "That's why liga a causa ao resultado: é por isso que."
+      },
+      {
+        "texto": "I'm originally ___ Bahia.",
+        "opcoes": [
+          "in",
+          "of",
+          "from"
+        ],
+        "certa": 2,
+        "explicacao": "Origem: from."
+      },
+      {
+        "texto": "These days, I ___ English every day.",
+        "opcoes": [
+          "am studying",
+          "studying",
+          "studies"
+        ],
+        "certa": 0,
+        "explicacao": "These days = fase atual, em andamento: I'm studying."
+      },
+      {
+        "texto": "My goal is ___ with confidence.",
+        "opcoes": [
+          "speak",
+          "to speak",
+          "speaking"
+        ],
+        "certa": 1,
+        "explicacao": "My goal is to + verbo."
+      },
+      {
+        "texto": "What ___ you into?",
+        "opcoes": [
+          "do",
+          "are",
+          "is"
+        ],
+        "certa": 1,
+        "explicacao": "To be into: What are you into?"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "Also,…",
+      "verso": "Além disso,… — Also, I'm into cooking."
+    },
+    {
+      "frente": "Honestly,…",
+      "verso": "Sinceramente,… — Honestly, I'm not a morning person."
+    },
+    {
+      "frente": "That's why…",
+      "verso": "É por isso que… — I love music. That's why I play the guitar."
+    },
+    {
+      "frente": "My goal is to…",
+      "verso": "Minha meta é… — My goal is to speak English with confidence."
+    }
+  ]
+}

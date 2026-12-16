@@ -1,0 +1,242 @@
+{
+  "id": "s01-d4",
+  "semana": 1,
+  "dia": 4,
+  "molde": "exploracao",
+  "titulo": "Explorando com 3 passadas",
+  "resumo": "Escolha um conteúdo do Barril, use a Escuta em 3 passadas e conte para a Emma o que achou.",
+  "objetivo": "contar sobre um vídeo ou áudio que você viu e o que percebeu",
+  "personagem": "emma",
+  "video": null,
+  "estrategia": "tres-passadas",
+  "barril": [
+    "B001",
+    "B003",
+    "B077"
+  ],
+  "instrucaoBarril": "Escolha um vídeo ou episódio curto (de 3 a 5 minutos). Assista 3 vezes, seguindo a técnica, e depois volte para conversar com a Emma.",
+  "expressaoDoDia": {
+    "texto": "pick up (a language)",
+    "significado": "aprender (um idioma) naturalmente, pegando no dia a dia",
+    "exemplo": "I picked up some Spanish when I lived in Argentina.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/phrasal-verbs/"
+  },
+  "expressoes": [
+    {
+      "t": "It was about…",
+      "pt": "Era sobre…",
+      "ex": "The video was about a day in his life.",
+      "exPt": "O vídeo era sobre um dia na vida dele.",
+      "audio": null
+    },
+    {
+      "t": "I noticed that…",
+      "pt": "Eu reparei que…",
+      "ex": "I noticed that he speaks slowly.",
+      "exPt": "Eu reparei que ele fala devagar.",
+      "audio": null
+    },
+    {
+      "t": "I understood more…",
+      "pt": "Eu entendi mais…",
+      "ex": "I understood more the third time.",
+      "exPt": "Eu entendi mais na terceira vez.",
+      "audio": null
+    },
+    {
+      "t": "I'm into…",
+      "pt": "Eu curto…",
+      "ex": "I'm into videos about daily life.",
+      "exPt": "Eu curto vídeos sobre o dia a dia.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "So? Did you watch something? Tell me!",
+      "fala": "Hey! Today is exploration day! I want to know: what did you watch or listen to? What was it about? Just tell me the main idea. It's okay if you didn't understand everything!",
+      "audio": "/audio/s01-d4-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Conte o que você assistiu ou ouviu e sobre o que era. Use <b>It was about…</b>",
+      "dicas": [
+        {
+          "t": "I watched…",
+          "pt": "Eu assisti…",
+          "ex": "I watched a video from Bob the Canadian."
+        },
+        {
+          "t": "I listened to…",
+          "pt": "Eu ouvi…",
+          "ex": "I listened to a BBC episode."
+        },
+        {
+          "t": "the main idea",
+          "pt": "a ideia principal",
+          "ex": "The main idea was simple."
+        },
+        {
+          "t": "a guy / a woman who…",
+          "pt": "um cara / uma mulher que…",
+          "ex": "It was about a guy who lives on a farm."
+        }
+      ],
+      "respostaEmma": "Interesting! Good choice.",
+      "respostaModelo": "I watched a video from Bob the Canadian. It was about his morning routine on his farm. He talked about his family and his work.",
+      "checklist": [
+        "Disse o que eu assisti ou ouvi",
+        "Usei \"It was about…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "And the 3 listens? How was it?",
+      "fala": "Now tell me about the technique. You watched three times, right? Did you understand more the third time? And what did you notice? Maybe an expression, or the way the person speaks.",
+      "audio": "/audio/s01-d4-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Conte como foi a técnica e uma coisa que você percebeu. Use <b>I understood more…</b> e <b>I noticed that…</b>",
+      "dicas": [
+        {
+          "t": "the first time",
+          "pt": "na primeira vez",
+          "ex": "The first time, I understood very little."
+        },
+        {
+          "t": "with subtitles",
+          "pt": "com legenda",
+          "ex": "With subtitles, it was easier."
+        },
+        {
+          "t": "he / she says…",
+          "pt": "ele / ela diz…",
+          "ex": "I noticed that he says \"you know\" a lot."
+        },
+        {
+          "t": "fast / slowly",
+          "pt": "rápido / devagar",
+          "ex": "She speaks fast."
+        }
+      ],
+      "respostaEmma": "Yes! That's exactly how it works. Your ears are learning!",
+      "respostaModelo": "The first time, I understood very little. With subtitles, it was easier. I understood more the third time! I noticed that he says \"you know\" a lot.",
+      "checklist": [
+        "Usei \"I understood more…\"",
+        "Usei \"I noticed that…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Last part! Save something for your notebook.",
+      "fala": "Last part! Record about one minute: what you watched, what it was about, what you noticed and if you want to watch more. Are you into this kind of content? Then write one expression from the video in your notebook!",
+      "audio": "/audio/s01-d4-p3.mp3",
+      "audioLento": null,
+      "tarefa": "Grave cerca de 1 minuto sobre o conteúdo e anote no Caderno (aba Estudo) <b>uma expressão</b> que você ouviu.",
+      "dicas": [
+        {
+          "t": "I want to watch more",
+          "pt": "Quero assistir mais",
+          "ex": "I want to watch more videos from this channel."
+        },
+        {
+          "t": "I wrote down…",
+          "pt": "Eu anotei…",
+          "ex": "I wrote down \"to get used to\"."
+        }
+      ],
+      "respostaEmma": "Amazing! Keep this channel in your pocket.",
+      "respostaModelo": "I watched a video from Bob the Canadian. It was about his morning on the farm. The first time was hard, but I understood more the third time. I noticed that he speaks slowly and clearly. I'm into this kind of video, so I want to watch more. I wrote down \"to get used to\".",
+      "checklist": [
+        "Falei por cerca de 1 minuto",
+        "Anotei uma expressão no Caderno",
+        "Enviei para a comunidade"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Presente simples e contínuo",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "He ___ slowly and clearly.",
+        "opcoes": [
+          "speak",
+          "speaks",
+          "is speak"
+        ],
+        "certa": 1,
+        "explicacao": "Hábito, com he: speaks."
+      },
+      {
+        "texto": "Look! The video ___ now.",
+        "opcoes": [
+          "starts",
+          "is starting",
+          "start"
+        ],
+        "certa": 1,
+        "explicacao": "Now/Look! = acontecendo agora: is starting."
+      },
+      {
+        "texto": "I ___ English podcasts every morning.",
+        "opcoes": [
+          "listen to",
+          "listen",
+          "am listening"
+        ],
+        "certa": 0,
+        "explicacao": "Hábito diário (every morning) e listen pede to: listen to."
+      },
+      {
+        "texto": "It was ___ a family on a farm.",
+        "opcoes": [
+          "about",
+          "of",
+          "on"
+        ],
+        "certa": 0,
+        "explicacao": "Falar do assunto: It was about…"
+      },
+      {
+        "texto": "I noticed ___ she says \"like\" a lot.",
+        "opcoes": [
+          "what",
+          "that",
+          "who"
+        ],
+        "certa": 1,
+        "explicacao": "I noticed that + frase completa."
+      },
+      {
+        "texto": "___ she understand everything?",
+        "opcoes": [
+          "Do",
+          "Does",
+          "Is"
+        ],
+        "certa": 1,
+        "explicacao": "Pergunta no presente simples com she: Does she understand?"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "It was about…",
+      "verso": "Era sobre… — The video was about a day in his life."
+    },
+    {
+      "frente": "I noticed that…",
+      "verso": "Eu reparei que… — I noticed that he speaks slowly."
+    },
+    {
+      "frente": "I understood more…",
+      "verso": "Eu entendi mais… — I understood more the third time."
+    }
+  ]
+}

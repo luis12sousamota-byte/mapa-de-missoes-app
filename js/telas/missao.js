@@ -19,7 +19,7 @@
 import { icones, retrato } from '../componentes/icones.js';
 import { esc, mostrarXp, tocar, tocarComProgresso, duracaoFala, formatarTempo, onda, horaAgora } from '../componentes/util.js';
 import { criarGravador, podeGravar, compartilhar, baixar } from '../componentes/gravador.js';
-import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE, infoSemana } from '../conteudo.js';
+import { lerId, lerMissao, lerCurso, diaAtual, liberado, NOMES_MOLDE, infoSemana, lerBarril, lerEstrategias } from '../conteudo.js';
 import { registrarXp, partesFeitas, hojeBR } from '../dados.js';
 
 const XP_COMUNIDADE = 5;
@@ -49,7 +49,14 @@ export const telaMissao = {
     if (origem !== 'previa' && !liberado(pos.semana, pos.dia, hoje)) return { erro: 'Esta missão ainda não foi liberada.' };
     const [missao, curso, feitas] = await Promise.all([lerMissao(pos.semana, pos.dia), lerCurso(), partesFeitas(id)]);
     if (!missao) return { erro: 'Esta missão ainda está sendo preparada.' };
-    return { missao, partes, feitas, semana: infoSemana(curso, pos.semana) };
+    // Conteúdos do Barril e técnica da semana: só carrega se a missão usar.
+    const [barril, estrategias] = await Promise.all([
+      (missao.barril || []).length ? lerBarril() : [],
+      missao.estrategia ? lerEstrategias() : []
+    ]);
+    const conteudos = (missao.barril || []).map((c) => barril.find((b) => b.codigo === c)).filter(Boolean);
+    const tecnica = estrategias.find((t) => t.id === missao.estrategia) || null;
+    return { missao, partes, feitas, semana: infoSemana(curso, pos.semana), conteudos, tecnica };
   },
 
   html(_, dados) {
@@ -135,7 +142,11 @@ export const telaMissao = {
       desenharTopo('prep');
       const v = m.video;
       // Os passos do "Como fazer" mudam conforme o que a missão tem (texto, vídeo…).
+      const conteudos = dados.conteudos || [];
+      const tecnica = dados.tecnica;
       const passos = [
+        ...(m.molde === 'revisao' ? [['Revise os flashcards da semana', 'Na aba Estudo, deck desta semana. Leva uns 3 minutos']] : []),
+        ...(conteudos.length ? [[conteudos.length > 1 ? 'Escolha um conteúdo' : 'Abra o conteúdo', tecnica ? `Use a técnica: ${esc(tecnica.nome)}` : 'Assista ou ouça uns minutos, sem pressão']] : []),
         ...(m.leitura ? [['Leia o texto', 'Ouça também, se quiser, e repare nas expressões destacadas']] : []),
         ...(v ? [['Assista ao vídeo', esc(v.instrucao || 'Preste atenção em como as pessoas falam')]] : []),
         ['Aprenda as expressões', 'Ouça cada uma e leia o exemplo'],
@@ -173,6 +184,24 @@ export const telaMissao = {
             <h2 class="subtitulo">Assista</h2>
             <p class="texto-suave" style="margin:0;font-size:14px">${esc(v.instrucao || '')}</p>
             <iframe class="video" src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&playsinline=1${v.inicio ? `&start=${v.inicio}` : ''}${v.fim ? `&end=${v.fim}` : ''}" title="Vídeo da missão" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>` : ''}
+
+          ${m.molde === 'revisao' ? `<a class="botao" href="#/estudo">Abrir os flashcards (aba Estudo)</a>` : ''}
+
+          ${tecnica ? `
+            <h2 class="subtitulo">Técnica da semana: ${esc(tecnica.nome)}</h2>
+            <ol class="tecnica-passos">${tecnica.passos.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+            <p class="texto-suave" style="margin:0;font-size:13px">Ela fica guardada no Grimório de Técnicas, no seu perfil.</p>` : ''}
+
+          ${conteudos.length ? `
+            <h2 class="subtitulo">${conteudos.length > 1 ? 'Escolha um destes conteúdos' : 'Conteúdo da missão'}</h2>
+            ${m.instrucaoBarril ? `<p class="texto-suave" style="margin:0;font-size:14px">${esc(m.instrucaoBarril)}</p>` : ''}
+            ${conteudos.map((b) => `
+              <a class="conteudo-missao" href="${esc(b.link)}" target="_blank" rel="noopener">
+                <span class="rotulo" style="color:var(--suave)">${esc(b.tipo)} · ${esc(b.nivel)}</span>
+                <b>${esc(b.titulo)}</b>
+                <span class="texto-suave" style="font-size:14px">${esc(b.porque)}</span>
+                <span class="abrir">Abrir ↗</span>
+              </a>`).join('')}` : ''}
 
           <h2 class="subtitulo">Expressões da missão</h2>
           ${m.expressoes.map((e, i) => `

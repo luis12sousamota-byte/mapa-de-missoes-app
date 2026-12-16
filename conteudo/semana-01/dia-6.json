@@ -1,0 +1,184 @@
+{
+  "id": "s01-d6",
+  "semana": 1,
+  "dia": 6,
+  "molde": "revisao",
+  "titulo": "Revisão do Acampamento",
+  "resumo": "Missão bônus: revise os flashcards da semana e use as expressões numa conversa rápida com a Emma.",
+  "objetivo": "usar as expressões da semana sem olhar as anotações",
+  "personagem": "emma",
+  "video": null,
+  "expressaoDoDia": {
+    "texto": "brush up on",
+    "significado": "dar uma revisada, refrescar (um conhecimento)",
+    "exemplo": "I'm brushing up on my English before my trip.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/phrasal-verbs/"
+  },
+  "expressoes": [
+    {
+      "t": "I'm into…",
+      "pt": "Eu curto…",
+      "ex": "I'm into series and podcasts.",
+      "exPt": "Eu curto séries e podcasts.",
+      "audio": null
+    },
+    {
+      "t": "These days, I'm…",
+      "pt": "Ultimamente, eu estou…",
+      "ex": "These days, I'm learning to cook.",
+      "exPt": "Ultimamente, eu estou aprendendo a cozinhar.",
+      "audio": null
+    },
+    {
+      "t": "I'm the kind of person who…",
+      "pt": "Sou o tipo de pessoa que…",
+      "ex": "I'm the kind of person who loves mornings.",
+      "exPt": "Sou o tipo de pessoa que ama as manhãs.",
+      "audio": null
+    },
+    {
+      "t": "I'm trying to…",
+      "pt": "Estou tentando…",
+      "ex": "I'm trying to sleep earlier.",
+      "exPt": "Estou tentando dormir mais cedo.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 25,
+      "xpTexto": 15,
+      "abertura": "Happy Saturday! A quick review game?",
+      "fala": "Happy Saturday! Quick game: no notes, okay? Tell me two things. Something you're into, and something you're doing these days. Go!",
+      "audio": "/audio/s01-d6-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Sem olhar o caderno: diga algo que você curte e algo que está fazendo ultimamente. Use <b>I'm into…</b> e <b>These days, I'm…</b>",
+      "dicas": [
+        {
+          "t": "a lot",
+          "pt": "muito",
+          "ex": "I'm into running a lot these days."
+        },
+        {
+          "t": "on weekends",
+          "pt": "nos fins de semana",
+          "ex": "On weekends, I'm into hiking."
+        }
+      ],
+      "respostaEmma": "Yes! You remembered everything.",
+      "respostaModelo": "I'm into board games. These days, I'm learning to play chess with my nephew.",
+      "checklist": [
+        "Usei \"I'm into…\"",
+        "Usei \"These days, I'm…\"",
+        "Não olhei as anotações"
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 10,
+      "abertura": "Round two!",
+      "fala": "Round two! What kind of person are you on Saturdays? And what are you trying to do this weekend? Rest, study, see friends?",
+      "audio": "/audio/s01-d6-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Conte que tipo de pessoa você é no sábado e o que está tentando fazer neste fim de semana. Use <b>I'm the kind of person who…</b> e <b>I'm trying to…</b>",
+      "dicas": [
+        {
+          "t": "to rest",
+          "pt": "descansar",
+          "ex": "I'm trying to rest this weekend."
+        },
+        {
+          "t": "to see friends",
+          "pt": "ver os amigos",
+          "ex": "I want to see my friends."
+        }
+      ],
+      "respostaEmma": "Sounds like a perfect weekend. See you on Monday!",
+      "respostaModelo": "On Saturdays, I'm the kind of person who sleeps late. This weekend, I'm trying to rest and watch a movie in English.",
+      "checklist": [
+        "Usei \"I'm the kind of person who…\"",
+        "Usei \"I'm trying to…\""
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Revisão misturada",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "She ___ in a bank.",
+        "opcoes": [
+          "work",
+          "works",
+          "is work"
+        ],
+        "certa": 1,
+        "explicacao": "Hábito, com she: works."
+      },
+      {
+        "texto": "I've lived here ___ two years.",
+        "opcoes": [
+          "for",
+          "since",
+          "during"
+        ],
+        "certa": 0,
+        "explicacao": "For + tempo."
+      },
+      {
+        "texto": "The best part ___ my team.",
+        "opcoes": [
+          "are",
+          "is",
+          "be"
+        ],
+        "certa": 1,
+        "explicacao": "The best part é uma coisa só: is."
+      },
+      {
+        "texto": "These days, they ___ a new house.",
+        "opcoes": [
+          "build",
+          "are building",
+          "builds"
+        ],
+        "certa": 1,
+        "explicacao": "Em andamento nesta fase: are building."
+      },
+      {
+        "texto": "I'm trying ___ earlier.",
+        "opcoes": [
+          "sleep",
+          "to sleep",
+          "sleeps"
+        ],
+        "certa": 1,
+        "explicacao": "Trying to + verbo."
+      },
+      {
+        "texto": "It was ___ a woman who travels alone.",
+        "opcoes": [
+          "about",
+          "from",
+          "for"
+        ],
+        "certa": 0,
+        "explicacao": "Assunto: about."
+      },
+      {
+        "texto": "I grew ___ in a small town.",
+        "opcoes": [
+          "on",
+          "up",
+          "in"
+        ],
+        "certa": 1,
+        "explicacao": "Grow up = crescer, passar a infância."
+      }
+    ]
+  },
+  "flashcards": []
+}

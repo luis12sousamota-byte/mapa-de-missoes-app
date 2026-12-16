@@ -1,0 +1,269 @@
+{
+  "id": "s01-d3",
+  "semana": 1,
+  "dia": 3,
+  "molde": "leitura",
+  "titulo": "O que eu faço",
+  "resumo": "Leia como o Rafael fala do trabalho e dos estudos dele e conte para a Emma o que você faz.",
+  "objetivo": "explicar o que você faz hoje, do que gosta e o que é difícil",
+  "personagem": "emma",
+  "video": null,
+  "leitura": {
+    "titulo": "My Day Job and My Night Dream",
+    "autor": "Rafael, 31, Recife",
+    "audio": null,
+    "texto": "Hi! I'm Rafael. I work in customer service for an internet company. I answer calls and messages all day, so I talk to a lot of people.\n\nThe best part is that I help people solve problems. When a customer says \"thank you, you saved my day\", I feel great. The hardest part is the angry customers. Some days are really long.\n\nBut my job is not my only story. I'm currently studying graphic design at night. It's my dream! I'm trying to build a portfolio, so I design posters for small businesses in my neighborhood.\n\nI'm the kind of person who needs a plan. My goal is to work as a designer in two years. These days, I'm tired, but I'm happy.",
+    "glossario": [
+      {
+        "t": "customer service",
+        "pt": "atendimento ao cliente"
+      },
+      {
+        "t": "solve problems",
+        "pt": "resolver problemas"
+      },
+      {
+        "t": "angry",
+        "pt": "bravo, irritado"
+      },
+      {
+        "t": "build a portfolio",
+        "pt": "montar um portfólio"
+      },
+      {
+        "t": "neighborhood",
+        "pt": "bairro"
+      }
+    ]
+  },
+  "expressaoDoDia": {
+    "texto": "make a living",
+    "significado": "ganhar a vida",
+    "exemplo": "She makes a living as a photographer.",
+    "audio": null,
+    "linkExtra": "https://www.mairovergara.com/category/o-que-significa-em-ingles/"
+  },
+  "expressoes": [
+    {
+      "t": "I'm currently…",
+      "pt": "Atualmente, eu estou…",
+      "ex": "I'm currently working from home.",
+      "exPt": "Atualmente, eu estou trabalhando de casa.",
+      "audio": null
+    },
+    {
+      "t": "I'm trying to…",
+      "pt": "Estou tentando…",
+      "ex": "I'm trying to sleep earlier.",
+      "exPt": "Estou tentando dormir mais cedo.",
+      "audio": null
+    },
+    {
+      "t": "The best part is…",
+      "pt": "A melhor parte é…",
+      "ex": "The best part is that I can work from anywhere.",
+      "exPt": "A melhor parte é que eu posso trabalhar de qualquer lugar.",
+      "audio": null
+    },
+    {
+      "t": "The hardest part is…",
+      "pt": "A parte mais difícil é…",
+      "ex": "The hardest part is waking up at six.",
+      "exPt": "A parte mais difícil é acordar às seis.",
+      "audio": null
+    }
+  ],
+  "camadas": [
+    {
+      "minutos": 5,
+      "xpAudio": 30,
+      "xpTexto": 20,
+      "abertura": "Did you read Rafael's text? I loved it! I sent you an audio.",
+      "fala": "I loved Rafael's story! A day job and a night dream. So, I work as a graphic designer, like Rafael's dream! The best part is that I'm creative every day. What about you? What do you do? Do you work, study, or both? And what's the best part?",
+      "audio": "/audio/s01-d3-p1.mp3",
+      "audioLento": null,
+      "tarefa": "Conte o que você faz (trabalho, estudo ou os dois) e a melhor parte. Use <b>I'm currently…</b> e <b>The best part is…</b>",
+      "dicas": [
+        {
+          "t": "I work at / for…",
+          "pt": "Eu trabalho na / para…",
+          "ex": "I work at a hospital."
+        },
+        {
+          "t": "I'm a student",
+          "pt": "Sou estudante",
+          "ex": "I'm a student at UFSCar."
+        },
+        {
+          "t": "I'm between jobs",
+          "pt": "Estou entre empregos",
+          "ex": "I'm between jobs right now."
+        },
+        {
+          "t": "I run my own business",
+          "pt": "Tenho meu próprio negócio",
+          "ex": "I run my own small business."
+        }
+      ],
+      "respostaEmma": "Nice! I can tell you like it.",
+      "respostaModelo": "I work at a bank, and I'm currently studying English at night. The best part of my job is my team. They're really funny.",
+      "checklist": [
+        "Disse o que eu faço",
+        "Usei \"I'm currently…\"",
+        "Usei \"The best part is…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "And now the hard part, haha!",
+      "fala": "Rafael talks about the hard part too: the angry customers. For me, the hardest part is the deadlines. I'm always late! I'm trying to organize my week better. What about you? What's the hardest part of your day? And what are you trying to change?",
+      "audio": "/audio/s01-d3-p2.mp3",
+      "audioLento": null,
+      "tarefa": "Conte a parte mais difícil da sua rotina e o que você está tentando mudar. Use <b>The hardest part is…</b> e <b>I'm trying to…</b>",
+      "dicas": [
+        {
+          "t": "deadlines",
+          "pt": "prazos",
+          "ex": "I have a lot of deadlines this month."
+        },
+        {
+          "t": "waking up early",
+          "pt": "acordar cedo",
+          "ex": "The hardest part is waking up early."
+        },
+        {
+          "t": "to save money",
+          "pt": "economizar dinheiro",
+          "ex": "I'm trying to save money."
+        },
+        {
+          "t": "to find time",
+          "pt": "arrumar tempo",
+          "ex": "I'm trying to find time to study."
+        }
+      ],
+      "respostaEmma": "I get it. Small changes help a lot!",
+      "respostaModelo": "The hardest part is the traffic. I spend two hours in the car every day. I'm trying to use this time better, so I listen to podcasts in English.",
+      "checklist": [
+        "Usei \"The hardest part is…\"",
+        "Usei \"I'm trying to…\""
+      ]
+    },
+    {
+      "minutos": 5,
+      "xpAudio": 20,
+      "xpTexto": 15,
+      "abertura": "Your turn to be Rafael!",
+      "fala": "Now record about one minute, like Rafael's text. What do you do, what's the best part, what's the hardest part, and what are you trying to do these days? You can also tell me your goal!",
+      "audio": "/audio/s01-d3-p3.mp3",
+      "audioLento": null,
+      "tarefa": "Grave cerca de 1 minuto no estilo do texto do Rafael: <b>o que você faz, a melhor parte, a mais difícil e sua meta</b>.",
+      "dicas": [
+        {
+          "t": "My goal is to…",
+          "pt": "Minha meta é…",
+          "ex": "My goal is to get a better job."
+        },
+        {
+          "t": "but",
+          "pt": "mas",
+          "ex": "I'm tired, but I'm happy."
+        }
+      ],
+      "respostaEmma": "Wow! You and Rafael should meet. Great job!",
+      "respostaModelo": "I work at a bank, and I'm currently studying English at night. The best part of my job is my team. The hardest part is the traffic. I'm trying to use this time better, so I listen to podcasts. My goal is to work for an international company.",
+      "checklist": [
+        "Falei por cerca de 1 minuto",
+        "Usei pelo menos 3 expressões",
+        "Enviei para a comunidade"
+      ]
+    }
+  ],
+  "lightning": {
+    "tema": "Presente simples e contínuo",
+    "xp": 15,
+    "questoes": [
+      {
+        "texto": "Rafael ___ in customer service.",
+        "opcoes": [
+          "work",
+          "works",
+          "working"
+        ],
+        "certa": 1,
+        "explicacao": "Com he (Rafael), o presente simples ganha -s: works."
+      },
+      {
+        "texto": "I'm currently ___ design at night.",
+        "opcoes": [
+          "study",
+          "studies",
+          "studying"
+        ],
+        "certa": 2,
+        "explicacao": "Depois de I'm currently, o verbo vai com -ing: studying."
+      },
+      {
+        "texto": "I'm trying ___ money.",
+        "opcoes": [
+          "save",
+          "to save",
+          "saving"
+        ],
+        "certa": 1,
+        "explicacao": "Depois de trying, usamos to + verbo: trying to save."
+      },
+      {
+        "texto": "The hardest part ___ the traffic.",
+        "opcoes": [
+          "is",
+          "are",
+          "am"
+        ],
+        "certa": 0,
+        "explicacao": "The hardest part é uma coisa só: is."
+      },
+      {
+        "texto": "___ you work or study?",
+        "opcoes": [
+          "Are",
+          "Do",
+          "Does"
+        ],
+        "certa": 1,
+        "explicacao": "Pergunta no presente simples com you: Do you work?"
+      },
+      {
+        "texto": "Right now, she ___ a portfolio.",
+        "opcoes": [
+          "builds",
+          "is building",
+          "build"
+        ],
+        "certa": 1,
+        "explicacao": "Right now = agora, em andamento: is building."
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "frente": "I'm currently…",
+      "verso": "Atualmente, eu estou… — I'm currently working from home."
+    },
+    {
+      "frente": "I'm trying to…",
+      "verso": "Estou tentando… — I'm trying to sleep earlier."
+    },
+    {
+      "frente": "The best part is…",
+      "verso": "A melhor parte é… — The best part is that I can work from anywhere."
+    },
+    {
+      "frente": "The hardest part is…",
+      "verso": "A parte mais difícil é… — The hardest part is waking up at six."
+    }
+  ],
+  "barril": []
+}
